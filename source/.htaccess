@@ -1,0 +1,36 @@
+# Root .htaccess for InfinityFree deployment (where open_basedir confines PHP inside htdocs/)
+# Blocks direct web access to private directories & sensitive files, then routes requests to public/.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to sensitive folders
+    RewriteRule ^(app|database|storage)(/|$) - [F,L,NC]
+
+    # Block dotfiles (.env, .gitignore, etc.) and documentation/SQL/log files
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|log|md|ini|bak|tmp|sh)$ - [F,L,NC]
+
+    # Route static assets & uploads directly into public/
+    RewriteCond %{REQUEST_URI} ^/public/ [NC]
+    RewriteRule ^ - [L]
+
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -d
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Forward everything else to front controller inside public/
+    RewriteRule ^(.*)$ public/index.php [QSA,L]
+</IfModule>
+
+<FilesMatch "(^\.env|^\.git|composer\.(json|lock)|\.sql$|\.log$|\.md$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

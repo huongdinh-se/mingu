@@ -1,0 +1,31 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+app/config/env.local.php
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
+
+# Runtime storage (keep structure & .htaccess)
+storage/logs/*
+!storage/logs/.gitkeep
+storage/rate_limits/*
+!storage/rate_limits/.gitkeep
+
+# User uploads (keep structure & .htaccess)
+public/uploads/*
+!public/uploads/.gitkeep
+!public/uploads/.htaccess
+!public/uploads/*/
+public/uploads/*/*
+!public/uploads/*/.gitkeep
+
+# Temporary / local artifacts
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,673 @@
+/* ==========================================================================
+   MINGU - Hệ thống Quản lý Dịch vụ Sinh viên VKU
+   Design System
+   ========================================================================== */
+
+:root {
+    --mingu-bg: #F6F7F9;
+    --mingu-surface: #FFFFFF;
+    --mingu-border: #E5E7EB;
+    --mingu-border-soft: #EEF0F3;
+    --mingu-text: #111827;
+    --mingu-text-muted: #6B7280;
+    --mingu-dark: #18181B;
+    --mingu-dark-hover: #27272A;
+    --mingu-navy: #1E3A5F;
+    --mingu-navy-hover: #172E4D;
+    --mingu-blue: #2563EB;
+    --mingu-radius-sm: 10px;
+    --mingu-radius-md: 14px;
+    --mingu-radius-lg: 20px;
+    --mingu-sidebar-w: 240px;
+    --mingu-header-h: 72px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.mingu-body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--mingu-bg);
+    color: var(--mingu-text);
+    min-height: 100vh;
+    margin: 0;
+}
+
+.mingu-frame {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--mingu-surface);
+}
+
+/* Header */
+.mingu-header {
+    height: var(--mingu-header-h);
+    border-bottom: 1px solid var(--mingu-border);
+    background: var(--mingu-surface);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.mingu-header-left,
+.mingu-header-right,
+.mingu-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mingu-vku-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+}
+
+.mingu-logo {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+}
+
+.mingu-divider {
+    width: 1px;
+    height: 22px;
+    background: var(--mingu-border);
+    display: inline-block;
+}
+
+.mingu-header-link,
+.mingu-role-label {
+    color: #374151;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.mingu-header-link:hover {
+    color: var(--mingu-text);
+}
+
+.mingu-header-search {
+    flex: 1;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--mingu-border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    background: #F9FAFB;
+}
+
+.mingu-header-search i {
+    color: var(--mingu-text-muted);
+}
+
+.mingu-header-search input {
+    border: 0;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.92rem;
+    color: var(--mingu-text);
+}
+
+.mingu-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mingu-text);
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.mingu-icon-btn:hover {
+    background: var(--mingu-bg);
+    color: var(--mingu-text);
+}
+
+.mingu-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--mingu-border);
+    border-radius: 999px;
+    padding: 5px 14px 5px 6px;
+    background: var(--mingu-surface);
+    color: var(--mingu-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.mingu-avatar-placeholder {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #EEF2F7;
+    color: var(--mingu-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mingu-avatar-img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--mingu-border);
+}
+
+.mingu-hamburger {
+    border: 1px solid var(--mingu-border);
+    background: var(--mingu-surface);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* App Shell & Sidebar */
+.mingu-shell {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+.mingu-sidebar {
+    width: var(--mingu-sidebar-w);
+    flex-shrink: 0;
+    border-right: 1px solid var(--mingu-border-soft);
+    background: var(--mingu-surface);
+    padding: 20px 16px;
+}
+
+.mingu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mingu-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    color: #374151;
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mingu-nav-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.mingu-nav-item:hover {
+    background: var(--mingu-bg);
+    color: var(--mingu-text);
+}
+
+.mingu-nav-item.active {
+    background: var(--mingu-dark);
+    color: #FFFFFF;
+}
+
+.mingu-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.35);
+    z-index: 1030;
+}
+
+.mingu-main {
+    flex: 1;
+    min-width: 0;
+    padding: 28px 32px;
+    background: #FFFFFF;
+}
+
+/* Public Hero */
+.mingu-public-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 36px 0;
+    max-width: 1480px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.mingu-hero {
+    display: grid;
+    grid-template-columns: 0.88fr 1.25fr;
+    align-items: center;
+    gap: 24px;
+    min-height: 540px;
+}
+
+.mingu-hero-title {
+    font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #111827;
+    margin-bottom: 18px;
+}
+
+.mingu-hero-subtitle {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #4B5563;
+    max-width: 480px;
+}
+
+.mingu-hero-art img {
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    object-fit: contain;
+    transform: scale(1.06);
+    transform-origin: right center;
+}
+
+/* Cards & Stats */
+.mingu-card {
+    background: var(--mingu-surface);
+    border: 1px solid var(--mingu-border);
+    border-radius: var(--mingu-radius-md);
+    padding: 20px;
+}
+
+.mingu-center-card {
+    position: relative;
+    max-width: 520px;
+    background: var(--mingu-surface);
+    border: 1px solid var(--mingu-border);
+    border-radius: var(--mingu-radius-lg);
+    padding: 36px 28px;
+}
+
+.mingu-card-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #6B7280;
+    background: #F3F4F6;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mingu-card-close:hover {
+    background: #E5E7EB;
+    color: #111827;
+}
+
+.mingu-stat-card {
+    background: var(--mingu-surface);
+    border: 1px solid var(--mingu-border);
+    border-radius: var(--mingu-radius-md);
+    padding: 20px 22px;
+    height: 100%;
+}
+
+.mingu-stat-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.mingu-stat-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--mingu-text);
+}
+
+/* Buttons */
+.mingu-btn-pill {
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    padding: 9px 22px;
+}
+
+.mingu-btn-dark {
+    background: var(--mingu-dark);
+    color: #FFFFFF;
+    border: 1px solid var(--mingu-dark);
+}
+
+.mingu-btn-dark:hover {
+    background: var(--mingu-dark-hover);
+    border-color: var(--mingu-dark-hover);
+    color: #FFFFFF;
+}
+
+.mingu-btn-navy {
+    background: var(--mingu-navy);
+    color: #FFFFFF;
+    border: 1px solid var(--mingu-navy);
+}
+
+.mingu-btn-navy:hover {
+    background: var(--mingu-navy-hover);
+    border-color: var(--mingu-navy-hover);
+    color: #FFFFFF;
+}
+
+.mingu-btn-outline {
+    background: #FFFFFF;
+    color: var(--mingu-text);
+    border: 1px solid var(--mingu-dark);
+}
+
+.mingu-btn-outline:hover {
+    background: var(--mingu-bg);
+    color: var(--mingu-text);
+}
+
+/* Status Badges */
+.mingu-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-soft-success { background: #DCFCE7; color: #166534; }
+.badge-soft-warning { background: #FEF3C7; color: #92400E; }
+.badge-soft-danger  { background: #FEE2E2; color: #991B1B; }
+.badge-soft-info    { background: #DBEAFE; color: #1E40AF; }
+.badge-soft-neutral { background: #F3F4F6; color: #374151; }
+
+/* Tables */
+.mingu-table-wrap {
+    border: 1px solid var(--mingu-border);
+    border-radius: var(--mingu-radius-md);
+    overflow-x: auto;
+    background: var(--mingu-surface);
+}
+
+.mingu-table {
+    margin-bottom: 0;
+}
+
+.mingu-table thead th {
+    background: #F9FAFB;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 1px solid var(--mingu-border);
+    padding: 12px 14px;
+    white-space: nowrap;
+}
+
+.mingu-table tbody td {
+    font-size: 0.9rem;
+    padding: 12px 14px;
+    vertical-align: middle;
+    border-color: var(--mingu-border-soft);
+}
+
+/* Footer */
+.mingu-footer {
+    border-top: 1px solid var(--mingu-border);
+    background: var(--mingu-surface);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.mingu-footer-left,
+.mingu-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mingu-footer-logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+
+.mingu-footer-text {
+    font-size: 0.84rem;
+    color: #4B5563;
+}
+
+.mingu-social-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #6B7280;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.mingu-social-icon:hover {
+    background: var(--mingu-dark);
+    color: #FFFFFF;
+}
+
+/* Floating AI Assistant */
+.mingu-ai-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 68px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.16);
+    padding: 8px;
+    z-index: 1040;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.mingu-ai-fab:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+.mingu-ai-fab img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mingu-ai-drawer {
+    position: fixed;
+    top: var(--mingu-header-h);
+    right: 0;
+    bottom: 0;
+    width: min(32vw, 440px);
+    min-width: 320px;
+    background: #FFFFFF;
+    border-left: 1px solid var(--mingu-border);
+    box-shadow: -8px 0 32px rgba(17, 24, 39, 0.08);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(105%);
+    transition: transform 0.22s ease;
+    z-index: 1050;
+}
+
+.mingu-ai-drawer.open {
+    transform: translateX(0);
+}
+
+.mingu-ai-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--mingu-border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mingu-ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mingu-ai-input-bar {
+    padding: 12px 14px;
+    border-top: 1px solid var(--mingu-border-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mingu-ai-input-bar input {
+    flex: 1;
+    border: 1px solid var(--mingu-border);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.mingu-ai-send {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--mingu-dark);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mingu-ai-send:disabled {
+    opacity: 0.45;
+}
+
+.mingu-ai-bubble {
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 88%;
+    word-break: break-word;
+}
+
+.mingu-ai-user {
+    align-self: flex-end;
+    background: var(--mingu-dark);
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+}
+
+.mingu-ai-model {
+    align-self: flex-start;
+    background: #F3F4F6;
+    color: var(--mingu-text);
+    border-bottom-left-radius: 4px;
+}
+
+.mingu-ai-error {
+    align-self: flex-start;
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+    border-bottom-left-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 1023.98px) {
+    .mingu-main {
+        padding: 20px;
+    }
+    .mingu-hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding-bottom: 24px;
+    }
+    .mingu-hero-art img {
+        margin: 0 auto;
+        transform: none;
+    }
+    .mingu-ai-drawer {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .mingu-sidebar {
+        position: fixed;
+        top: var(--mingu-header-h);
+        left: 0;
+        bottom: 0;
+        z-index: 1035;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        box-shadow: 4px 0 24px rgba(17, 24, 39, 0.12);
+    }
+    .mingu-sidebar.open {
+        transform: translateX(0);
+    }
+    .mingu-sidebar-backdrop.open {
+        display: block;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .mingu-header {
+        padding: 0 14px;
+    }
+    .mingu-main {
+        padding: 16px 14px;
+    }
+    .mingu-footer {
+        padding: 14px;
+    }
+}
