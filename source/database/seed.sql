@@ -81,3 +81,4 @@ ON DUPLICATE KEY UPDATE `bed_type` = VALUES(`bed_type`);
 
 
 SET @DEMO_HASH = '$2y$10$REPLACE_BY_INSTALLER';
+
