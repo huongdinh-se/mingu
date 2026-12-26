@@ -133,6 +133,8 @@ use App\Services\LibraryService;
                     </div>
                 </div>
                 <div class="mb-2"><textarea name="description" rows="2" class="form-control form-control-sm rounded-3" placeholder="Mô tả ngắn *" required></textarea></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Ảnh bìa (tùy chọn)</label><input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3"></div>
+                <div class="mb-2"><input type="url" name="cover_image_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh bìa"></div>
                 <div class="mb-3"><label class="form-label small fw-semibold">Tệp tài liệu (PDF/DOCX) *</label><input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control form-control-sm rounded-3" required></div>
                 <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm w-100">Gửi đóng góp</button>
             </form>
@@ -143,25 +145,28 @@ use App\Services\LibraryService;
 <h2 class="h5 fw-bold mb-2">Phiếu mượn sách in của tôi</h2>
 <div class="mingu-table-wrap mb-4">
     <table class="table mingu-table">
-        <thead><tr><th>Mã</th><th>Danh sách sách</th><th>Hạn trả</th><th>Trạng thái</th><th>Phạt</th><th class="text-end">Thao tác</th></tr></thead>
+        <thead><tr><th>Mã phiếu</th><th>Danh sách sách mượn</th><th>Số lượng</th><th>Hạn trả</th><th>Trạng thái</th><th>Phạt</th><th class="text-end">Thao tác</th></tr></thead>
         <tbody>
             <?php if (empty($borrowSlips)): ?>
-                <tr><td colspan="6" class="text-center text-muted py-3">Chưa có phiếu mượn nào.</td></tr>
+                <tr><td colspan="7" class="text-center text-muted py-4">Chưa có phiếu mượn nào.</td></tr>
             <?php else: ?>
                 <?php foreach ($borrowSlips as $bs): ?>
                     <tr>
-                        <td class="fw-semibold">#<?= (int) $bs['id'] ?></td>
+                        <td class="fw-semibold text-nowrap">#<?= (int) $bs['id'] ?></td>
                         <td class="small">
-                            <?php foreach ($bs['items'] as $it): ?><div>• <?= e($it['title']) ?></div><?php endforeach; ?>
+                            <?php foreach ($bs['items'] as $idx => $it): ?>
+                                <div><span class="text-muted"><?= $idx + 1 ?>.</span> <?= e($it['title']) ?></div>
+                            <?php endforeach; ?>
                         </td>
-                        <td class="small text-muted"><?= e(format_date($bs['due_date'])) ?></td>
+                        <td class="small text-nowrap"><?= count($bs['items']) ?> cuốn</td>
+                        <td class="small text-muted text-nowrap"><?= e(format_date($bs['due_date'])) ?></td>
                         <td><span class="mingu-badge <?= e(Labels::badgeClass($bs['status'])) ?>"><?= e(Labels::get('borrow_slip_status', $bs['status'])) ?></span></td>
                         <td class="small"><?= !empty($bs['fine_amount']) ? e(format_vnd($bs['fine_amount'])) . ' (' . e(Labels::get('invoice_status', $bs['fine_status'])) . ')' : '—' ?></td>
                         <td class="text-end">
                             <?php if ($bs['status'] === 'PENDING'): ?>
                                 <form action="/sinh-vien/thu-vien/phieu-muon/<?= (int) $bs['id'] ?>/huy" method="post" class="d-inline">
                                     <?= Csrf::field() ?>
-                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3" data-confirm="Hủy phiếu mượn #<?= (int) $bs['id'] ?>?">Hủy phiếu</button>
+                                    <button type="submit" class="btn btn-sm mingu-btn-navy rounded-pill px-3" data-confirm="Hủy phiếu mượn #<?= (int) $bs['id'] ?>?">Hủy phiếu</button>
                                 </form>
                             <?php endif; ?>
                         </td>

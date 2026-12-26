@@ -9,6 +9,7 @@ use App\Core\Uploader;
 use App\Repositories\LibraryRepository;
 use App\Services\DeadlineService;
 use App\Services\LibraryService;
+use App\Services\MediaImportService;
 use RuntimeException;
 
 final class ManagerLibraryController extends Controller
@@ -32,11 +33,20 @@ final class ManagerLibraryController extends Controller
 
     public function createMaterial(): void
     {
+        $cover = (new MediaImportService())->resolveMediaInput(
+            isset($_FILES['cover_image']) && is_array($_FILES['cover_image']) ? $_FILES['cover_image'] : null,
+            (string) ($_POST['cover_image_url'] ?? ''),
+            'library_covers',
+            false
+        );
+        if (!$cover['ok']) {
+            self::flash('danger', (string) ($cover['error'] ?? 'Không thể đính kèm ảnh bìa.'));
+            $this->redirect('/quan-ly/thu-vien');
+            return;
+        }
+        $coverUrl = $cover['file_url'] ?? null;
+
         try {
-            $coverUrl = null;
-            if (isset($_FILES['cover_image']) && is_array($_FILES['cover_image']) && (int) ($_FILES['cover_image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-                $coverUrl = Uploader::store($_FILES['cover_image'], 'library_covers', Uploader::IMAGE_TYPES, (int) app_config('upload.max_bytes', 5242880));
-            }
             $fileUrl = null;
             if (isset($_FILES['file']) && is_array($_FILES['file']) && (int) ($_FILES['file']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
                 $fileUrl = Uploader::store($_FILES['file'], 'library_ebooks', Uploader::DOC_TYPES, (int) app_config('upload.max_bytes', 5242880));

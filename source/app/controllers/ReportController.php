@@ -14,9 +14,11 @@ final class ReportController extends Controller
 {
     public function studentIndex(): void
     {
+        $repo = new ReportRepository();
         $this->render('student/reports', [
-            'pageTitle' => 'Báo cáo vi phạm – Mingu',
-            'reports'   => (new ReportRepository())->listByReporter((int) Auth::id()),
+            'pageTitle'     => 'Báo cáo vi phạm – Mingu',
+            'reports'       => $repo->listByReporter((int) Auth::id()),
+            'targetOptions' => $repo->listReportableTargets(),
         ], 'app');
     }
 

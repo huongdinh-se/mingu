@@ -10,6 +10,7 @@ use App\Repositories\FinanceRepository;
 use App\Repositories\LibraryRepository;
 use App\Services\DeadlineService;
 use App\Services\LibraryService;
+use App\Services\MediaImportService;
 use RuntimeException;
 
 final class StudentLibraryController extends Controller
@@ -97,12 +98,20 @@ final class StudentLibraryController extends Controller
             $this->redirect('/sinh-vien/thu-vien');
             return;
         }
+        $cover = (new MediaImportService())->resolveMediaInput(
+            isset($_FILES['cover_image']) && is_array($_FILES['cover_image']) ? $_FILES['cover_image'] : null,
+            (string) ($_POST['cover_image_url'] ?? ''),
+            'library_covers',
+            false
+        );
+        if (!$cover['ok']) {
+            self::flash('danger', (string) ($cover['error'] ?? 'Không thể đính kèm ảnh bìa.'));
+            $this->redirect('/sinh-vien/thu-vien');
+            return;
+        }
         try {
             $fileUrl = Uploader::store($_FILES['file'], 'library_contrib', Uploader::DOC_TYPES, (int) app_config('upload.max_bytes', 5242880));
-            $coverUrl = null;
-            if (isset($_FILES['cover_image']) && is_array($_FILES['cover_image']) && (int) ($_FILES['cover_image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-                $coverUrl = Uploader::store($_FILES['cover_image'], 'library_covers', Uploader::IMAGE_TYPES, (int) app_config('upload.max_bytes', 5242880));
-            }
+            $coverUrl = $cover['file_url'] ?? null;
         } catch (RuntimeException $e) {
             self::flash('danger', $e->getMessage());
             $this->redirect('/sinh-vien/thu-vien');

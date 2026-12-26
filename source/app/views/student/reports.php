@@ -4,6 +4,8 @@ use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\ReportService;
 /** @var array<int, array<string, mixed>> $reports */
+/** @var array<string, array<int, array{id: int, label: string}>> $targetOptions */
+$targetOptions = $targetOptions ?? [];
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Sinh viên / Báo cáo vi phạm</div>
@@ -27,12 +29,17 @@ use App\Services\ReportService;
                     </div>
                     <div class="col-6">
                         <label class="form-label small fw-semibold">Loại đối tượng</label>
-                        <select name="reported_type" class="form-select form-select-sm rounded-3">
+                        <select name="reported_type" id="reportedTypeSelect" class="form-select form-select-sm rounded-3">
                             <?php foreach (ReportService::TARGET_TYPES as $t): ?><option value="<?= e($t) ?>"><?= e(Labels::get('reported_type', $t)) ?></option><?php endforeach; ?>
                         </select>
                     </div>
                 </div>
-                <div class="mb-2"><label class="form-label small fw-semibold">Mã đối tượng bị báo cáo (ID) *</label><input type="number" name="reported_id" min="1" class="form-control form-control-sm rounded-3" required></div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold" for="reportedIdSelect">Đối tượng bị báo cáo *</label>
+                    <select name="reported_id" id="reportedIdSelect" class="form-select form-select-sm rounded-3" required>
+                        <option value="">Chọn đối tượng...</option>
+                    </select>
+                </div>
                 <div class="mb-2"><label class="form-label small fw-semibold">Mô tả chi tiết *</label><textarea name="description" rows="3" class="form-control form-control-sm rounded-3" required></textarea></div>
                 <div class="mb-2"><label class="form-label small fw-semibold">Đường dẫn đính kèm</label><input type="url" name="attachment_link" class="form-control form-control-sm rounded-3" placeholder="https://..."></div>
                 <div class="mb-3"><label class="form-label small fw-semibold">Tệp minh chứng</label><input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm rounded-3"></div>
@@ -73,3 +80,42 @@ use App\Services\ReportService;
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const typeSelect = document.getElementById('reportedTypeSelect');
+    const idSelect = document.getElementById('reportedIdSelect');
+    if (!typeSelect || !idSelect) return;
+
+    const optionsMap = <?= json_encode($targetOptions, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+
+    const populate = () => {
+        const type = typeSelect.value;
+        const list = Array.isArray(optionsMap[type]) ? optionsMap[type] : [];
+        idSelect.textContent = '';
+
+        if (list.length === 0) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'Không có đối tượng khả dụng';
+            idSelect.appendChild(opt);
+            return;
+        }
+
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = 'Chọn đối tượng...';
+        idSelect.appendChild(placeholder);
+
+        list.forEach((item) => {
+            const opt = document.createElement('option');
+            opt.value = String(item.id);
+            opt.textContent = item.label;
+            idSelect.appendChild(opt);
+        });
+    };
+
+    typeSelect.addEventListener('change', populate);
+    populate();
+});
+</script>

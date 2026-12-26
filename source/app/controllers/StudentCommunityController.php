@@ -8,6 +8,7 @@ use App\Core\Controller;
 use App\Core\Uploader;
 use App\Repositories\CommunityRepository;
 use App\Services\CommunityService;
+use App\Services\MediaImportService;
 use RuntimeException;
 
 final class StudentCommunityController extends Controller
@@ -31,22 +32,22 @@ final class StudentCommunityController extends Controller
     public function createPost(): void
     {
         $attachments = [];
-        if (isset($_FILES['attachment']) && is_array($_FILES['attachment']) && (int) ($_FILES['attachment']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-            try {
-                $ext = strtolower(pathinfo((string) ($_FILES['attachment']['name'] ?? ''), PATHINFO_EXTENSION));
-                $isVideo = in_array($ext, ['mp4', 'webm'], true);
-                $url = Uploader::store(
-                    $_FILES['attachment'],
-                    'community',
-                    $isVideo ? Uploader::VIDEO_TYPES : Uploader::IMAGE_TYPES,
-                    (int) app_config('upload.max_bytes', 5242880)
-                );
-                $attachments[] = ['file_type' => $isVideo ? 'VIDEO' : 'IMAGE', 'file_url' => $url];
-            } catch (RuntimeException $e) {
-                self::flash('danger', $e->getMessage());
-                $this->redirect('/sinh-vien/cong-dong');
-                return;
-            }
+        $media = (new MediaImportService())->resolveMediaInput(
+            isset($_FILES['attachment']) && is_array($_FILES['attachment']) ? $_FILES['attachment'] : null,
+            (string) ($_POST['attachment_url'] ?? ''),
+            'community',
+            true
+        );
+        if (!$media['ok']) {
+            self::flash('danger', (string) ($media['error'] ?? 'Không thể đính kèm ảnh/video.'));
+            $this->redirect('/sinh-vien/cong-dong');
+            return;
+        }
+        if (!empty($media['file_url'])) {
+            $attachments[] = [
+                'file_type' => (string) $media['file_type'],
+                'file_url'  => (string) $media['file_url'],
+            ];
         }
 
         $res = (new CommunityService())->createPost(

@@ -72,9 +72,12 @@ use App\Services\EventService;
                     <label class="form-label small fw-semibold">Mô tả <span class="text-danger">*</span></label>
                     <textarea name="description" rows="3" class="form-control form-control-sm rounded-3" required></textarea>
                 </div>
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="form-label small fw-semibold">Ảnh sự kiện</label>
                     <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3">
+                </div>
+                <div class="mb-3">
+                    <input type="url" name="image_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh sự kiện">
                 </div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100">Tạo sự kiện</button>
             </form>

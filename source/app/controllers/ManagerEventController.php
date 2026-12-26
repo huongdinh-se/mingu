@@ -9,7 +9,7 @@ use App\Core\Uploader;
 use App\Repositories\EventRepository;
 use App\Services\DeadlineService;
 use App\Services\EventService;
-use RuntimeException;
+use App\Services\MediaImportService;
 
 final class ManagerEventController extends Controller
 {
@@ -28,23 +28,19 @@ final class ManagerEventController extends Controller
     public function save(): void
     {
         $id = isset($_POST['id']) && $_POST['id'] !== '' ? (int) $_POST['id'] : null;
-        $imageUrl = null;
-        if (isset($_FILES['image']) && is_array($_FILES['image']) && (int) ($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-            try {
-                $imageUrl = Uploader::store(
-                    $_FILES['image'],
-                    'events',
-                    Uploader::IMAGE_TYPES,
-                    (int) app_config('upload.max_bytes', 5242880)
-                );
-            } catch (RuntimeException $e) {
-                self::flash('danger', $e->getMessage());
-                $this->redirect('/quan-ly/su-kien');
-                return;
-            }
+        $media = (new MediaImportService())->resolveMediaInput(
+            isset($_FILES['image']) && is_array($_FILES['image']) ? $_FILES['image'] : null,
+            (string) ($_POST['image_url'] ?? ''),
+            'events',
+            false
+        );
+        if (!$media['ok']) {
+            self::flash('danger', (string) ($media['error'] ?? 'Không thể đính kèm ảnh sự kiện.'));
+            $this->redirect('/quan-ly/su-kien');
+            return;
         }
 
-        $res = (new EventService())->saveEvent($id, (int) Auth::id(), $_POST, $imageUrl);
+        $res = (new EventService())->saveEvent($id, (int) Auth::id(), $_POST, $media['file_url'] ?? null);
         self::flash($res['ok'] ? 'success' : 'danger', $res['ok'] ? 'Đã lưu sự kiện (trạng thái Sắp diễn ra).' : ($res['error'] ?? 'Lỗi lưu sự kiện.'));
         $this->redirect('/quan-ly/su-kien');
     }

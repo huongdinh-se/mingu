@@ -10,7 +10,7 @@ use App\Repositories\FinanceRepository;
 use App\Repositories\MarketRepository;
 use App\Services\DeadlineService;
 use App\Services\MarketService;
-use RuntimeException;
+use App\Services\MediaImportService;
 
 final class StudentMarketController extends Controller
 {
@@ -36,17 +36,18 @@ final class StudentMarketController extends Controller
 
     public function createProduct(): void
     {
-        $imageUrl = null;
-        if (isset($_FILES['image']) && is_array($_FILES['image']) && (int) ($_FILES['image']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-            try {
-                $imageUrl = Uploader::store($_FILES['image'], 'products', Uploader::IMAGE_TYPES, (int) app_config('upload.max_bytes', 5242880));
-            } catch (RuntimeException $e) {
-                self::flash('danger', $e->getMessage());
-                $this->redirect('/sinh-vien/mua-ban');
-                return;
-            }
+        $media = (new MediaImportService())->resolveMediaInput(
+            isset($_FILES['image']) && is_array($_FILES['image']) ? $_FILES['image'] : null,
+            (string) ($_POST['image_url'] ?? ''),
+            'products',
+            false
+        );
+        if (!$media['ok']) {
+            self::flash('danger', (string) ($media['error'] ?? 'Không thể đính kèm ảnh sản phẩm.'));
+            $this->redirect('/sinh-vien/mua-ban');
+            return;
         }
-        $res = (new MarketService())->createProduct((int) Auth::id(), $_POST, $imageUrl);
+        $res = (new MarketService())->createProduct((int) Auth::id(), $_POST, $media['file_url'] ?? null);
         self::flash($res['ok'] ? 'success' : 'danger', $res['ok'] ? 'Đã đăng sản phẩm mới.' : ($res['error'] ?? 'Lỗi đăng sản phẩm.'));
         $this->redirect('/sinh-vien/mua-ban');
     }
@@ -110,17 +111,18 @@ final class StudentMarketController extends Controller
 
     public function openDispute(string $id): void
     {
-        $evidenceUrl = null;
-        if (isset($_FILES['evidence']) && is_array($_FILES['evidence']) && (int) ($_FILES['evidence']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-            try {
-                $evidenceUrl = Uploader::store($_FILES['evidence'], 'disputes', Uploader::IMAGE_TYPES, (int) app_config('upload.max_bytes', 5242880));
-            } catch (RuntimeException $e) {
-                self::flash('danger', $e->getMessage());
-                $this->redirect('/sinh-vien/mua-ban/gio-hang');
-                return;
-            }
+        $media = (new MediaImportService())->resolveMediaInput(
+            isset($_FILES['evidence']) && is_array($_FILES['evidence']) ? $_FILES['evidence'] : null,
+            (string) ($_POST['evidence_url'] ?? ''),
+            'disputes',
+            false
+        );
+        if (!$media['ok']) {
+            self::flash('danger', (string) ($media['error'] ?? 'Không thể đính kèm ảnh minh chứng.'));
+            $this->redirect('/sinh-vien/mua-ban/gio-hang');
+            return;
         }
-        $res = (new MarketService())->openDispute((int) $id, (int) Auth::id(), (string) ($_POST['reason'] ?? ''), $evidenceUrl);
+        $res = (new MarketService())->openDispute((int) $id, (int) Auth::id(), (string) ($_POST['reason'] ?? ''), $media['file_url'] ?? null);
         self::flash($res['ok'] ? 'warning' : 'danger', $res['ok'] ? 'Đã gửi tranh chấp cho quản lý mua bán xử lý.' : ($res['error'] ?? 'Lỗi.'));
         $this->redirect('/sinh-vien/mua-ban/gio-hang');
     }

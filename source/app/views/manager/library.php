@@ -56,6 +56,8 @@ use App\Services\LibraryService;
                     <div class="col-6"><input type="number" name="publication_year" value="2026" class="form-control form-control-sm rounded-3" placeholder="Năm XB"></div>
                 </div>
                 <div class="mb-2"><textarea name="description" rows="2" class="form-control form-control-sm rounded-3" placeholder="Mô tả *" required></textarea></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Ảnh bìa (tùy chọn)</label><input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3"></div>
+                <div class="mb-2"><input type="url" name="cover_image_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh bìa"></div>
                 <div class="mb-3"><label class="form-label small fw-semibold">Tệp (bắt buộc với bản điện tử)</label><input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control form-control-sm rounded-3"></div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100">Thêm tài liệu</button>
             </form>

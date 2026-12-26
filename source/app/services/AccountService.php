@@ -72,12 +72,16 @@ final class AccountService
         }
 
         $avatarUrl = $current['avatar_url'];
-        if ($avatarFile !== null && (int) ($avatarFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-            try {
-                $avatarUrl = Uploader::store($avatarFile, 'avatars', Uploader::IMAGE_TYPES, (int) app_config('upload.max_bytes', 5242880));
-            } catch (RuntimeException $e) {
-                $v->addError('avatar', $e->getMessage());
-            }
+        $avatarMedia = (new MediaImportService())->resolveMediaInput(
+            $avatarFile,
+            (string) ($input['avatar_url'] ?? ''),
+            'avatars',
+            false
+        );
+        if (!$avatarMedia['ok']) {
+            $v->addError('avatar', (string) ($avatarMedia['error'] ?? 'Không thể cập nhật ảnh đại diện.'));
+        } elseif (!empty($avatarMedia['file_url'])) {
+            $avatarUrl = (string) $avatarMedia['file_url'];
         }
 
         if (!$v->passes()) {

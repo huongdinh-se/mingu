@@ -9,16 +9,25 @@ use App\Services\MarketService;
 /** @var int $userId */
 /** @var array<string, string> $filters */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
     <div>
         <div class="small text-muted mb-1">Sinh viên / Mua bán</div>
-        <h1 class="h3 fw-bold mb-1">Mua bán sinh viên VKU</h1>
-        <p class="text-secondary mb-0">Chỉ hỗ trợ mua bán thanh toán bằng ví sinh viên (giữ tiền trung gian Escrow).</p>
+        <h1 class="h4 fw-bold mb-1">Mua bán sinh viên VKU</h1>
+        <p class="text-secondary small mb-0">Thanh toán bằng ví sinh viên với cơ chế giữ tiền trung gian (Escrow).</p>
     </div>
-    <div class="d-flex gap-2">
-        <a href="/sinh-vien/mua-ban/gio-hang" class="btn mingu-btn-navy mingu-btn-pill"><i class="bi bi-cart3 me-1"></i>Giỏ hàng &amp; Đơn mua (<?= (int) $cartCount ?>)</a>
-        <a href="/sinh-vien/mua-ban/don-ban" class="btn mingu-btn-outline mingu-btn-pill"><i class="bi bi-box-seam me-1"></i>Đơn bán</a>
+    <div class="mingu-tabs">
+        <a href="/sinh-vien/mua-ban" class="mingu-tab active">Tất cả mặt hàng</a>
+        <a href="/sinh-vien/mua-ban/gio-hang" class="mingu-tab">Giỏ hàng &amp; Đơn mua (<?= (int) $cartCount ?>)</a>
+        <a href="/sinh-vien/mua-ban/don-ban" class="mingu-tab">Đơn bán</a>
     </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a href="/sinh-vien/mua-ban" class="mingu-tab <?= ($filters['category'] ?? '') === '' ? 'active' : '' ?>" style="background:<?= ($filters['category'] ?? '') === '' ? '#18181B' : '#F4F4F5' ?>;">Tất cả</a>
+    <?php foreach (MarketService::CATEGORIES as $c): ?>
+        <?php $isAct = ($filters['category'] ?? '') === $c; ?>
+        <a href="/sinh-vien/mua-ban?category=<?= e($c) ?>" class="mingu-tab <?= $isAct ? 'active' : '' ?>" style="background:<?= $isAct ? '#18181B' : '#F4F4F5' ?>;"><?= e(Labels::get('product_category', $c)) ?></a>
+    <?php endforeach; ?>
 </div>
 
 <form method="get" action="/sinh-vien/mua-ban" class="row g-2 mb-4">
@@ -104,7 +113,8 @@ use App\Services\MarketService;
                 <div class="mb-2"><input type="text" name="delivery_method" class="form-control form-control-sm rounded-3" value="Giao trực tiếp" placeholder="Cách giao hàng"></div>
                 <div class="mb-2"><input type="text" name="pickup_address" class="form-control form-control-sm rounded-3" placeholder="Địa chỉ nhận hàng"></div>
                 <div class="mb-2"><textarea name="description" rows="2" class="form-control form-control-sm rounded-3" placeholder="Mô tả *" required></textarea></div>
-                <div class="mb-3"><input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3"></div>
+                <div class="mb-2"><label class="form-label small fw-semibold mb-1">Ảnh sản phẩm</label><input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3"></div>
+                <div class="mb-3"><input type="url" name="image_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh sản phẩm"></div>
                 <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm w-100">Đăng sản phẩm</button>
             </form>
         </div>

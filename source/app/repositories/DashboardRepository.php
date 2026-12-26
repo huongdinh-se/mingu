@@ -36,15 +36,23 @@ final class DashboardRepository
              ORDER BY event_time ASC LIMIT 1"
         )->fetch() ?: null;
 
-        $wStmt = $this->pdo->prepare('SELECT balance FROM wallet WHERE student_id = ? LIMIT 1');
+        $wStmt = $this->pdo->prepare('SELECT id, balance FROM wallet WHERE student_id = ? LIMIT 1');
         $wStmt->execute([$studentId]);
-        $walletBalance = (float) ($wStmt->fetchColumn() ?: 0);
+        $walletRow = $wStmt->fetch() ?: null;
+        $walletBalance = (float) ($walletRow['balance'] ?? 0);
 
-        $nStmt = $this->pdo->prepare(
-            'SELECT content, created_at FROM notification WHERE recipient_id = ? ORDER BY created_at DESC LIMIT 5'
-        );
-        $nStmt->execute([$studentId]);
-        $notifications = $nStmt->fetchAll();
+        $walletUpdatedAt = null;
+        if ($walletRow !== null) {
+            $wtStmt = $this->pdo->prepare(
+                "SELECT MAX(created_at) FROM wallet_transaction
+                 WHERE wallet_id = ? AND transaction_type IN ('TOP_UP', 'WITHDRAW', 'WITHDRAW_REFUND')"
+            );
+            $wtStmt->execute([(int) $walletRow['id']]);
+            $lastTopUpWithdraw = $wtStmt->fetchColumn();
+            if ($lastTopUpWithdraw) {
+                $walletUpdatedAt = (string) $lastTopUpWithdraw;
+            }
+        }
 
         // Recent real activities from DB
         $pStmt = $this->pdo->prepare(
@@ -53,7 +61,7 @@ final class DashboardRepository
              FROM procedure_request pr
              INNER JOIN `procedure` p ON p.id = pr.procedure_id
              WHERE pr.student_id = ?
-             ORDER BY pr.created_at DESC LIMIT 5"
+             ORDER BY pr.created_at DESC LIMIT 8"
         );
         $pStmt->execute([$studentId]);
         $activities = $pStmt->fetchAll();
@@ -63,7 +71,7 @@ final class DashboardRepository
             'upcoming_events'   => $upcomingEvents,
             'next_event'        => $nextEvent,
             'wallet_balance'    => $walletBalance,
-            'notifications'     => $notifications,
+            'wallet_updated_at' => $walletUpdatedAt,
             'activities'        => $activities,
         ];
     }

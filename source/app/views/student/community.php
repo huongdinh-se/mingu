@@ -8,15 +8,17 @@ use App\Services\CommunityService;
 /** @var bool $onlySaved */
 /** @var int $userId */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
     <div>
         <div class="small text-muted mb-1">Sinh viên / Cộng đồng</div>
-        <h1 class="h3 fw-bold mb-1">Cộng đồng sinh viên VKU</h1>
-        <p class="text-secondary mb-0">Đăng bài, thả tim, lưu bài, bình luận tối đa 2 cấp và kết nối trò chuyện.</p>
+        <h1 class="h4 fw-bold mb-1">Cộng đồng sinh viên VKU</h1>
+        <p class="text-secondary small mb-0">Đăng bài, tương tác, lưu bài và bình luận tối đa 2 cấp.</p>
     </div>
-    <a href="/sinh-vien/tro-chuyen" class="btn mingu-btn-navy mingu-btn-pill">
-        <i class="bi bi-chat-dots me-1"></i>Bạn bè &amp; Trò chuyện
-    </a>
+    <div class="mingu-tabs">
+        <a href="/sinh-vien/cong-dong" class="mingu-tab <?= !$onlySaved ? 'active' : '' ?>">Bảng tin</a>
+        <a href="/sinh-vien/cong-dong?saved=1" class="mingu-tab <?= $onlySaved ? 'active' : '' ?>">Đã lưu</a>
+        <a href="/sinh-vien/tro-chuyen" class="mingu-tab">Trò chuyện &amp; Bạn bè</a>
+    </div>
 </div>
 
 <div class="row g-4">
@@ -44,6 +46,7 @@ use App\Services\CommunityService;
                     </div>
                 </div>
                 <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm rounded-3" placeholder="Tiêu đề bài viết (tùy chọn)"></div>
+                <div class="mb-2"><input type="url" name="attachment_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh/video để tải về lưu trữ nội bộ (tùy chọn)"></div>
                 <div class="mb-3"><textarea name="content" rows="3" class="form-control form-control-sm rounded-3" placeholder="Bạn muốn chia sẻ điều gì hôm nay?" required></textarea></div>
                 <div class="d-flex justify-content-end"><button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm px-4">Đăng bài</button></div>
             </form>

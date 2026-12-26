@@ -10,11 +10,16 @@ use App\Core\Csrf;
 /** @var array<int, array<string, mixed>> $messages */
 /** @var array<int, array<string, mixed>> $members */
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
     <div>
         <div class="small text-muted mb-1"><a href="/sinh-vien/cong-dong" class="text-decoration-none text-muted">Cộng đồng</a> / Bạn bè &amp; Trò chuyện</div>
-        <h1 class="h3 fw-bold mb-1">Bạn bè &amp; Trò chuyện</h1>
-        <p class="text-secondary mb-0">Nhắn tin cá nhân hoặc nhóm không yêu cầu phải là bạn bè.</p>
+        <h1 class="h4 fw-bold mb-1">Bạn bè &amp; Trò chuyện</h1>
+        <p class="text-secondary small mb-0">Nhắn tin cá nhân hoặc nhóm không yêu cầu phải là bạn bè.</p>
+    </div>
+    <div class="mingu-tabs">
+        <a href="/sinh-vien/cong-dong" class="mingu-tab">Bảng tin</a>
+        <a href="/sinh-vien/cong-dong?saved=1" class="mingu-tab">Đã lưu</a>
+        <a href="/sinh-vien/tro-chuyen" class="mingu-tab active">Trò chuyện &amp; Bạn bè</a>
     </div>
 </div>
 

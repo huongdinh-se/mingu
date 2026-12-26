@@ -86,6 +86,37 @@ final class ReportRepository
         return $val !== false ? (string) $val : '(Đối tượng đã bị xóa hoặc không tồn tại)';
     }
 
+    /**
+     * Fetch safe selectable options for each reportable target type so users do not have to guess raw DB IDs.
+     *
+     * @return array<string, array<int, array{id: int, label: string}>>
+     */
+    public function listReportableTargets(): array
+    {
+        $queries = [
+            'POST'             => "SELECT id, CONCAT('#', id, ' — ', COALESCE(NULLIF(title, ''), LEFT(content, 55))) AS label FROM post WHERE status != 'DELETED' ORDER BY id DESC LIMIT 30",
+            'COMMENT'          => "SELECT id, CONCAT('#', id, ' — ', LEFT(content, 55)) AS label FROM comment ORDER BY id DESC LIMIT 30",
+            'EVENT_REVIEW'     => "SELECT id, CONCAT('#', id, ' — ', rating, '★: ', LEFT(content, 45)) AS label FROM event_review ORDER BY id DESC LIMIT 30",
+            'MATERIAL_REVIEW'  => "SELECT id, CONCAT('#', id, ' — ', rating, '★: ', LEFT(content, 45)) AS label FROM material_review ORDER BY id DESC LIMIT 30",
+            'PRODUCT_REVIEW'   => "SELECT id, CONCAT('#', id, ' — ', rating, '★: ', LEFT(content, 45)) AS label FROM product_review ORDER BY id DESC LIMIT 30",
+            'PRODUCT'          => "SELECT id, CONCAT('#', id, ' — ', name) AS label FROM product ORDER BY id DESC LIMIT 30",
+            'LIBRARY_MATERIAL' => "SELECT id, CONCAT('#', id, ' — ', title) AS label FROM library_material ORDER BY id DESC LIMIT 30",
+            'EVENT'            => "SELECT id, CONCAT('#', id, ' — ', name) AS label FROM `event` ORDER BY id DESC LIMIT 30",
+            'PROCEDURE'        => "SELECT id, CONCAT('#', id, ' — ', name) AS label FROM `procedure` ORDER BY id DESC LIMIT 30",
+            'ACCOUNT'          => "SELECT id, CONCAT('#', id, ' — ', full_name) AS label FROM account WHERE status = 'ACTIVE' ORDER BY id ASC LIMIT 30",
+        ];
+
+        $out = [];
+        foreach ($queries as $type => $sql) {
+            $rows = $this->pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+            $out[$type] = array_map(static fn(array $r): array => [
+                'id'    => (int) $r['id'],
+                'label' => (string) $r['label'],
+            ], $rows);
+        }
+        return $out;
+    }
+
     /** @return array<int, array<string, mixed>> */
     public function summaryPendingByFieldAndType(): array
     {

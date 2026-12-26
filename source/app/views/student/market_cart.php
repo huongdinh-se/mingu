@@ -90,6 +90,7 @@ foreach ($cartItems as $ci) {
                                     <?= Csrf::field() ?>
                                     <input type="text" name="reason" class="form-control form-control-sm rounded-pill flex-grow-1" placeholder="Lý do chưa nhận được sản phẩm *" required>
                                     <input type="file" name="evidence" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm" style="max-width:160px;">
+                                    <input type="url" name="evidence_url" class="form-control form-control-sm rounded-pill" style="max-width:210px;" placeholder="Hoặc dán URL ảnh minh chứng">
                                     <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Báo chưa nhận được</button>
                                 </form>
                             <?php endif; ?>
