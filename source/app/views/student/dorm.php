@@ -2,12 +2,7 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<int, array<string, mixed>> $prices */
-/** @var array<int, array<string, mixed>> $rooms */
-/** @var array<int, array<string, mixed>> $registrations */
-/** @var array<string, mixed>|null $residence */
-/** @var array<int, array<string, mixed>> $changeRequests */
-/** @var bool $hasRoomDebt */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Sinh viên / Ký túc xá</div>
@@ -16,9 +11,9 @@ use App\Core\Labels;
 </div>
 
 <?php if ($hasRoomDebt): ?>
-    <div class="alert alert-danger d-flex justify-content-between align-items-center flex-wrap gap-2 rounded-3 small mb-4">
+    <div class="alert mingu-alert-box d-flex justify-content-between align-items-center flex-wrap gap-2 mingu-rounded small mb-4">
         <span><i class="bi bi-exclamation-triangle-fill me-1"></i>Bạn đang có <strong>hóa đơn tiền phòng chưa thanh toán</strong> nên không thể đăng ký lưu trú mới.</span>
-        <a href="/sinh-vien/hoa-don" class="btn btn-sm btn-danger rounded-pill px-3">Thanh toán ngay</a>
+        <a href="/sinh-vien/hoa-don" class="btn btn-sm mingu-btn-dark rounded-pill px-3">Thanh toán ngay</a>
     </div>
 <?php endif; ?>
 
@@ -30,15 +25,15 @@ use App\Core\Labels;
                 <?= Csrf::field() ?>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Học kỳ đăng ký *</label>
-                    <input type="text" name="term" class="form-control form-control-sm rounded-3" value="Học kỳ 1 (2026-2027)" required>
+                    <input type="text" name="term" class="form-control form-control-sm mingu-rounded" value="Học kỳ 1 (2026-2027)" required>
                 </div>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Ngày bắt đầu lưu trú *</label>
-                    <input type="date" name="start_date" value="<?= date('Y-m-d') ?>" class="form-control form-control-sm rounded-3" required>
+                    <input type="date" name="start_date" value="<?= date('Y-m-d') ?>" class="form-control form-control-sm mingu-rounded" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Loại phòng &amp; Đơn giá/tháng *</label>
-                    <select name="room_price_id" class="form-select form-select-sm rounded-3" required>
+                    <select name="room_price_id" class="form-select form-select-sm mingu-rounded" required>
                         <?php foreach ($prices as $p): ?>
                             <option value="<?= (int) $p['id'] ?>">
                                 <?= (int) $p['capacity'] ?> người • <?= $p['has_air_conditioning'] ? 'Có ĐH' : 'Không ĐH' ?> • <?= e(Labels::get('dorm_standard', $p['standard'])) ?> — <?= e(format_vnd($p['monthly_price'])) ?>/tháng (5T: <?= e(format_vnd((float) $p['monthly_price'] * 5)) ?>)
@@ -57,7 +52,7 @@ use App\Core\Labels;
             <?php if ($residence === null): ?>
                 <p class="text-muted small mb-0">Bạn chưa có thông tin lưu trú đang hoạt động.</p>
             <?php else: ?>
-                <div class="row g-2 small bg-light p-3 rounded-3 border mb-3">
+                <div class="row g-2 small bg-light p-3 mingu-rounded mb-3">
                     <div class="col-md-6"><strong>Phòng:</strong> <?= e($residence['room_name']) ?> (<?= e($residence['building_name']) ?>, <?= e($residence['area_name']) ?>)</div>
                     <div class="col-md-6"><strong>Giường:</strong> #<?= (int) $residence['bed_id'] ?> (<?= e(Labels::get('bed_type', $residence['bed_type'])) ?>)</div>
                     <div class="col-md-6"><strong>Thời hạn:</strong> <?= e(format_date($residence['start_date'])) ?> → <?= e(format_date($residence['end_date'])) ?></div>
@@ -72,7 +67,7 @@ use App\Core\Labels;
                     <input type="hidden" name="residence_id" value="<?= (int) $residence['id'] ?>">
                     <div class="col-sm-4">
                         <label class="form-label small fw-semibold">Loại yêu cầu</label>
-                        <select name="change_type" class="form-select form-select-sm rounded-3">
+                        <select name="change_type" class="form-select form-select-sm mingu-rounded">
                             <option value="EXTEND">Gia hạn</option>
                             <option value="TRANSFER">Chuyển phòng</option>
                             <option value="TERMINATE">Chấm dứt</option>
@@ -80,7 +75,7 @@ use App\Core\Labels;
                     </div>
                     <div class="col-sm-4">
                         <label class="form-label small fw-semibold">Ngày kết thúc mới (nếu gia hạn)</label>
-                        <input type="date" name="new_end_date" class="form-control form-control-sm rounded-3">
+                        <input type="date" name="new_end_date" class="form-control form-control-sm mingu-rounded">
                     </div>
                     <div class="col-sm-4">
                         <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm w-100">Gửi yêu cầu</button>
@@ -119,7 +114,7 @@ use App\Core\Labels;
                                 <?php if ($rr['status'] === 'NEED_SUPPLEMENT'): ?>
                                     <form action="/sinh-vien/ky-tuc-xa/dang-ky/<?= (int) $rr['id'] ?>/bo-sung" method="post" enctype="multipart/form-data" class="d-inline-flex gap-1">
                                         <?= Csrf::field() ?>
-                                        <input type="file" name="supplement_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm" style="width:150px;" required>
+                                        <input type="file" name="supplement_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm mingu-w-150" required>
                                         <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-2">Tải lên</button>
                                     </form>
                                 <?php endif; ?>
@@ -132,7 +127,7 @@ use App\Core\Labels;
                                 <?php if (!in_array($rr['status'], ['CANCELLED', 'REJECTED'], true)): ?>
                                     <form action="/sinh-vien/ky-tuc-xa/dang-ky/<?= (int) $rr['id'] ?>/huy" method="post" class="d-inline">
                                         <?= Csrf::field() ?>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2" data-confirm="Hủy đăng ký lưu trú này? Nếu đã thanh toán sẽ hoàn đủ tiền vào ví.">Hủy</button>
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2" data-confirm="Hủy đăng ký lưu trú này? Nếu đã thanh toán sẽ hoàn đủ tiền vào ví.">Hủy</button>
                                     </form>
                                 <?php endif; ?>
                             </div>
@@ -184,7 +179,7 @@ use App\Core\Labels;
                     <td><?= $p['has_air_conditioning'] ? 'Có' : 'Không' ?></td>
                     <td><?= e(Labels::get('dorm_standard', $p['standard'])) ?></td>
                     <td class="text-end fw-semibold"><?= e(format_vnd($p['monthly_price'])) ?></td>
-                    <td class="text-end text-primary fw-semibold"><?= e(format_vnd((float) $p['monthly_price'] * 5)) ?></td>
+                    <td class="text-end mingu-text-strong fw-semibold"><?= e(format_vnd((float) $p['monthly_price'] * 5)) ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

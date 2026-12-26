@@ -1,4 +1,3 @@
-/* Mingu Gemini AI Assistant drawer client (zero API key in browser; talks only to PHP backend) */
 document.addEventListener('DOMContentLoaded', () => {
     const drawer = document.getElementById('aiDrawer');
     const toggle = document.getElementById('aiDrawerToggle');
@@ -73,7 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeDrawer = () => {
         drawer.classList.remove('open');
         drawer.setAttribute('aria-hidden', 'true');
-        // Reset conversation context on close so reopening starts fresh
         resetServerContext();
         showEmptyHint();
     };

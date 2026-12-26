@@ -2,15 +2,17 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<string, mixed> $profile */
-/** @var array<string, string> $errors */
+
 $role = (string) ($profile['role'] ?? '');
-$actionUrl = match ($role) {
-    'STUDENT' => '/sinh-vien/ho-so',
-    'MANAGER' => '/quan-ly/ho-so',
-    'ADMIN'   => '/quan-tri/ho-so',
-    default   => '/',
-};
+if ($role === 'STUDENT') {
+    $actionUrl = '/sinh-vien/ho-so';
+} elseif ($role === 'MANAGER') {
+    $actionUrl = '/quan-ly/ho-so';
+} elseif ($role === 'ADMIN') {
+    $actionUrl = '/quan-tri/ho-so';
+} else {
+    $actionUrl = '/';
+}
 ?>
 <div class="mb-3">
     <h1 class="h4 fw-bold mb-1">Hồ sơ cá nhân</h1>
@@ -22,10 +24,9 @@ $actionUrl = match ($role) {
         <div class="mingu-bento-panel h-100 d-flex flex-column justify-content-center align-items-center text-center">
             <?php if (!empty($profile['avatar_url'])): ?>
                 <img src="<?= e($profile['avatar_url']) ?>" alt="Ảnh đại diện"
-                     class="rounded-circle mb-3" width="116" height="116" style="object-fit:cover;">
+                     class="rounded-circle mb-3 mingu-cover" width="116" height="116">
             <?php else: ?>
-                <div class="rounded-circle mb-3 d-flex align-items-center justify-content-center"
-                     style="width:116px;height:116px;background:#E4E4E7;font-size:2.6rem;color:#52525B;">
+                <div class="rounded-circle mb-3 d-flex align-items-center justify-content-center mingu-profile-avatar-empty">
                     <i class="bi bi-person"></i>
                 </div>
             <?php endif; ?>
@@ -41,7 +42,7 @@ $actionUrl = match ($role) {
             </div>
 
             <?php if ($role === 'STUDENT'): ?>
-                <div class="w-100 text-start small d-flex flex-column gap-2 mt-2" style="max-width:320px;">
+                <div class="w-100 text-start small d-flex flex-column gap-2 mt-2 mingu-maxw-320">
                     <div class="d-flex justify-content-between py-1"><span class="text-muted">Lớp</span><span class="fw-semibold"><?= e($profile['class_name'] ?? '—') ?></span></div>
                     <div class="d-flex justify-content-between py-1"><span class="text-muted">Khoa</span><span class="fw-semibold text-end"><?= e($profile['faculty_name'] ?? '—') ?></span></div>
                     <div class="d-flex justify-content-between py-1"><span class="text-muted">GV hướng dẫn</span><span class="fw-semibold text-end"><?= e($profile['advisor_name'] ?? '—') ?></span></div>
@@ -53,7 +54,7 @@ $actionUrl = match ($role) {
                     </div>
                 </div>
             <?php elseif ($role === 'MANAGER'): ?>
-                <div class="w-100 small d-flex justify-content-between mt-2" style="max-width:320px;">
+                <div class="w-100 small d-flex justify-content-between mt-2 mingu-maxw-320">
                     <span class="text-muted">Lĩnh vực phụ trách</span>
                     <span class="fw-semibold"><?= e(Labels::get('managed_field', $profile['managed_field'] ?? null)) ?></span>
                 </div>
@@ -68,7 +69,7 @@ $actionUrl = match ($role) {
                 <?= Csrf::field() ?>
                 <div class="row g-2">
                     <div class="col-sm-6">
-                        <label class="form-label small fw-semibold mb-1">Họ và tên <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-semibold mb-1">Họ và tên <span class="mingu-text-strong">*</span></label>
                         <input type="text" name="full_name" class="form-control form-control-sm <?= isset($errors['full_name']) ? 'is-invalid' : '' ?>"
                                value="<?= e($profile['full_name'] ?? '') ?>" required>
                         <?php if (isset($errors['full_name'])): ?><div class="invalid-feedback"><?= e($errors['full_name']) ?></div><?php endif; ?>

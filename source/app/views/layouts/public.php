@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
-/** @var string $content */
-/** @var string $pageTitle */
-/** @var array<int, array{type: string, message: string}> $flash */
+
 $pageTitle = $pageTitle ?? 'Mingu – Dịch vụ Sinh viên VKU';
 $flash = $flash ?? [];
 ?>

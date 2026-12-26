@@ -4,20 +4,19 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 
-/** @var string $content */
-/** @var string $pageTitle */
-/** @var array<string, mixed>|null $currentUser */
-/** @var array<int, array{type: string, message: string}> $flash */
 $pageTitle = $pageTitle ?? 'Mingu – Dịch vụ Sinh viên VKU';
 $flash = $flash ?? [];
 $role = (string) ($currentUser['role'] ?? 'STUDENT');
 $managedField = (string) ($currentUser['managed_field'] ?? '');
-$roleLabel = match ($role) {
-    'STUDENT' => 'Sinh viên',
-    'MANAGER' => 'Khu vực quản lý',
-    'ADMIN'   => 'Quản trị hệ thống',
-    default   => 'Mingu',
-};
+if ($role === 'STUDENT') {
+    $roleLabel = 'Sinh viên';
+} elseif ($role === 'MANAGER') {
+    $roleLabel = 'Khu vực quản lý';
+} elseif ($role === 'ADMIN') {
+    $roleLabel = 'Quản trị hệ thống';
+} else {
+    $roleLabel = 'Mingu';
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -71,7 +70,7 @@ $roleLabel = match ($role) {
                         <?php endif; ?>
                         <span class="d-none d-sm-inline"><?= e($currentUser['full_name'] ?? 'Tài khoản') ?></span>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                    <ul class="dropdown-menu dropdown-menu-end">
                         <li><h6 class="dropdown-header"><?= e($currentUser['vku_email'] ?? '') ?></h6></li>
                         <?php if ($managedField !== ''): ?>
                             <li><span class="dropdown-item-text small text-muted">Lĩnh vực: <?= e(Labels::get('managed_field', $managedField)) ?></span></li>
@@ -80,7 +79,7 @@ $roleLabel = match ($role) {
                         <li>
                             <form action="/dang-xuat" method="post" class="px-2">
                                 <?= Csrf::field() ?>
-                                <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                                <button type="submit" class="btn btn-sm mingu-btn-outline w-100">
                                     <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất
                                 </button>
                             </form>

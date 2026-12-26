@@ -53,7 +53,7 @@ return [
         'ip_max_per_hour'   => max(1, Env::int('AI_IP_MAX_REQUESTS_PER_HOUR', 100)),
         'ip_max_per_day'    => max(1, Env::int('AI_IP_MAX_REQUESTS_PER_DAY', 300)),
     ],
-    // Demo bank QR metadata for wallet top-up UI (not a secret)
+
     'bank_qr' => [
         'bank_name'      => 'VietinBank (Demo)',
         'account_number' => '112233445566',

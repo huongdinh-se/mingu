@@ -2,10 +2,7 @@
 declare(strict_types=1);
 use App\Core\Labels;
 use App\Services\EventService;
-/** @var array<int, array<string, mixed>> $events */
-/** @var array<int, array<string, mixed>> $myRegistrations */
-/** @var int $totalPoints */
-/** @var array<string, string> $filters */
+
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
     <div>
@@ -15,7 +12,7 @@ use App\Services\EventService;
     </div>
     <div class="mingu-stat-card py-2 px-4 text-end">
         <div class="small text-muted fw-semibold">Điểm rèn luyện đã ghi nhận</div>
-        <div class="h4 fw-bold text-primary mb-0">+<?= (int) $totalPoints ?> điểm</div>
+        <div class="h4 fw-bold mingu-text-strong mb-0">+<?= (int) $totalPoints ?> điểm</div>
     </div>
 </div>
 
@@ -93,7 +90,7 @@ use App\Services\EventService;
                         </td>
                         <td class="small">
                             <?php if (($mr['training_point_status'] ?? '') === 'RECORDED'): ?>
-                                <span class="fw-bold text-success">+<?= (int) $mr['training_points'] ?> điểm</span>
+                                <span class="fw-bold mingu-text-strong">+<?= (int) $mr['training_points'] ?> điểm</span>
                             <?php elseif (!empty($mr['training_point_status'])): ?>
                                 <span class="mingu-badge <?= e(Labels::badgeClass($mr['training_point_status'])) ?>"><?= e(Labels::get('training_point_status', $mr['training_point_status'])) ?></span>
                             <?php else: ?>—<?php endif; ?>

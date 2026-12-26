@@ -8,7 +8,7 @@ declare(strict_types=1);
 <aside class="mingu-ai-drawer" id="aiDrawer" aria-hidden="true">
     <div class="mingu-ai-header">
         <div class="d-flex align-items-center gap-2">
-            <img src="/library/images/mingu_icon.png" alt="Mingu" width="36" height="36" style="object-fit:contain;">
+            <img src="/library/images/mingu_icon.png" alt="Mingu" width="36" height="36" class="mingu-icon-contain">
             <div>
                 <div class="fw-bold lh-sm">mingu</div>
                 <div class="small text-muted">Để mình giúp bạn giải đáp thắc mắc nhé!</div>

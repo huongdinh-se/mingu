@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-/** @var string $errorMessage */
+
 ?>
 <div class="mingu-center-card text-center mx-auto my-5">
     <div class="display-4 fw-bold text-dark mb-2">404</div>

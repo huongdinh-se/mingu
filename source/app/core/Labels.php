@@ -3,9 +3,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Complete Vietnamese display label & badge mapping for every status/category code in Table 2.34.
- */
 final class Labels
 {
     public const MAP = [
@@ -384,28 +381,44 @@ final class Labels
         return self::MAP[$group][$code] ?? $code;
     }
 
+
+
     public static function badgeClass(?string $code): string
     {
-        return match ($code) {
+        $successCodes = [
             'ACTIVE', 'APPROVED', 'COMPLETED', 'PAID', 'DONE', 'AVAILABLE', 'IN_STOCK',
             'PRESENT', 'RECORDED', 'RETURNED', 'CONFIRMED', 'ACCEPTED', 'RESOLVED',
-            'STUDYING', 'VISIBLE', 'RELEASED', 'GOOD', 'VACANT', 'FREE'
-                => 'badge-soft-success',
-
+            'STUDYING', 'VISIBLE', 'RELEASED', 'GOOD', 'VACANT', 'FREE',
+        ];
+        $warningCodes = [
             'PENDING', 'OPEN', 'PROCESSING', 'AWAITING_PAYMENT', 'NEED_SUPPLEMENT',
             'DEFERRED', 'CLAIMED', 'BORROWING', 'EXPIRING', 'MAINTENANCE', 'OCCUPIED',
-            'HELD', 'RESTRICTED', 'REGISTERED'
-                => 'badge-soft-warning',
-
+            'HELD', 'RESTRICTED', 'REGISTERED',
+        ];
+        $dangerCodes = [
             'LOCKED', 'REJECTED', 'CANCELLED', 'OVERDUE', 'EXPIRED', 'UNPAID', 'DROPPED',
             'DISPUTED', 'LOST', 'DAMAGED', 'HIDDEN', 'DELETED', 'STOPPED', 'UNAVAILABLE',
-            'INACTIVE', 'ABSENT', 'OUT_OF_STOCK', 'VOIDED'
-                => 'badge-soft-danger',
+            'INACTIVE', 'ABSENT', 'OUT_OF_STOCK', 'VOIDED',
+        ];
+        $infoCodes = [
+            'SHIPPING', 'DELIVERED', 'GRADUATED', 'UPCOMING', 'ONGOING', 'ENDED', 'FULL',
+        ];
 
-            'SHIPPING', 'DELIVERED', 'GRADUATED', 'UPCOMING', 'ONGOING', 'ENDED', 'FULL'
-                => 'badge-soft-info',
-
-            default => 'badge-soft-neutral',
-        };
+        if ($code === null) {
+            return 'badge-soft-neutral';
+        }
+        if (in_array($code, $successCodes, true)) {
+            return 'badge-soft-success';
+        }
+        if (in_array($code, $warningCodes, true)) {
+            return 'badge-soft-warning';
+        }
+        if (in_array($code, $dangerCodes, true)) {
+            return 'badge-soft-danger';
+        }
+        if (in_array($code, $infoCodes, true)) {
+            return 'badge-soft-info';
+        }
+        return 'badge-soft-neutral';
     }
 }

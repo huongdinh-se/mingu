@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Global view helpers (escaping, formatting, active nav state).
- */
-
 if (!function_exists('e')) {
     function e(mixed $value): string
     {
@@ -13,6 +9,7 @@ if (!function_exists('e')) {
 }
 
 if (!function_exists('format_vnd')) {
+
     function format_vnd(float|int|string $amount): string
     {
         return number_format((float) $amount, 0, ',', '.') . 'đ';
@@ -20,6 +17,7 @@ if (!function_exists('format_vnd')) {
 }
 
 if (!function_exists('format_date')) {
+
     function format_date(?string $date): string
     {
         if (!$date) {
@@ -31,6 +29,7 @@ if (!function_exists('format_date')) {
 }
 
 if (!function_exists('format_datetime')) {
+
     function format_datetime(?string $dt): string
     {
         if (!$dt) {
@@ -42,6 +41,7 @@ if (!function_exists('format_datetime')) {
 }
 
 if (!function_exists('current_path')) {
+
     function current_path(): string
     {
         $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
@@ -51,6 +51,7 @@ if (!function_exists('current_path')) {
 }
 
 if (!function_exists('is_active_nav')) {
+
     function is_active_nav(string $prefix): bool
     {
         $curr = current_path();
@@ -62,10 +63,7 @@ if (!function_exists('is_active_nav')) {
 }
 
 if (!function_exists('app_config')) {
-    /**
-     * @param mixed $default
-     * @return mixed
-     */
+
     function app_config(string $dotKey, mixed $default = null): mixed
     {
         $cfg = $GLOBALS['mingu_config'] ?? [];

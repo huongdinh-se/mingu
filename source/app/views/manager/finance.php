@@ -2,13 +2,7 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<string, mixed> $fund */
-/** @var array<int, array<string, mixed>> $fundTxs */
-/** @var array<int, array<string, mixed>> $topUps */
-/** @var array<int, array<string, mixed>> $withdrawals */
-/** @var array<int, array<string, mixed>> $fundRequests */
-/** @var array<int, array<string, mixed>> $students */
-/** @var int $managerId */
+
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
     <div>
@@ -18,11 +12,10 @@ use App\Core\Labels;
     </div>
     <div class="mingu-stat-card py-2 px-4 text-end">
         <div class="small text-muted fw-semibold">Số dư quỹ trường</div>
-        <div class="h4 fw-bold text-primary mb-0"><?= e(format_vnd($fund['balance'] ?? 0)) ?></div>
+        <div class="h4 fw-bold mingu-text-strong mb-0"><?= e(format_vnd($fund['balance'] ?? 0)) ?></div>
     </div>
 </div>
 
-<!-- 1. Top-up approvals -->
 <h2 class="h5 fw-bold mb-2">Yêu cầu nạp ví sinh viên</h2>
 <div class="mingu-table-wrap mb-4">
     <table class="table mingu-table">
@@ -44,14 +37,14 @@ use App\Core\Labels;
                                     <form action="/quan-ly/tai-chinh/nap-tien/<?= (int) $t['id'] ?>/duyet" method="post" class="d-inline">
                                         <?= Csrf::field() ?>
                                         <input type="hidden" name="decision" value="approve">
-                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3"
+                                        <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-3"
                                                 data-confirm="Duyệt nạp <?= e(format_vnd($t['amount'])) ?> vào ví <?= e($t['student_name']) ?>?">Duyệt</button>
                                     </form>
                                     <form action="/quan-ly/tai-chinh/nap-tien/<?= (int) $t['id'] ?>/duyet" method="post" class="d-inline-flex gap-1">
                                         <?= Csrf::field() ?>
                                         <input type="hidden" name="decision" value="reject">
-                                        <input type="text" name="reject_reason" class="form-control form-control-sm rounded-pill" style="width:150px;" placeholder="Lý do từ chối" required>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                        <input type="text" name="reject_reason" class="form-control form-control-sm rounded-pill mingu-w-150" placeholder="Lý do từ chối" required>
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                     </form>
                                 </div>
                             <?php else: ?>
@@ -65,7 +58,6 @@ use App\Core\Labels;
     </table>
 </div>
 
-<!-- 2. Withdrawal approvals -->
 <h2 class="h5 fw-bold mb-2">Yêu cầu rút ví sinh viên</h2>
 <div class="mingu-table-wrap mb-4">
     <table class="table mingu-table">
@@ -90,14 +82,14 @@ use App\Core\Labels;
                                     <form action="/quan-ly/tai-chinh/rut-tien/<?= (int) $w['id'] ?>/duyet" method="post" enctype="multipart/form-data" class="d-flex gap-1 align-items-center">
                                         <?= Csrf::field() ?>
                                         <input type="hidden" name="decision" value="approve">
-                                        <input type="file" name="proof_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm" style="width:165px;" required>
-                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Duyệt</button>
+                                        <input type="file" name="proof_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mingu-w-165" required>
+                                        <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-3">Duyệt</button>
                                     </form>
                                     <form action="/quan-ly/tai-chinh/rut-tien/<?= (int) $w['id'] ?>/duyet" method="post" class="d-flex gap-1 align-items-center">
                                         <?= Csrf::field() ?>
                                         <input type="hidden" name="decision" value="reject">
-                                        <input type="text" name="reject_reason" class="form-control form-control-sm rounded-pill" style="width:165px;" placeholder="Lý do từ chối" required>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                        <input type="text" name="reject_reason" class="form-control form-control-sm rounded-pill mingu-w-165" placeholder="Lý do từ chối" required>
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                     </form>
                                 </div>
                             <?php else: ?>
@@ -111,7 +103,6 @@ use App\Core\Labels;
     </table>
 </div>
 
-<!-- 3. Fund Deposit/Withdraw & Transfer to Student -->
 <div class="row g-4 mb-4">
     <div class="col-lg-6">
         <div class="mingu-card h-100">
@@ -122,19 +113,19 @@ use App\Core\Labels;
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Loại yêu cầu</label>
-                        <select name="request_type" class="form-select form-select-sm rounded-3" required>
+                        <select name="request_type" class="form-select form-select-sm mingu-rounded" required>
                             <option value="DEPOSIT">Nạp quỹ</option>
                             <option value="WITHDRAW">Rút quỹ</option>
                         </select>
                     </div>
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Số tiền (đ)</label>
-                        <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm rounded-3" required>
+                        <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm mingu-rounded" required>
                     </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Ảnh chứng từ (nếu có)</label>
-                    <input type="file" name="evidence_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3">
+                    <input type="file" name="evidence_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mingu-rounded">
                 </div>
                 <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm px-4">Gửi yêu cầu quỹ</button>
             </form>
@@ -148,7 +139,7 @@ use App\Core\Labels;
                 <?= Csrf::field() ?>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Sinh viên nhận</label>
-                    <select name="recipient_id" class="form-select form-select-sm rounded-3" required>
+                    <select name="recipient_id" class="form-select form-select-sm mingu-rounded" required>
                         <option value="">-- Chọn sinh viên --</option>
                         <?php foreach ($students as $st): ?>
                             <option value="<?= (int) $st['id'] ?>"><?= e($st['full_name']) ?> (<?= e($st['class_name']) ?> — <?= e($st['vku_email']) ?>)</option>
@@ -157,7 +148,7 @@ use App\Core\Labels;
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Số tiền chuyển (đ)</label>
-                    <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm rounded-3" required>
+                    <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm mingu-rounded" required>
                 </div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm px-4"
                         data-confirm="Chuyển tiền từ quỹ trường sang giữ trung gian cho sinh viên đã chọn?">
@@ -168,7 +159,6 @@ use App\Core\Labels;
     </div>
 </div>
 
-<!-- 4. Fund Requests List -->
 <h2 class="h5 fw-bold mb-2">Danh sách yêu cầu quỹ &amp; chuyển tiền</h2>
 <div class="mingu-table-wrap mb-4">
     <table class="table mingu-table">
@@ -193,13 +183,13 @@ use App\Core\Labels;
                                         <form action="/quan-ly/tai-chinh/quy/<?= (int) $fr['id'] ?>/duyet" method="post" class="d-inline">
                                             <?= Csrf::field() ?>
                                             <input type="hidden" name="decision" value="approve">
-                                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Duyệt</button>
+                                            <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-3">Duyệt</button>
                                         </form>
                                         <form action="/quan-ly/tai-chinh/quy/<?= (int) $fr['id'] ?>/duyet" method="post" class="d-inline-flex gap-1">
                                             <?= Csrf::field() ?>
                                             <input type="hidden" name="decision" value="reject">
-                                            <input type="text" name="reject_reason" class="form-control form-control-sm rounded-pill" style="width:130px;" placeholder="Lý do" required>
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                            <input type="text" name="reject_reason" class="form-control form-control-sm rounded-pill mingu-w-130" placeholder="Lý do" required>
+                                            <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                         </form>
                                     </div>
                                 <?php endif; ?>
@@ -214,7 +204,6 @@ use App\Core\Labels;
     </table>
 </div>
 
-<!-- 5. Fund Transactions Ledger -->
 <h2 class="h5 fw-bold mb-2">Lịch sử thu chi quỹ trường</h2>
 <div class="mingu-table-wrap">
     <table class="table mingu-table">
@@ -228,7 +217,7 @@ use App\Core\Labels;
                         <td class="text-muted"><?= e(format_datetime($ft['created_at'])) ?></td>
                         <td><span class="mingu-badge <?= $ft['transaction_type'] === 'INCOME' ? 'badge-soft-success' : 'badge-soft-danger' ?>"><?= e(Labels::get('fund_tx_type', $ft['transaction_type'])) ?></span></td>
                         <td class="small"><?= $ft['invoice_id'] ? 'Hóa đơn #' . (int) $ft['invoice_id'] : 'Yêu cầu quỹ #' . (int) $ft['fund_request_id'] ?></td>
-                        <td class="text-end fw-semibold <?= $ft['transaction_type'] === 'INCOME' ? 'text-success' : 'text-danger' ?>">
+                        <td class="text-end fw-semibold <?= $ft['transaction_type'] === 'INCOME' ? 'mingu-text-strong' : 'mingu-text-strong' ?>">
                             <?= $ft['transaction_type'] === 'INCOME' ? '+' : '-' ?><?= e(format_vnd($ft['amount'])) ?>
                         </td>
                     </tr>

@@ -6,9 +6,6 @@ namespace App\Core;
 use finfo;
 use RuntimeException;
 
-/**
- * Safe file uploader with extension + MIME verification, size limit, and random filenames.
- */
 final class Uploader
 {
     public const IMAGE_TYPES = [
@@ -32,19 +29,18 @@ final class Uploader
         'webm' => 'video/webm',
     ];
 
-    /**
-     * @param array<string, mixed> $file $_FILES entry
-     * @param array<string, string> $allowedMap extension => mime
-     */
     public static function store(array $file, string $subDir, array $allowedMap, int $maxBytes): string
     {
         $error = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
         if ($error !== UPLOAD_ERR_OK) {
-            throw new RuntimeException(match ($error) {
-                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Tệp tải lên vượt quá dung lượng cho phép.',
-                UPLOAD_ERR_NO_FILE => 'Vui lòng chọn tệp tải lên.',
-                default => 'Không thể tải tệp lên. Vui lòng thử lại.',
-            });
+            if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
+                $message = 'Tệp tải lên vượt quá dung lượng cho phép.';
+            } elseif ($error === UPLOAD_ERR_NO_FILE) {
+                $message = 'Vui lòng chọn tệp tải lên.';
+            } else {
+                $message = 'Không thể tải tệp lên. Vui lòng thử lại.';
+            }
+            throw new RuntimeException($message);
         }
 
         $tmpName = (string) ($file['tmp_name'] ?? '');

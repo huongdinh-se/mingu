@@ -2,10 +2,7 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<string, mixed> $material */
-/** @var array<int, array<string, mixed>> $reviews */
-/** @var bool $hasAccess */
-/** @var bool $hasFine */
+
 ?>
 <div class="mb-3">
     <div class="small text-muted mb-1"><a href="/sinh-vien/thu-vien" class="text-decoration-none text-muted">Thư viện</a> / Chi tiết tài liệu</div>
@@ -22,7 +19,7 @@ use App\Core\Labels;
     <div class="col-lg-7 d-flex flex-column gap-4">
         <div class="mingu-card">
             <p><?= nl2br(e($material['description'])) ?></p>
-            <div class="row g-2 small text-secondary bg-light p-3 rounded-3 border">
+            <div class="row g-2 small text-secondary bg-light p-3 mingu-rounded">
                 <div class="col-md-6"><strong>Tác giả:</strong> <?= e($material['author'] ?: '—') ?></div>
                 <div class="col-md-6"><strong>NXB:</strong> <?= e($material['publisher'] ?: '—') ?></div>
                 <div class="col-md-6"><strong>Năm XB:</strong> <?= e($material['publication_year'] ?: '—') ?></div>
@@ -38,15 +35,15 @@ use App\Core\Labels;
 
         <div class="mingu-card">
             <h5 class="fw-bold mb-3">Đánh giá tài liệu (<?= count($reviews) ?>)</h5>
-            <form action="/sinh-vien/thu-vien/<?= (int) $material['id'] ?>/danh-gia" method="post" class="mb-4 pb-3 border-bottom">
+            <form action="/sinh-vien/thu-vien/<?= (int) $material['id'] ?>/danh-gia" method="post" class="mb-4 pb-3">
                 <?= Csrf::field() ?>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-4">
-                        <select name="rating" class="form-select form-select-sm rounded-3">
+                        <select name="rating" class="form-select form-select-sm mingu-rounded">
                             <option value="5">5 sao</option><option value="4">4 sao</option><option value="3">3 sao</option><option value="2">2 sao</option><option value="1">1 sao</option>
                         </select>
                     </div>
-                    <div class="col-sm-8"><input type="text" name="content" class="form-control form-control-sm rounded-3" placeholder="Nhận xét về tài liệu..." required></div>
+                    <div class="col-sm-8"><input type="text" name="content" class="form-control form-control-sm mingu-rounded" placeholder="Nhận xét về tài liệu..." required></div>
                 </div>
                 <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm px-4">Gửi đánh giá</button>
             </form>
@@ -55,8 +52,8 @@ use App\Core\Labels;
             <?php else: ?>
                 <div class="d-flex flex-column gap-3">
                     <?php foreach ($reviews as $rv): ?>
-                        <div class="border-bottom pb-2">
-                            <div class="d-flex justify-content-between"><strong class="small"><?= e($rv['student_name']) ?></strong><span class="text-warning small"><?= str_repeat('★', (int) $rv['rating']) ?></span></div>
+                        <div class="pb-2">
+                            <div class="d-flex justify-content-between"><strong class="small"><?= e($rv['student_name']) ?></strong><span class="mingu-text-muted small"><?= str_repeat('★', (int) $rv['rating']) ?></span></div>
                             <div class="small text-secondary"><?= e($rv['content']) ?></div>
                         </div>
                     <?php endforeach; ?>
@@ -70,14 +67,14 @@ use App\Core\Labels;
             <?php if ($material['material_type'] === 'print'): ?>
                 <h5 class="fw-bold mb-2">Mượn sách in</h5>
                 <?php if ($hasFine): ?>
-                    <div class="alert alert-danger small rounded-3">Bạn đang có hóa đơn phạt chưa thanh toán.</div>
+                    <div class="alert mingu-alert-box small mingu-rounded">Bạn đang có hóa đơn phạt chưa thanh toán.</div>
                 <?php elseif ((int) $material['available_copies'] > 0 && $material['status'] === 'AVAILABLE'): ?>
                     <form action="/sinh-vien/thu-vien/phieu-muon" method="post">
                         <?= Csrf::field() ?>
                         <input type="hidden" name="material_ids[]" value="<?= (int) $material['id'] ?>">
                         <div class="mb-3">
                             <label class="form-label small fw-semibold">Hạn trả</label>
-                            <input type="date" name="due_date" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d', strtotime('+14 days')) ?>" class="form-control form-control-sm rounded-3" required>
+                            <input type="date" name="due_date" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d', strtotime('+14 days')) ?>" class="form-control form-control-sm mingu-rounded" required>
                         </div>
                         <button type="submit" class="btn mingu-btn-navy mingu-btn-pill w-100">Tạo phiếu mượn cuốn này</button>
                     </form>
@@ -96,11 +93,11 @@ use App\Core\Labels;
                         <?= Csrf::field() ?>
                         <div class="mb-2">
                             <label class="form-label small fw-semibold">Lý do mượn *</label>
-                            <textarea name="reason" rows="3" class="form-control form-control-sm rounded-3" required></textarea>
+                            <textarea name="reason" rows="3" class="form-control form-control-sm mingu-rounded" required></textarea>
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-semibold">Số ngày mượn *</label>
-                            <input type="number" name="borrow_days" min="1" max="30" value="7" class="form-control form-control-sm rounded-3" required>
+                            <input type="number" name="borrow_days" min="1" max="30" value="7" class="form-control form-control-sm mingu-rounded" required>
                         </div>
                         <button type="submit" class="btn mingu-btn-navy mingu-btn-pill w-100">Gửi yêu cầu mượn</button>
                     </form>

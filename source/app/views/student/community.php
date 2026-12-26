@@ -3,10 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\CommunityService;
-/** @var array<int, array<string, mixed>> $posts */
-/** @var string $postType */
-/** @var bool $onlySaved */
-/** @var int $userId */
+
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
     <div>
@@ -29,25 +26,25 @@ use App\Services\CommunityService;
                 <?= Csrf::field() ?>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-4">
-                        <select name="post_type" class="form-select form-select-sm rounded-3">
+                        <select name="post_type" class="form-select form-select-sm mingu-rounded">
                             <?php foreach (CommunityService::POST_TYPES as $t): ?>
                                 <option value="<?= e($t) ?>"><?= e(Labels::get('post_type', $t)) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div class="col-sm-4">
-                        <select name="visibility" class="form-select form-select-sm rounded-3">
+                        <select name="visibility" class="form-select form-select-sm mingu-rounded">
                             <option value="PUBLIC">Công khai</option>
                             <option value="FRIENDS">Bạn bè</option>
                         </select>
                     </div>
                     <div class="col-sm-4">
-                        <input type="file" name="attachment" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="form-control form-control-sm rounded-3">
+                        <input type="file" name="attachment" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="form-control form-control-sm mingu-rounded">
                     </div>
                 </div>
-                <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm rounded-3" placeholder="Tiêu đề bài viết (tùy chọn)"></div>
-                <div class="mb-2"><input type="url" name="attachment_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh/video để tải về lưu trữ nội bộ (tùy chọn)"></div>
-                <div class="mb-3"><textarea name="content" rows="3" class="form-control form-control-sm rounded-3" placeholder="Bạn muốn chia sẻ điều gì hôm nay?" required></textarea></div>
+                <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm mingu-rounded" placeholder="Tiêu đề bài viết (tùy chọn)"></div>
+                <div class="mb-2"><input type="url" name="attachment_url" class="form-control form-control-sm mingu-rounded" placeholder="Hoặc dán URL ảnh/video để tải về lưu trữ nội bộ (tùy chọn)"></div>
+                <div class="mb-3"><textarea name="content" rows="3" class="form-control form-control-sm mingu-rounded" placeholder="Bạn muốn chia sẻ điều gì hôm nay?" required></textarea></div>
                 <div class="d-flex justify-content-end"><button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm px-4">Đăng bài</button></div>
             </form>
         </div>
@@ -87,7 +84,7 @@ use App\Services\CommunityService;
                                     </form>
                                     <form action="/sinh-vien/cong-dong/bai-viet/<?= (int) $p['id'] ?>/trang-thai" method="post" class="d-inline">
                                         <?= Csrf::field() ?><input type="hidden" name="status" value="DELETED">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2" data-confirm="Xóa bài viết này?">Xóa</button>
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2" data-confirm="Xóa bài viết này?">Xóa</button>
                                     </form>
                                 </div>
                             <?php endif; ?>
@@ -98,40 +95,39 @@ use App\Services\CommunityService;
 
                         <?php foreach ($p['attachments'] as $att): ?>
                             <?php if ($att['file_type'] === 'IMAGE'): ?>
-                                <img src="<?= e($att['file_url']) ?>" alt="Đính kèm" class="img-fluid rounded-3 border mb-2" style="max-height:360px;">
+                                <img src="<?= e($att['file_url']) ?>" alt="Đính kèm" class="img-fluid mingu-rounded mb-2 mingu-post-media">
                             <?php else: ?>
-                                <video src="<?= e($att['file_url']) ?>" controls class="w-100 rounded-3 border mb-2" style="max-height:360px;"></video>
+                                <video src="<?= e($att['file_url']) ?>" controls class="w-100 mingu-rounded mb-2 mingu-post-media"></video>
                             <?php endif; ?>
                         <?php endforeach; ?>
 
-                        <div class="d-flex gap-3 align-items-center border-top border-bottom py-2 my-2 small">
+                        <div class="d-flex gap-3 align-items-center py-2 my-2 small">
                             <form action="/sinh-vien/cong-dong/bai-viet/<?= (int) $p['id'] ?>/thich" method="post" class="d-inline">
                                 <?= Csrf::field() ?>
-                                <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent <?= $p['is_liked'] ? 'text-danger fw-bold' : 'text-secondary' ?>">
+                                <button type="submit" class="btn btn-sm p-0 bg-transparent <?= $p['is_liked'] ? 'mingu-text-strong fw-bold' : 'text-secondary' ?>">
                                     <i class="bi <?= $p['is_liked'] ? 'bi-heart-fill' : 'bi-heart' ?> me-1"></i>Thả tim (<?= (int) $p['like_count'] ?>)
                                 </button>
                             </form>
                             <form action="/sinh-vien/cong-dong/bai-viet/<?= (int) $p['id'] ?>/luu" method="post" class="d-inline">
                                 <?= Csrf::field() ?>
-                                <button type="submit" class="btn btn-sm p-0 border-0 bg-transparent <?= $p['is_saved'] ? 'text-primary fw-bold' : 'text-secondary' ?>">
+                                <button type="submit" class="btn btn-sm p-0 bg-transparent <?= $p['is_saved'] ? 'mingu-text-strong fw-bold' : 'text-secondary' ?>">
                                     <i class="bi <?= $p['is_saved'] ? 'bi-bookmark-fill' : 'bi-bookmark' ?> me-1"></i><?= $p['is_saved'] ? 'Đã lưu' : 'Lưu bài' ?>
                                 </button>
                             </form>
                             <span class="text-secondary"><i class="bi bi-chat me-1"></i>Bình luận (<?= (int) $p['comment_count'] ?>)</span>
                         </div>
 
-                        <!-- Comments (max 2 levels) -->
                         <div class="d-flex flex-column gap-2 mb-2">
                             <?php foreach ($p['comments'] as $c): ?>
-                                <div class="bg-light rounded-3 px-3 py-2 small">
+                                <div class="bg-light mingu-rounded px-3 py-2 small">
                                     <strong><?= e($c['author_name']) ?>:</strong> <?= e($c['content']) ?>
-                                    <div class="text-muted" style="font-size:0.75rem;"><?= e(format_datetime($c['created_at'])) ?></div>
+                                    <div class="text-muted mingu-comment-time"><?= e(format_datetime($c['created_at'])) ?></div>
                                     <?php if (!empty($c['replies'])): ?>
-                                        <div class="ms-3 mt-2 d-flex flex-column gap-1 border-start ps-2">
+                                        <div class="ms-3 mt-2 d-flex flex-column gap-1 ps-2">
                                             <?php foreach ($c['replies'] as $rp): ?>
                                                 <div>
                                                     <strong><?= e($rp['author_name']) ?>:</strong>
-                                                    <?php if (!empty($rp['mentioned_name'])): ?><span class="text-primary">@<?= e($rp['mentioned_name']) ?></span> <?php endif; ?>
+                                                    <?php if (!empty($rp['mentioned_name'])): ?><span class="mingu-text-strong">@<?= e($rp['mentioned_name']) ?></span> <?php endif; ?>
                                                     <?= e($rp['content']) ?>
                                                 </div>
                                             <?php endforeach; ?>

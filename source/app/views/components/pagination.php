@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
-/** @var int $page */
-/** @var int $totalPages */
-/** @var string $baseUrl */
+
 $page = max(1, (int) ($page ?? 1));
 $totalPages = max(1, (int) ($totalPages ?? 1));
 if ($totalPages <= 1) {

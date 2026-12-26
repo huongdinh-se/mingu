@@ -1,32 +1,30 @@
-/* ==========================================================================
-   MINGU - Hệ thống Quản lý Dịch vụ Sinh viên VKU
-   Design System
-   ========================================================================== */
-
+/* Variables */
 :root {
     --mingu-bg: #FFFFFF;
     --mingu-surface: #FFFFFF;
-    --mingu-surface-soft: #F7F8FA;
-    --mingu-surface-panel: #F4F5F7;
-    --mingu-surface-hover: #ECEEF2;
-    --mingu-border: #E8EAEE;
-    --mingu-border-soft: #F0F2F5;
-    --mingu-text: #111827;
-    --mingu-text-muted: #6B7280;
+    --mingu-soft: #F4F4F5;
+    --mingu-soft-2: #ECECEE;
+    --mingu-soft-3: #E4E4E7;
+    --mingu-text: #18181B;
+    --mingu-text-muted: #52525B;
+    --mingu-text-subtle: #71717A;
     --mingu-dark: #18181B;
     --mingu-dark-hover: #27272A;
-    --mingu-navy: #1E3A5F;
-    --mingu-navy-hover: #172E4D;
-    --mingu-blue: #2563EB;
-    --mingu-radius-sm: 10px;
-    --mingu-radius-md: 14px;
-    --mingu-radius-lg: 20px;
-    --mingu-sidebar-w: 224px;
+    --mingu-black: #111111;
+    --mingu-radius: 20px;
+    --mingu-radius-sm: 14px;
+    --mingu-radius-pill: 999px;
+    --mingu-gap: 16px;
+    --mingu-sidebar-w: 228px;
     --mingu-header-h: 68px;
 }
 
+/* Base */
 * {
     box-sizing: border-box;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0;
 }
 
 body.mingu-body {
@@ -41,14 +39,17 @@ body.mingu-body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--mingu-surface);
+    background: var(--mingu-bg);
+}
+
+.mingu-rounded {
+    border-radius: var(--mingu-radius-sm) !important;
 }
 
 /* Header */
 .mingu-header {
     height: var(--mingu-header-h);
-    border-bottom: 1px solid var(--mingu-border-soft);
-    background: var(--mingu-surface);
+    background: var(--mingu-bg);
     padding: 0 24px;
     display: flex;
     align-items: center;
@@ -67,6 +68,7 @@ body.mingu-body {
     gap: 14px;
 }
 
+/* Logo */
 .mingu-vku-logo {
     height: 44px;
     width: auto;
@@ -74,28 +76,28 @@ body.mingu-body {
 }
 
 .mingu-logo {
-    height: 52px;
+    height: 50px;
     width: auto;
     object-fit: contain;
 }
 
 .mingu-divider {
     width: 1px;
-    height: 22px;
-    background: var(--mingu-border);
+    height: 20px;
+    background: var(--mingu-soft-3);
     display: inline-block;
 }
 
 .mingu-header-link,
 .mingu-role-label {
-    color: #374151;
-    font-size: 0.95rem;
+    color: var(--mingu-text-muted);
+    font-size: 0.94rem;
     font-weight: 500;
     text-decoration: none;
 }
 
 .mingu-header-link:hover {
-    color: var(--mingu-text);
+    color: var(--mingu-black);
 }
 
 .mingu-header-search {
@@ -104,20 +106,21 @@ body.mingu-body {
     display: flex;
     align-items: center;
     gap: 10px;
-    border: 0;
-    border-radius: 999px;
-    padding: 8px 16px;
-    background: var(--mingu-surface-soft);
+    border-radius: var(--mingu-radius-pill);
+    padding: 9px 16px;
+    background: var(--mingu-soft);
+}
+
+.mingu-header-search:focus-within {
+    background: var(--mingu-soft-2);
 }
 
 .mingu-header-search i {
-    color: var(--mingu-text-muted);
+    color: var(--mingu-text-subtle);
 }
 
 .mingu-header-search input {
-    border: 0;
     background: transparent;
-    outline: none;
     width: 100%;
     font-size: 0.92rem;
     color: var(--mingu-text);
@@ -126,44 +129,43 @@ body.mingu-body {
 .mingu-icon-btn {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
-    border: 1px solid transparent;
+    border-radius: var(--mingu-radius-pill);
+    background: var(--mingu-soft);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--mingu-text);
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     text-decoration: none;
 }
 
 .mingu-icon-btn:hover {
-    background: var(--mingu-bg);
-    color: var(--mingu-text);
+    background: var(--mingu-soft-2);
+    color: var(--mingu-black);
 }
 
 .mingu-user-pill {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    border: 0;
-    border-radius: 999px;
+    border-radius: var(--mingu-radius-pill);
     padding: 5px 14px 5px 6px;
-    background: var(--mingu-surface-soft);
+    background: var(--mingu-soft);
     color: var(--mingu-text);
     font-size: 0.9rem;
     font-weight: 500;
 }
 
 .mingu-user-pill:hover {
-    background: var(--mingu-surface-hover);
+    background: var(--mingu-soft-2);
 }
 
 .mingu-avatar-placeholder {
     width: 30px;
     height: 30px;
-    border-radius: 50%;
-    background: #FFFFFF;
-    color: var(--mingu-navy);
+    border-radius: var(--mingu-radius-pill);
+    background: var(--mingu-soft-3);
+    color: var(--mingu-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -172,23 +174,23 @@ body.mingu-body {
 .mingu-avatar-img {
     width: 30px;
     height: 30px;
-    border-radius: 50%;
+    border-radius: var(--mingu-radius-pill);
     object-fit: cover;
 }
 
 .mingu-hamburger {
-    border: 1px solid var(--mingu-border);
-    background: var(--mingu-surface);
-    border-radius: 10px;
+    background: var(--mingu-soft);
+    border-radius: var(--mingu-radius-sm);
     width: 40px;
     height: 40px;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    color: var(--mingu-text);
 }
 
-/* App Shell & Sidebar */
+/* Sidebar */
 .mingu-shell {
     flex: 1;
     display: flex;
@@ -198,15 +200,14 @@ body.mingu-body {
 .mingu-sidebar {
     width: var(--mingu-sidebar-w);
     flex-shrink: 0;
-    border-right: 1px solid var(--mingu-border-soft);
-    background: var(--mingu-surface);
-    padding: 20px 16px;
+    background: var(--mingu-bg);
+    padding: 18px 16px;
 }
 
 .mingu-nav {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
 .mingu-nav-item {
@@ -214,22 +215,22 @@ body.mingu-body {
     align-items: center;
     gap: 12px;
     padding: 11px 16px;
-    border-radius: 12px;
-    color: #374151;
+    border-radius: var(--mingu-radius-sm);
+    color: var(--mingu-text-muted);
     text-decoration: none;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
     font-weight: 500;
     transition: background 0.15s ease, color 0.15s ease;
 }
 
 .mingu-nav-item i {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     width: 20px;
     text-align: center;
 }
 
 .mingu-nav-item:hover {
-    background: var(--mingu-bg);
+    background: var(--mingu-soft);
     color: var(--mingu-text);
 }
 
@@ -242,18 +243,18 @@ body.mingu-body {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(17, 24, 39, 0.35);
+    background: rgba(17, 17, 17, 0.3);
     z-index: 1030;
 }
 
 .mingu-main {
     flex: 1;
     min-width: 0;
-    padding: 28px 36px;
-    background: #FFFFFF;
+    padding: 24px 32px;
+    background: var(--mingu-bg);
 }
 
-/* Public Hero */
+/* Hero */
 .mingu-public-main {
     flex: 1;
     display: flex;
@@ -278,14 +279,14 @@ body.mingu-body {
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -0.03em;
-    color: #111827;
+    color: var(--mingu-black);
     margin-bottom: 18px;
 }
 
 .mingu-hero-subtitle {
     font-size: 1.08rem;
     line-height: 1.65;
-    color: #4B5563;
+    color: var(--mingu-text-muted);
     max-width: 480px;
 }
 
@@ -296,99 +297,55 @@ body.mingu-body {
     display: block;
     margin-left: auto;
     object-fit: contain;
-    transform: scale(1.06);
-    transform-origin: right center;
 }
 
-/* Pure White Flat Bento System (aligned with mingu css.html) */
-.mingu-card {
-    background: #FFFFFF;
-    border: 1pt solid #111827;
-    border-radius: 20px;
-    padding: 20px 22px;
+/* Card */
+.mingu-card,
+.mingu-bento-panel,
+.mingu-white-box,
+.mingu-stat-card {
+    background: var(--mingu-soft);
+    border-radius: var(--mingu-radius);
+    padding: 22px;
 }
 
 .mingu-card .list-group-item {
-    background: #FFFFFF;
-    border-color: var(--mingu-border-soft);
-}
-
-/* Borderless tonal Bento panel (for zero-border layouts like Profile) */
-.mingu-bento-panel {
-    background: #F4F4F5;
-    border: 0 !important;
-    box-shadow: none !important;
-    border-radius: 22px;
-    padding: 24px;
-}
-
-.mingu-bento-panel .form-control,
-.mingu-bento-panel .form-select {
-    background: #FFFFFF;
-    border: 0;
-    border-radius: 14px;
-    box-shadow: none;
-}
-
-.mingu-bento-panel .form-control:focus,
-.mingu-bento-panel .form-select:focus {
-    background: #FFFFFF;
-    box-shadow: none;
-    outline: 1.5px solid #18181B;
-    outline-offset: 0;
-}
-
-.mingu-white-box {
-    background: #FFFFFF;
-    border: 1pt solid #111827;
-    border-radius: 18px;
-    padding: 20px;
-}
-
-/* Pill Tabs (matching mingu css.html) */
-.mingu-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    padding: 5px;
-    background: #F4F4F5;
-    border-radius: 999px;
-    max-width: 100%;
-}
-
-.mingu-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 18px;
-    border-radius: 999px;
-    border: 0;
     background: transparent;
-    color: #52525B;
+}
+
+.mingu-stat-card {
+    height: 100%;
+    transition: background 0.15s ease;
+}
+
+.mingu-stat-card:hover {
+    background: var(--mingu-soft-2);
+}
+
+.mingu-stat-label {
     font-size: 0.88rem;
     font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background 0.16s ease, color 0.16s ease;
+    color: var(--mingu-text-muted);
+    margin-bottom: 8px;
 }
 
-.mingu-tab:hover {
-    color: #18181B;
-}
-
-.mingu-tab.active {
-    background: #18181B;
-    color: #FFFFFF;
+.mingu-stat-value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--mingu-black);
 }
 
 .mingu-center-card {
     position: relative;
     max-width: 520px;
-    background: #F4F4F5;
-    border: 0;
-    border-radius: 24px;
+    background: var(--mingu-soft);
+    border-radius: var(--mingu-radius);
     padding: 36px 28px;
+}
+
+.mingu-register-card {
+    max-width: 560px;
 }
 
 .mingu-card-close {
@@ -397,131 +354,176 @@ body.mingu-body {
     right: 16px;
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: var(--mingu-radius-pill);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #6B7280;
-    background: #F3F4F6;
+    color: var(--mingu-text-muted);
+    background: var(--mingu-soft-3);
     text-decoration: none;
     font-size: 1.1rem;
-    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .mingu-card-close:hover {
-    background: #E5E7EB;
-    color: #111827;
+    background: var(--mingu-dark);
+    color: #FFFFFF;
 }
 
-.mingu-stat-card {
-    background: #FFFFFF;
-    border: 1pt solid #111827;
-    border-radius: 18px;
-    padding: 20px 22px;
-    height: 100%;
-    transition: background 0.15s ease;
+/* Tabs */
+.mingu-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 5px;
+    background: var(--mingu-soft);
+    border-radius: var(--mingu-radius-pill);
+    max-width: 100%;
 }
 
-.mingu-stat-card:hover {
-    background: #F7F8FA;
-}
-
-.mingu-stat-label {
-    font-size: 0.9rem;
+.mingu-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: var(--mingu-radius-pill);
+    background: transparent;
+    color: var(--mingu-text-muted);
+    font-size: 0.88rem;
     font-weight: 600;
-    color: #374151;
-    margin-bottom: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
-.mingu-stat-value {
-    font-size: 1.85rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--mingu-text);
+.mingu-tab:hover {
+    color: var(--mingu-black);
 }
 
-/* Buttons */
+.mingu-tab.active {
+    background: var(--mingu-dark);
+    color: #FFFFFF;
+}
+
+.mingu-cat-chip {
+    background: var(--mingu-soft);
+    color: var(--mingu-text-muted);
+}
+
+.mingu-cat-chip.active {
+    background: var(--mingu-dark);
+    color: #FFFFFF;
+}
+
+/* Button */
+.btn {
+    border-radius: var(--mingu-radius-sm);
+    font-weight: 600;
+}
+
 .mingu-btn-pill {
-    border-radius: 999px;
+    border-radius: var(--mingu-radius-pill);
     font-weight: 600;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     padding: 9px 22px;
 }
 
-.mingu-btn-dark {
+.mingu-btn-dark,
+.mingu-btn-navy {
     background: var(--mingu-dark);
     color: #FFFFFF;
-    border: 1px solid var(--mingu-dark);
 }
 
-.mingu-btn-dark:hover {
-    background: var(--mingu-dark-hover);
-    border-color: var(--mingu-dark-hover);
-    color: #FFFFFF;
-}
-
-.mingu-btn-navy {
-    background: var(--mingu-navy);
-    color: #FFFFFF;
-    border: 1px solid var(--mingu-navy);
-}
-
+.mingu-btn-dark:hover,
 .mingu-btn-navy:hover {
-    background: var(--mingu-navy-hover);
-    border-color: var(--mingu-navy-hover);
+    background: var(--mingu-dark-hover);
     color: #FFFFFF;
 }
 
 .mingu-btn-outline {
-    background: #FFFFFF;
+    background: var(--mingu-soft-2);
     color: var(--mingu-text);
-    border: 1px solid #D1D5DB;
 }
 
 .mingu-btn-outline:hover {
-    background: var(--mingu-surface-soft);
-    border-color: #9CA3AF;
+    background: var(--mingu-soft-3);
+    color: var(--mingu-black);
+}
+
+/* Form */
+.form-control,
+.form-select {
+    background: #FFFFFF;
+    color: var(--mingu-text);
+    border-radius: var(--mingu-radius-sm);
+}
+
+.mingu-card .form-control,
+.mingu-card .form-select,
+.mingu-bento-panel .form-control,
+.mingu-bento-panel .form-select,
+.mingu-white-box .form-control,
+.mingu-white-box .form-select {
+    background: #FFFFFF;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--mingu-soft-2);
+    color: var(--mingu-black);
+}
+
+.mingu-alert-box {
+    background: var(--mingu-soft-2);
+    color: var(--mingu-text);
+    border-radius: var(--mingu-radius-sm);
+    padding: 12px 16px;
+}
+
+.alert {
+    border-radius: var(--mingu-radius-sm);
+    background: var(--mingu-soft-2);
     color: var(--mingu-text);
 }
 
-/* Status Badges */
+/* Badge */
 .mingu-badge {
     display: inline-flex;
     align-items: center;
     padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 0.8rem;
+    border-radius: var(--mingu-radius-pill);
+    font-size: 0.79rem;
     font-weight: 600;
     white-space: nowrap;
 }
 
-.badge-soft-success { background: #DCFCE7; color: #166534; }
-.badge-soft-warning { background: #FEF3C7; color: #92400E; }
-.badge-soft-danger  { background: #FEE2E2; color: #991B1B; }
-.badge-soft-info    { background: #DBEAFE; color: #1E40AF; }
-.badge-soft-neutral { background: #F3F4F6; color: #374151; }
+.badge-soft-success { background: #E3EBE8; color: #2D4A43; }
+.badge-soft-warning { background: #EAEAF2; color: #3E4266; }
+.badge-soft-danger  { background: #ECE5E8; color: #5C3743; }
+.badge-soft-info    { background: #E4EBF2; color: #2D4663; }
+.badge-soft-neutral { background: #E9EAEC; color: #3F3F46; }
 
+/* Table */
 .mingu-table-wrap {
-    border: 1pt solid #111827;
-    border-radius: 18px;
+    border-radius: var(--mingu-radius);
     overflow: auto;
     max-height: 360px;
-    background: #FFFFFF;
+    background: var(--mingu-soft);
 }
 
 .mingu-table {
     margin-bottom: 0;
+    background: transparent;
 }
 
 .mingu-table thead th {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #F4F4F5;
-    font-size: 0.83rem;
+    background: var(--mingu-soft-2);
+    font-size: 0.82rem;
     font-weight: 600;
-    color: #27272A;
-    border-bottom: 1px solid #E4E4E7;
+    color: var(--mingu-text-muted);
     padding: 12px 16px;
     white-space: nowrap;
 }
@@ -530,7 +532,12 @@ body.mingu-body {
     font-size: 0.89rem;
     padding: 12px 16px;
     vertical-align: middle;
-    border-color: #F0F0F2;
+    background: transparent;
+    color: var(--mingu-text);
+}
+
+.mingu-table tbody tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.45);
 }
 
 .mingu-table-wrap::-webkit-scrollbar {
@@ -543,11 +550,31 @@ body.mingu-body {
     border-radius: 99px;
 }
 
+/* Modal */
+.modal-content {
+    background: var(--mingu-bg);
+    border-radius: var(--mingu-radius);
+}
+
+.dropdown-menu {
+    background: var(--mingu-soft);
+    border-radius: var(--mingu-radius-sm);
+    padding: 6px;
+}
+
+.dropdown-item {
+    border-radius: 8px;
+    color: var(--mingu-text);
+}
+
+.dropdown-item:hover {
+    background: var(--mingu-soft-2);
+}
+
 /* Footer */
 .mingu-footer {
-    border-top: 1px solid var(--mingu-border-soft);
-    background: #FFFFFF;
-    padding: 14px 24px;
+    background: var(--mingu-bg);
+    padding: 16px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -563,22 +590,22 @@ body.mingu-body {
 }
 
 .mingu-footer-logo {
-    height: 32px;
+    height: 30px;
     width: auto;
     object-fit: contain;
 }
 
 .mingu-footer-text {
     font-size: 0.84rem;
-    color: #4B5563;
+    color: var(--mingu-text-muted);
 }
 
 .mingu-social-icon {
     width: 32px;
     height: 32px;
-    border-radius: 50%;
-    background: #6B7280;
-    color: #FFFFFF;
+    border-radius: var(--mingu-radius-pill);
+    background: var(--mingu-soft-2);
+    color: var(--mingu-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -591,25 +618,23 @@ body.mingu-body {
     color: #FFFFFF;
 }
 
-/* Floating AI Assistant */
+/* Assistant */
 .mingu-ai-fab {
     position: fixed;
     right: 24px;
     bottom: 68px;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    border: 2px solid #FFFFFF;
-    background: #FFFFFF;
-    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.16);
+    width: 56px;
+    height: 56px;
+    border-radius: var(--mingu-radius-pill);
+    background: var(--mingu-soft);
     padding: 8px;
     z-index: 1040;
     cursor: pointer;
-    transition: transform 0.15s ease;
+    transition: background 0.15s ease;
 }
 
 .mingu-ai-fab:hover {
-    transform: translateY(-2px) scale(1.04);
+    background: var(--mingu-soft-2);
 }
 
 .mingu-ai-fab img {
@@ -625,9 +650,8 @@ body.mingu-body {
     bottom: 0;
     width: min(32vw, 440px);
     min-width: 320px;
-    background: #FFFFFF;
-    border-left: 1px solid var(--mingu-border);
-    box-shadow: -8px 0 32px rgba(17, 24, 39, 0.08);
+    background: var(--mingu-soft);
+    border-top-left-radius: var(--mingu-radius);
     display: flex;
     flex-direction: column;
     transform: translateX(105%);
@@ -641,7 +665,6 @@ body.mingu-body {
 
 .mingu-ai-header {
     padding: 16px 18px;
-    border-bottom: 1px solid var(--mingu-border-soft);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -658,7 +681,6 @@ body.mingu-body {
 
 .mingu-ai-input-bar {
     padding: 12px 14px;
-    border-top: 1px solid var(--mingu-border-soft);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -666,18 +688,17 @@ body.mingu-body {
 
 .mingu-ai-input-bar input {
     flex: 1;
-    border: 1px solid var(--mingu-border);
-    border-radius: 999px;
-    padding: 9px 16px;
+    border-radius: var(--mingu-radius-pill);
+    padding: 10px 16px;
+    background: #FFFFFF;
+    color: var(--mingu-text);
     font-size: 0.92rem;
-    outline: none;
 }
 
 .mingu-ai-send {
     width: 38px;
     height: 38px;
-    border-radius: 50%;
-    border: 0;
+    border-radius: var(--mingu-radius-pill);
     background: var(--mingu-dark);
     color: #FFFFFF;
     display: inline-flex;
@@ -691,7 +712,7 @@ body.mingu-body {
 
 .mingu-ai-bubble {
     padding: 10px 14px;
-    border-radius: 16px;
+    border-radius: var(--mingu-radius-sm);
     font-size: 0.9rem;
     line-height: 1.5;
     max-width: 88%;
@@ -702,23 +723,60 @@ body.mingu-body {
     align-self: flex-end;
     background: var(--mingu-dark);
     color: #FFFFFF;
-    border-bottom-right-radius: 4px;
 }
 
 .mingu-ai-model {
     align-self: flex-start;
-    background: #F3F4F6;
+    background: #FFFFFF;
     color: var(--mingu-text);
-    border-bottom-left-radius: 4px;
 }
 
 .mingu-ai-error {
     align-self: flex-start;
-    background: #FEE2E2;
-    color: #991B1B;
-    border: 0;
-    border-bottom-left-radius: 4px;
+    background: #ECE5E8;
+    color: #5C3743;
 }
+
+/* Utility */
+.mingu-icon-contain { object-fit: contain; }
+.mingu-cover { object-fit: cover; }
+.mingu-w-auto { width: auto; }
+.mingu-w-70 { width: 70px; }
+.mingu-w-85 { width: 85px; }
+.mingu-w-130 { width: 130px; }
+.mingu-w-135 { width: 135px; }
+.mingu-w-150 { width: 150px; }
+.mingu-w-160 { width: 160px; }
+.mingu-w-165 { width: 165px; }
+.mingu-w-190 { width: 190px; }
+.mingu-minw-120 { width: auto; min-width: 120px; }
+.mingu-minw-140 { width: auto; min-width: 140px; }
+.mingu-minw-280 { min-width: 280px; }
+.mingu-maxw-160 { max-width: 160px; }
+.mingu-maxw-170 { max-width: 170px; }
+.mingu-maxw-210 { max-width: 210px; }
+.mingu-maxw-240 { max-width: 240px; }
+.mingu-maxw-320 { max-width: 320px; }
+.mingu-maxw-340 { max-width: 340px; }
+.mingu-maxw-80p { max-width: 80%; }
+.mingu-notif-icon { width: 36px; height: 36px; background: var(--mingu-soft-2); color: var(--mingu-text); }
+.mingu-profile-avatar-empty { width: 116px; height: 116px; background: var(--mingu-soft-3); font-size: 2.6rem; color: var(--mingu-text-muted); }
+.mingu-chat-card { min-height: 520px; }
+.mingu-chat-scroll { max-height: 380px; }
+.mingu-chat-members { max-height: 110px; overflow-y: auto; }
+.mingu-chat-img { max-height: 220px; }
+.mingu-post-media { max-height: 360px; }
+.mingu-comment-time { font-size: 0.75rem; }
+.mingu-event-cover { max-height: 300px; object-fit: cover; }
+.mingu-book-list { max-height: 180px; overflow-y: auto; }
+.mingu-product-img { height: 150px; object-fit: cover; }
+.mingu-soft-strip { background: var(--mingu-soft); border-radius: var(--mingu-radius-sm); }
+.mingu-soft-item { background: #FFFFFF; border-radius: var(--mingu-radius-sm); }
+.mingu-balance-text { color: var(--mingu-black); }
+.mingu-msg-other { background: #FFFFFF; color: var(--mingu-text); }
+.mingu-msg-mine { background: var(--mingu-dark); color: #FFFFFF; }
+.mingu-text-strong { color: var(--mingu-black); font-weight: 600; }
+.mingu-text-muted { color: var(--mingu-text-muted); }
 
 /* Responsive */
 @media (max-width: 1023.98px) {
@@ -732,11 +790,11 @@ body.mingu-body {
     }
     .mingu-hero-art img {
         margin: 0 auto;
-        transform: none;
     }
     .mingu-ai-drawer {
         width: 100%;
         min-width: 0;
+        border-radius: 0;
     }
 }
 
@@ -749,7 +807,6 @@ body.mingu-body {
         z-index: 1035;
         transform: translateX(-105%);
         transition: transform 0.2s ease;
-        box-shadow: 4px 0 24px rgba(17, 24, 39, 0.12);
     }
     .mingu-sidebar.open {
         transform: translateX(0);

@@ -1,16 +1,14 @@
 <?php
 declare(strict_types=1);
 use App\Core\Csrf;
-/** @var array<int, array<string, mixed>> $classes */
-/** @var array<string, string> $errors */
-/** @var array<string, mixed> $old */
+
 ?>
-<div class="mingu-center-card mx-auto my-4" style="max-width:560px;">
+<div class="mingu-center-card mingu-register-card mx-auto my-4">
     <a href="/" class="mingu-card-close" aria-label="Quay lại trang chủ" title="Quay lại trang chủ">
         <i class="bi bi-x-lg"></i>
     </a>
     <div class="text-center mb-4">
-        <img src="/library/images/mingu_icon.png" alt="Mingu" width="52" height="52" class="mb-2" style="object-fit:contain;">
+        <img src="/library/images/mingu_icon.png" alt="Mingu" width="52" height="52" class="mb-2 mingu-icon-contain">
         <h2 class="fw-bold mb-1">Đăng ký tài khoản sinh viên</h2>
         <p class="text-secondary small mb-0">Tạo tài khoản bằng email VKU và chọn lớp học của bạn</p>
     </div>
@@ -18,8 +16,8 @@ use App\Core\Csrf;
     <form action="/dang-ky" method="post" novalidate>
         <?= Csrf::field() ?>
         <div class="mb-3">
-            <label for="full_name" class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
-            <input type="text" class="form-control rounded-3 <?= isset($errors['full_name']) ? 'is-invalid' : '' ?>"
+            <label for="full_name" class="form-label fw-semibold">Họ và tên <span class="mingu-text-strong">*</span></label>
+            <input type="text" class="form-control mingu-rounded <?= isset($errors['full_name']) ? 'is-invalid' : '' ?>"
                    id="full_name" name="full_name" value="<?= e($old['full_name'] ?? '') ?>" placeholder="Nguyễn Văn An" required>
             <?php if (isset($errors['full_name'])): ?>
                 <div class="invalid-feedback"><?= e($errors['full_name']) ?></div>
@@ -27,8 +25,8 @@ use App\Core\Csrf;
         </div>
 
         <div class="mb-3">
-            <label for="vku_email" class="form-label fw-semibold">Email VKU <span class="text-danger">*</span></label>
-            <input type="email" class="form-control rounded-3 <?= isset($errors['vku_email']) ? 'is-invalid' : '' ?>"
+            <label for="vku_email" class="form-label fw-semibold">Email VKU <span class="mingu-text-strong">*</span></label>
+            <input type="email" class="form-control mingu-rounded <?= isset($errors['vku_email']) ? 'is-invalid' : '' ?>"
                    id="vku_email" name="vku_email" value="<?= e($old['vku_email'] ?? '') ?>" placeholder="sv004@vku.udn.vn" required>
             <?php if (isset($errors['vku_email'])): ?>
                 <div class="invalid-feedback"><?= e($errors['vku_email']) ?></div>
@@ -36,8 +34,8 @@ use App\Core\Csrf;
         </div>
 
         <div class="mb-3">
-            <label for="class_room_id" class="form-label fw-semibold">Lớp học <span class="text-danger">*</span></label>
-            <select class="form-select rounded-3 <?= isset($errors['class_room_id']) ? 'is-invalid' : '' ?>"
+            <label for="class_room_id" class="form-label fw-semibold">Lớp học <span class="mingu-text-strong">*</span></label>
+            <select class="form-select mingu-rounded <?= isset($errors['class_room_id']) ? 'is-invalid' : '' ?>"
                     id="class_room_id" name="class_room_id" required>
                 <option value="">-- Chọn lớp --</option>
                 <?php foreach ($classes as $cls): ?>
@@ -53,16 +51,16 @@ use App\Core\Csrf;
 
         <div class="row g-3 mb-4">
             <div class="col-sm-6">
-                <label for="password" class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
-                <input type="password" class="form-control rounded-3 <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
+                <label for="password" class="form-label fw-semibold">Mật khẩu <span class="mingu-text-strong">*</span></label>
+                <input type="password" class="form-control mingu-rounded <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
                        id="password" name="password" placeholder="Tối thiểu 8 ký tự" required>
                 <?php if (isset($errors['password'])): ?>
                     <div class="invalid-feedback"><?= e($errors['password']) ?></div>
                 <?php endif; ?>
             </div>
             <div class="col-sm-6">
-                <label for="password_confirm" class="form-label fw-semibold">Xác nhận mật khẩu <span class="text-danger">*</span></label>
-                <input type="password" class="form-control rounded-3 <?= isset($errors['password_confirm']) ? 'is-invalid' : '' ?>"
+                <label for="password_confirm" class="form-label fw-semibold">Xác nhận mật khẩu <span class="mingu-text-strong">*</span></label>
+                <input type="password" class="form-control mingu-rounded <?= isset($errors['password_confirm']) ? 'is-invalid' : '' ?>"
                        id="password_confirm" name="password_confirm" placeholder="Nhập lại mật khẩu" required>
                 <?php if (isset($errors['password_confirm'])): ?>
                     <div class="invalid-feedback"><?= e($errors['password_confirm']) ?></div>

@@ -1,9 +1,7 @@
 <?php
 declare(strict_types=1);
 use App\Core\Labels;
-/** @var array<string, mixed> $currentUser */
-/** @var string $managedField */
-/** @var array<string, mixed> $summary */
+
 $counts = $summary['counts'] ?? ['OPEN' => 0, 'CLAIMED' => 0, 'DONE' => 0];
 ?>
 <div class="mb-4">

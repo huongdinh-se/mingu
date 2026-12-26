@@ -3,9 +3,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Session bootstrap & authenticated user context helpers.
- */
 final class Auth
 {
     private const USER_KEY = '_mingu_user';
@@ -34,6 +31,8 @@ final class Auth
         session_start();
     }
 
+
+
     public static function isHttps(): bool
     {
         if (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off') {
@@ -48,9 +47,8 @@ final class Auth
         return false;
     }
 
-    /**
-     * @param array<string, mixed> $user
-     */
+
+
     public static function login(array $user): void
     {
         if (session_status() === PHP_SESSION_ACTIVE) {
@@ -62,13 +60,15 @@ final class Auth
             'full_name'     => (string) $user['full_name'],
             'vku_email'     => (string) $user['vku_email'],
             'avatar_url'    => $user['avatar_url'] ?? null,
-            'role'          => (string) $user['role'], // STUDENT | MANAGER | ADMIN
+            'role'          => (string) $user['role'],
             'managed_field' => $user['managed_field'] ?? null,
             'class_name'    => $user['class_name'] ?? null,
             'study_status'  => $user['study_status'] ?? null,
         ];
         unset($_SESSION['ai_context']);
     }
+
+
 
     public static function logout(): void
     {
@@ -89,28 +89,35 @@ final class Auth
         }
     }
 
+
+
     public static function check(): bool
     {
         return isset($_SESSION[self::USER_KEY]) && is_array($_SESSION[self::USER_KEY]) && !empty($_SESSION[self::USER_KEY]['id']);
     }
 
-    /**
-     * @return array<string, mixed>|null
-     */
+
+
     public static function user(): ?array
     {
         return self::check() ? $_SESSION[self::USER_KEY] : null;
     }
+
+
 
     public static function id(): ?int
     {
         return self::check() ? (int) $_SESSION[self::USER_KEY]['id'] : null;
     }
 
+
+
     public static function role(): ?string
     {
         return self::check() ? (string) $_SESSION[self::USER_KEY]['role'] : null;
     }
+
+
 
     public static function managedField(): ?string
     {
@@ -121,13 +128,19 @@ final class Auth
         return is_string($field) && $field !== '' ? $field : null;
     }
 
+
+
     public static function dashboardUrlForRole(string $role): string
     {
-        return match ($role) {
-            'STUDENT' => '/sinh-vien/tong-quan',
-            'MANAGER' => '/quan-ly/tong-quan',
-            'ADMIN'   => '/quan-tri/tong-quan',
-            default   => '/',
-        };
+        if ($role === 'STUDENT') {
+            return '/sinh-vien/tong-quan';
+        }
+        if ($role === 'MANAGER') {
+            return '/quan-ly/tong-quan';
+        }
+        if ($role === 'ADMIN') {
+            return '/quan-tri/tong-quan';
+        }
+        return '/';
     }
 }

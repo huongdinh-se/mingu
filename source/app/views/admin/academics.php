@@ -3,11 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\AccountService;
-/** @var array<int, array<string, mixed>> $students */
-/** @var array<int, array<string, mixed>> $faculties */
-/** @var array<int, array<string, mixed>> $advisors */
-/** @var array<int, array<string, mixed>> $classes */
-/** @var array<string, mixed> $filters */
+
 ?>
 <div class="mb-4">
     <h1 class="h3 fw-bold mb-1">Dữ liệu học vụ &amp; Cập nhật sinh viên</h1>
@@ -71,14 +67,14 @@ use App\Services\AccountService;
                                 <td colspan="3">
                                     <form action="/quan-tri/hoc-vu/sinh-vien/<?= (int) $s['id'] ?>" method="post" class="d-flex gap-2 align-items-center flex-wrap">
                                         <?= Csrf::field() ?>
-                                        <select name="class_room_id" class="form-select form-select-sm rounded-pill" style="width:auto;min-width:120px;">
+                                        <select name="class_room_id" class="form-select form-select-sm rounded-pill mingu-minw-120">
                                             <?php foreach ($classes as $cls): ?>
                                                 <option value="<?= (int) $cls['id'] ?>" <?= ((int) $s['class_room_id'] === (int) $cls['id']) ? 'selected' : '' ?>>
                                                     <?= e($cls['name']) ?>
                                                 </option>
                                             <?php endforeach; ?>
                                         </select>
-                                        <select name="study_status" class="form-select form-select-sm rounded-pill" style="width:auto;min-width:140px;">
+                                        <select name="study_status" class="form-select form-select-sm rounded-pill mingu-minw-140">
                                             <?php foreach (AccountService::STUDY_STATUSES as $st): ?>
                                                 <option value="<?= e($st) ?>" <?= $s['study_status'] === $st ? 'selected' : '' ?>>
                                                     <?= e(Labels::get('study_status', $st)) ?>
@@ -118,7 +114,7 @@ use App\Services\AccountService;
             <h5 class="fw-bold mb-3">Thêm / Sửa Khoa</h5>
             <form action="/quan-tri/hoc-vu/khoa" method="post" class="d-flex gap-2 mb-3">
                 <?= Csrf::field() ?>
-                <input type="text" name="name" class="form-control rounded-3" placeholder="Tên khoa mới" required>
+                <input type="text" name="name" class="form-control mingu-rounded" placeholder="Tên khoa mới" required>
                 <button type="submit" class="btn mingu-btn-dark mingu-btn-pill px-3 text-nowrap">Thêm</button>
             </form>
             <div class="d-flex flex-column gap-2">
@@ -126,7 +122,7 @@ use App\Services\AccountService;
                     <form action="/quan-tri/hoc-vu/khoa" method="post" class="d-flex gap-2 align-items-center">
                         <?= Csrf::field() ?>
                         <input type="hidden" name="id" value="<?= (int) $f['id'] ?>">
-                        <input type="text" name="name" class="form-control form-control-sm rounded-3" value="<?= e($f['name']) ?>" required>
+                        <input type="text" name="name" class="form-control form-control-sm mingu-rounded" value="<?= e($f['name']) ?>" required>
                         <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3">Lưu</button>
                     </form>
                 <?php endforeach; ?>
@@ -137,7 +133,7 @@ use App\Services\AccountService;
             <h5 class="fw-bold mb-3">Thêm / Sửa Giảng viên hướng dẫn</h5>
             <form action="/quan-tri/hoc-vu/giang-vien" method="post" class="d-flex gap-2 mb-3">
                 <?= Csrf::field() ?>
-                <input type="text" name="full_name" class="form-control rounded-3" placeholder="Họ tên giảng viên" required>
+                <input type="text" name="full_name" class="form-control mingu-rounded" placeholder="Họ tên giảng viên" required>
                 <button type="submit" class="btn mingu-btn-dark mingu-btn-pill px-3 text-nowrap">Thêm</button>
             </form>
             <div class="d-flex flex-column gap-2">
@@ -145,7 +141,7 @@ use App\Services\AccountService;
                     <form action="/quan-tri/hoc-vu/giang-vien" method="post" class="d-flex gap-2 align-items-center">
                         <?= Csrf::field() ?>
                         <input type="hidden" name="id" value="<?= (int) $ad['id'] ?>">
-                        <input type="text" name="full_name" class="form-control form-control-sm rounded-3" value="<?= e($ad['full_name']) ?>" required>
+                        <input type="text" name="full_name" class="form-control form-control-sm mingu-rounded" value="<?= e($ad['full_name']) ?>" required>
                         <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3">Lưu</button>
                     </form>
                 <?php endforeach; ?>
@@ -158,11 +154,11 @@ use App\Services\AccountService;
                 <?= Csrf::field() ?>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Tên lớp</label>
-                    <input type="text" name="name" class="form-control rounded-3" placeholder="VD: CNTT24A" required>
+                    <input type="text" name="name" class="form-control mingu-rounded" placeholder="VD: CNTT24A" required>
                 </div>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Khoa trực thuộc</label>
-                    <select name="faculty_id" class="form-select rounded-3" required>
+                    <select name="faculty_id" class="form-select mingu-rounded" required>
                         <?php foreach ($faculties as $f): ?>
                             <option value="<?= (int) $f['id'] ?>"><?= e($f['name']) ?></option>
                         <?php endforeach; ?>
@@ -170,7 +166,7 @@ use App\Services\AccountService;
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">Giảng viên hướng dẫn</label>
-                    <select name="advisor_id" class="form-select rounded-3" required>
+                    <select name="advisor_id" class="form-select mingu-rounded" required>
                         <?php foreach ($advisors as $ad): ?>
                             <option value="<?= (int) $ad['id'] ?>"><?= e($ad['full_name']) ?></option>
                         <?php endforeach; ?>

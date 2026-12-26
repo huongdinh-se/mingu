@@ -2,16 +2,7 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<int, array<string, mixed>> $areas */
-/** @var array<int, array<string, mixed>> $buildings */
-/** @var array<int, array<string, mixed>> $floors */
-/** @var array<int, array<string, mixed>> $rooms */
-/** @var array<int, array<int, array<string, mixed>>> $roomResidents */
-/** @var array<int, array<string, mixed>> $prices */
-/** @var array<int, array<string, mixed>> $vacantBeds */
-/** @var array<int, array<string, mixed>> $registrations */
-/** @var array<int, array<string, mixed>> $changeRequests */
-/** @var array<int, array<string, mixed>> $utilityInvoices */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Khu vực quản lý / Ký túc xá</div>
@@ -19,7 +10,6 @@ use App\Core\Labels;
     <p class="text-secondary mb-0">Duyệt đăng ký, xếp giường theo giới tính, xử lý thay đổi lưu trú, chọn trưởng phòng &amp; lập hóa đơn điện nước.</p>
 </div>
 
-<!-- 1. Registrations & Bed assignment -->
 <h2 class="h5 fw-bold mb-2">Đăng ký lưu trú</h2>
 <div class="mingu-table-wrap mb-4">
     <table class="table mingu-table">
@@ -42,24 +32,24 @@ use App\Core\Labels;
                                 <div class="d-flex flex-column gap-1 align-items-end">
                                     <form action="/quan-ly/ky-tuc-xa/dang-ky/<?= (int) $rr['id'] ?>/duyet" method="post" class="d-inline-flex gap-1">
                                         <?= Csrf::field() ?><input type="hidden" name="action" value="approve">
-                                        <input type="date" name="payment_due_date" value="<?= date('Y-m-d', strtotime('+7 days')) ?>" class="form-control form-control-sm" style="width:135px;">
-                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-2">Duyệt</button>
+                                        <input type="date" name="payment_due_date" value="<?= date('Y-m-d', strtotime('+7 days')) ?>" class="form-control form-control-sm mingu-w-135">
+                                        <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-2">Duyệt</button>
                                     </form>
                                     <form action="/quan-ly/ky-tuc-xa/dang-ky/<?= (int) $rr['id'] ?>/duyet" method="post" class="d-inline-flex gap-1">
                                         <?= Csrf::field() ?><input type="hidden" name="action" value="supplement">
-                                        <input type="text" name="review_note" class="form-control form-control-sm" style="width:135px;" placeholder="Yêu cầu bổ sung">
-                                        <button type="submit" class="btn btn-sm btn-outline-warning rounded-pill px-2">Bổ sung</button>
+                                        <input type="text" name="review_note" class="form-control form-control-sm mingu-w-135" placeholder="Yêu cầu bổ sung">
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Bổ sung</button>
                                     </form>
                                     <form action="/quan-ly/ky-tuc-xa/dang-ky/<?= (int) $rr['id'] ?>/duyet" method="post" class="d-inline-flex gap-1">
                                         <?= Csrf::field() ?><input type="hidden" name="action" value="reject">
-                                        <input type="text" name="review_note" class="form-control form-control-sm" style="width:135px;" placeholder="Lý do từ chối">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                        <input type="text" name="review_note" class="form-control form-control-sm mingu-w-135" placeholder="Lý do từ chối">
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                     </form>
                                 </div>
                             <?php elseif ($rr['status'] === 'APPROVED' && empty($rr['residence_id'])): ?>
                                 <form action="/quan-ly/ky-tuc-xa/dang-ky/<?= (int) $rr['id'] ?>/xep-giuong" method="post" class="d-inline-flex gap-1">
                                     <?= Csrf::field() ?>
-                                    <select name="bed_id" class="form-select form-select-sm" style="width:190px;" required>
+                                    <select name="bed_id" class="form-select form-select-sm mingu-w-190" required>
                                         <option value="">-- Chọn giường trống --</option>
                                         <?php foreach ($vacantBeds as $vb): ?>
                                             <option value="<?= (int) $vb['id'] ?>"><?= e($vb['room_name']) ?> #<?= (int) $vb['id'] ?> (<?= e(Labels::get('dorm_gender', $vb['gender'])) ?>)</option>
@@ -78,7 +68,6 @@ use App\Core\Labels;
     </table>
 </div>
 
-<!-- 2. Residence change requests -->
 <h2 class="h5 fw-bold mb-2">Yêu cầu thay đổi lưu trú</h2>
 <div class="mingu-table-wrap mb-4">
     <table class="table mingu-table">
@@ -97,18 +86,18 @@ use App\Core\Labels;
                                 <form action="/quan-ly/ky-tuc-xa/thay-doi/<?= (int) $rc['id'] ?>/xu-ly" method="post" class="d-inline-flex gap-1">
                                     <?= Csrf::field() ?><input type="hidden" name="decision" value="approve">
                                     <?php if ($rc['change_type'] === 'TRANSFER'): ?>
-                                        <select name="target_bed_id" class="form-select form-select-sm" style="width:160px;" required>
+                                        <select name="target_bed_id" class="form-select form-select-sm mingu-w-160" required>
                                             <option value="">-- Giường mới --</option>
                                             <?php foreach ($vacantBeds as $vb): ?>
                                                 <option value="<?= (int) $vb['id'] ?>"><?= e($vb['room_name']) ?> #<?= (int) $vb['id'] ?> (<?= e(Labels::get('dorm_gender', $vb['gender'])) ?>)</option>
                                             <?php endforeach; ?>
                                         </select>
                                     <?php endif; ?>
-                                    <button type="submit" class="btn btn-sm btn-success rounded-pill px-2">Duyệt</button>
+                                    <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-2">Duyệt</button>
                                 </form>
                                 <form action="/quan-ly/ky-tuc-xa/thay-doi/<?= (int) $rc['id'] ?>/xu-ly" method="post" class="d-inline">
                                     <?= Csrf::field() ?><input type="hidden" name="decision" value="reject">
-                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                    <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                 </form>
                             <?php endif; ?>
                         </td>
@@ -119,7 +108,6 @@ use App\Core\Labels;
     </table>
 </div>
 
-<!-- 3. Rooms, Room Head & Utility Invoices -->
 <div class="row g-4 mb-4">
     <div class="col-lg-8">
         <h2 class="h5 fw-bold mb-2">Danh sách phòng &amp; Trưởng phòng</h2>
@@ -136,7 +124,7 @@ use App\Core\Labels;
                             <td>
                                 <form action="/quan-ly/ky-tuc-xa/phong/<?= (int) $r['id'] ?>/truong-phong" method="post" class="d-flex gap-1">
                                     <?= Csrf::field() ?>
-                                    <select name="room_head_id" class="form-select form-select-sm" style="min-width:140px;">
+                                    <select name="room_head_id" class="form-select form-select-sm mingu-minw-140">
                                         <option value="0">-- Chưa chọn --</option>
                                         <?php foreach ($roomResidents[(int) $r['id']] ?? [] as $res): ?>
                                             <option value="<?= (int) $res['id'] ?>" <?= ((int) $r['room_head_id'] === (int) $res['id']) ? 'selected' : '' ?>><?= e($res['full_name']) ?></option>
@@ -158,21 +146,20 @@ use App\Core\Labels;
                 <?= Csrf::field() ?>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Phòng</label>
-                    <select name="dorm_room_id" class="form-select form-select-sm rounded-3" required>
+                    <select name="dorm_room_id" class="form-select form-select-sm mingu-rounded" required>
                         <?php foreach ($rooms as $r): ?>
                             <option value="<?= (int) $r['id'] ?>"><?= e($r['name']) ?> <?= $r['room_head_name'] ? '(TP: ' . e($r['room_head_name']) . ')' : '(Chưa có TP)' ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="mb-2"><label class="form-label small fw-semibold">Số tiền (đ)</label><input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm rounded-3" required></div>
-                <div class="mb-3"><label class="form-label small fw-semibold">Hạn thanh toán</label><input type="date" name="due_date" value="<?= date('Y-m-d', strtotime('+7 days')) ?>" class="form-control form-control-sm rounded-3" required></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Số tiền (đ)</label><input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm mingu-rounded" required></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Hạn thanh toán</label><input type="date" name="due_date" value="<?= date('Y-m-d', strtotime('+7 days')) ?>" class="form-control form-control-sm mingu-rounded" required></div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100">Gửi hóa đơn cho trưởng phòng</button>
             </form>
         </div>
     </div>
 </div>
 
-<!-- 4. Structure CRUD (Compact) -->
 <div class="row g-3">
     <div class="col-md-4">
         <div class="mingu-card">

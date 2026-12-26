@@ -2,10 +2,7 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<int, array<string, mixed>> $procedures */
-/** @var string[] $types */
-/** @var array<int, array<string, mixed>> $requests */
-/** @var array<string, string> $filters */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Sinh viên / Hồ sơ thủ tục</div>
@@ -15,10 +12,12 @@ use App\Core\Labels;
 
 <form method="get" action="/sinh-vien/thu-tuc" class="row g-2 mb-3">
     <div class="col-md-6">
-        <input type="text" name="q" class="form-control rounded-pill" placeholder="Tìm tên thủ tục, mô tả..." value="<?= e($filters['q'] ?? '') ?>">
+        <label for="procedureSearch" class="visually-hidden">Tìm kiếm thủ tục</label>
+        <input type="text" id="procedureSearch" name="q" class="form-control rounded-pill" placeholder="Tìm tên thủ tục, mô tả..." value="<?= e($filters['q'] ?? '') ?>">
     </div>
     <div class="col-md-4">
-        <select name="type" class="form-select rounded-pill">
+        <label for="procedureTypeFilter" class="visually-hidden">Lọc theo loại thủ tục</label>
+        <select id="procedureTypeFilter" name="type" class="form-select rounded-pill">
             <option value="">Tất cả loại thủ tục</option>
             <?php foreach ($types as $t): ?>
                 <option value="<?= e($t) ?>" <?= ($filters['type'] ?? '') === $t ? 'selected' : '' ?>><?= e($t) ?></option>
@@ -50,7 +49,7 @@ use App\Core\Labels;
                     <tr>
                         <td>
                             <div class="fw-semibold"><?= e($p['name']) ?></div>
-                            <div class="small text-muted text-truncate" style="max-width:340px;"><?= e($p['description']) ?></div>
+                            <div class="small text-muted text-truncate mingu-maxw-340"><?= e($p['description']) ?></div>
                         </td>
                         <td><?= e($p['procedure_type']) ?></td>
                         <td class="fw-semibold"><?= (float) $p['fee'] > 0 ? e(format_vnd($p['fee'])) : 'Miễn phí' ?></td>
@@ -98,7 +97,7 @@ use App\Core\Labels;
                         <td class="fw-semibold">#<?= (int) $r['id'] ?></td>
                         <td>
                             <div class="fw-medium"><?= e($r['procedure_name']) ?></div>
-                            <div class="small text-muted text-truncate" style="max-width:240px;"><?= e($r['content']) ?></div>
+                            <div class="small text-muted text-truncate mingu-maxw-240"><?= e($r['content']) ?></div>
                         </td>
                         <td class="text-muted small"><?= e(format_datetime($r['created_at'])) ?></td>
                         <td class="small">
@@ -108,7 +107,7 @@ use App\Core\Labels;
                                     <span class="mingu-badge <?= e(Labels::badgeClass($r['invoice_status'])) ?>"><?= e(Labels::get('invoice_status', $r['invoice_status'])) ?></span>
                                 <?php endif; ?>
                             <?php elseif (!empty($r['invoice_id'])): ?>
-                                <span class="mingu-badge bg-warning-subtle text-warning-emphasis">Không tìm thấy hóa đơn #<?= (int) $r['invoice_id'] ?></span>
+                                <span class="mingu-badge badge-soft-warning mingu-text-muted-emphasis">Không tìm thấy hóa đơn #<?= (int) $r['invoice_id'] ?></span>
                             <?php else: ?>
                                 <span class="text-muted">Miễn phí</span>
                             <?php endif; ?>
@@ -128,7 +127,7 @@ use App\Core\Labels;
                                 <?php if ($r['status'] === 'PENDING'): ?>
                                     <form action="/sinh-vien/thu-tuc/yeu-cau/<?= (int) $r['id'] ?>/huy" method="post" class="d-inline">
                                         <?= Csrf::field() ?>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3"
                                                 data-confirm="Hủy yêu cầu thủ tục #<?= (int) $r['id'] ?>? Nếu đã thanh toán lệ phí sẽ được hoàn vào ví.">Hủy</button>
                                     </form>
                                 <?php endif; ?>

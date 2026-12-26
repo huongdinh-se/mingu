@@ -6,23 +6,19 @@ namespace App\Core;
 use PDO;
 use RuntimeException;
 
-/**
- * Singleton PDO connection to MariaDB 11.4.
- */
 final class Database
 {
     private static ?PDO $instance = null;
-    /** @var array<string, mixed> */
+
     private static array $config = [];
 
-    /**
-     * @param array<string, mixed> $dbConfig
-     */
     public static function configure(array $dbConfig): void
     {
         self::$config = $dbConfig;
         self::$instance = null;
     }
+
+
 
     public static function connection(): PDO
     {
@@ -52,6 +48,8 @@ final class Database
 
         return self::$instance;
     }
+
+
 
     public static function disconnect(): void
     {

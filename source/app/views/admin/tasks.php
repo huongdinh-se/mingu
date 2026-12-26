@@ -4,11 +4,7 @@ use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\AccountService;
 use App\Services\TaskService;
-/** @var array<int, array<string, mixed>> $rows */
-/** @var int $total */
-/** @var int $page */
-/** @var int $totalPages */
-/** @var array<string, string> $filters */
+
 $baseUrl = '/quan-tri/thu-hoi-viec?' . http_build_query(array_filter($filters));
 ?>
 <div class="mb-4">
@@ -78,7 +74,7 @@ $baseUrl = '/quan-tri/thu-hoi-viec?' . http_build_query(array_filter($filters));
                         <td class="text-end">
                             <form action="/quan-tri/thu-hoi-viec/<?= (int) $row['id'] ?>" method="post" class="d-inline">
                                 <?= Csrf::field() ?>
-                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3"
                                         data-confirm="Thu hồi công việc #<?= (int) $row['id'] ?> từ <?= e($row['manager_name'] ?? 'quản lý') ?> và trả lại danh sách chung?"
                                         data-confirm-title="Xác nhận thu hồi việc">
                                     Thu hồi việc

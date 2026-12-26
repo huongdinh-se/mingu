@@ -1,8 +1,7 @@
 <?php
 declare(strict_types=1);
 use App\Core\Labels;
-/** @var array<string, mixed> $currentUser */
-/** @var array<string, mixed> $summary */
+
 $st = $summary['stats'] ?? [];
 ?>
 <div class="mb-4">

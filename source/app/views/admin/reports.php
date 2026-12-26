@@ -3,8 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\ReportService;
-/** @var array<int, array<string, mixed>> $reports */
-/** @var array<string, string> $filters */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Quản trị hệ thống / Báo cáo</div>
@@ -50,14 +49,14 @@ use App\Services\ReportService;
                 </div>
                 <div class="row g-2 mb-3">
                     <div class="col-md-6">
-                        <div class="small bg-light p-2 rounded-3 border h-100">
+                        <div class="small bg-light p-2 mingu-rounded h-100">
                             <strong>Mô tả vi phạm:</strong><br><?= nl2br(e($r['description'])) ?>
                             <?php if (!empty($r['attachment_file_url'])): ?><div class="mt-1"><a href="<?= e($r['attachment_file_url']) ?>" target="_blank" rel="noopener">Tệp đính kèm</a></div><?php endif; ?>
                             <?php if (!empty($r['attachment_link'])): ?><div class="mt-1"><a href="<?= e($r['attachment_link']) ?>" target="_blank" rel="noopener"><?= e($r['attachment_link']) ?></a></div><?php endif; ?>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="small bg-light p-2 rounded-3 border h-100">
+                        <div class="small bg-light p-2 mingu-rounded h-100">
                             <strong>Đối tượng bị báo cáo (<?= e(Labels::get('reported_type', $r['reported_type'])) ?> #<?= (int) $r['reported_id'] ?>):</strong><br>
                             <?= e($r['target_preview'] ?? '') ?>
                         </div>
@@ -69,16 +68,16 @@ use App\Services\ReportService;
                             <?= Csrf::field() ?>
                             <input type="hidden" name="decision" value="approve">
                             <?php if ($r['reported_type'] === 'POST'): ?>
-                                <select name="post_action" class="form-select form-select-sm rounded-pill" style="width:auto;">
+                                <select name="post_action" class="form-select form-select-sm rounded-pill mingu-w-auto">
                                     <option value="HIDE">Ẩn bài viết</option>
                                     <option value="DELETE">Xóa bài viết</option>
                                 </select>
                             <?php endif; ?>
-                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-3" data-confirm="Duyệt báo cáo #<?= (int) $r['id'] ?> và xử lý đối tượng vi phạm?">Duyệt</button>
+                            <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-3" data-confirm="Duyệt báo cáo #<?= (int) $r['id'] ?> và xử lý đối tượng vi phạm?">Duyệt</button>
                         </form>
                         <form action="/quan-tri/bao-cao/<?= (int) $r['id'] ?>/xu-ly" method="post" class="d-inline">
                             <?= Csrf::field() ?><input type="hidden" name="decision" value="reject">
-                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3" data-confirm="Từ chối báo cáo #<?= (int) $r['id'] ?>? Nội dung gốc sẽ được giữ nguyên.">Từ chối</button>
+                            <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3" data-confirm="Từ chối báo cáo #<?= (int) $r['id'] ?>? Nội dung gốc sẽ được giữ nguyên.">Từ chối</button>
                         </form>
                     </div>
                 <?php else: ?>

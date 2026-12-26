@@ -3,14 +3,9 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Base controller providing view rendering, JSON responses, redirects, and flash messages.
- */
 abstract class Controller
 {
-    /**
-     * @param array<string, mixed> $data
-     */
+
     protected function render(string $view, array $data = [], string $layout = 'app'): void
     {
         $viewFile = APP_ROOT . '/app/views/' . ltrim($view, '/') . '.php';
@@ -36,9 +31,8 @@ abstract class Controller
         echo $content;
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     */
+
+
     protected function json(array $payload, int $status = 200): void
     {
         http_response_code($status);
@@ -46,25 +40,28 @@ abstract class Controller
         echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
+
+
     protected function redirect(string $path): void
     {
         header('Location: ' . $path);
         exit;
     }
 
+
+
     public static function flash(string $type, string $message): void
     {
         if (session_status() === PHP_SESSION_ACTIVE) {
             $_SESSION['_mingu_flash'][] = [
-                'type'    => $type, // success | danger | warning | info
+                'type'    => $type,
                 'message' => $message,
             ];
         }
     }
 
-    /**
-     * @return array<int, array{type: string, message: string}>
-     */
+
+
     public static function pullFlash(): array
     {
         if (session_status() !== PHP_SESSION_ACTIVE || empty($_SESSION['_mingu_flash'])) {
@@ -74,6 +71,8 @@ abstract class Controller
         unset($_SESSION['_mingu_flash']);
         return is_array($items) ? $items : [];
     }
+
+
 
     public static function renderStaticError(int $code, string $message = ''): void
     {

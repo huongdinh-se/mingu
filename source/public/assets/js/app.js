@@ -1,6 +1,4 @@
-/* Mingu shared UI interactions (sidebar drawer, AI panel toggle, confirm modal) */
 document.addEventListener('DOMContentLoaded', () => {
-    // Mobile sidebar toggle
     const sidebar = document.getElementById('minguSidebar');
     const toggle = document.getElementById('sidebarToggle');
     const backdrop = document.getElementById('sidebarBackdrop');
@@ -16,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     backdrop?.addEventListener('click', closeSidebar);
 
-    // Global confirmation modal for forms/buttons with data-confirm="..."
     const modalEl = document.getElementById('minguConfirmModal');
     if (modalEl && window.bootstrap) {
         const modal = new bootstrap.Modal(modalEl);

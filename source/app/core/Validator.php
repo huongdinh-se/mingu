@@ -3,12 +3,9 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Simple server-side input validator returning Vietnamese field errors.
- */
 final class Validator
 {
-    /** @var array<string, string> */
+
     private array $errors = [];
 
     public function required(string $field, mixed $value, string $label): self
@@ -20,6 +17,8 @@ final class Validator
         return $this;
     }
 
+
+
     public function email(string $field, string $value, string $label = 'Email'): self
     {
         $v = trim($value);
@@ -29,6 +28,8 @@ final class Validator
         return $this;
     }
 
+
+
     public function minLength(string $field, string $value, int $min, string $label): self
     {
         if (mb_strlen($value, 'UTF-8') < $min) {
@@ -36,6 +37,8 @@ final class Validator
         }
         return $this;
     }
+
+
 
     public function maxLength(string $field, string $value, int $max, string $label): self
     {
@@ -45,6 +48,8 @@ final class Validator
         return $this;
     }
 
+
+
     public function positiveNumber(string $field, mixed $value, string $label): self
     {
         if (!is_numeric($value) || (float) $value <= 0) {
@@ -52,6 +57,8 @@ final class Validator
         }
         return $this;
     }
+
+
 
     public function nonNegativeNumber(string $field, mixed $value, string $label): self
     {
@@ -61,9 +68,8 @@ final class Validator
         return $this;
     }
 
-    /**
-     * @param string[] $allowed
-     */
+
+
     public function inArray(string $field, string $value, array $allowed, string $label): self
     {
         if (!in_array($value, $allowed, true)) {
@@ -71,6 +77,8 @@ final class Validator
         }
         return $this;
     }
+
+
 
     public function addError(string $field, string $message): self
     {
@@ -80,14 +88,15 @@ final class Validator
         return $this;
     }
 
+
+
     public function passes(): bool
     {
         return $this->errors === [];
     }
 
-    /**
-     * @return array<string, string>
-     */
+
+
     public function errors(): array
     {
         return $this->errors;

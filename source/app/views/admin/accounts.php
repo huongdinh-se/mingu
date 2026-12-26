@@ -4,13 +4,7 @@ use App\Core\Auth;
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\AccountService;
-/** @var array<int, array<string, mixed>> $rows */
-/** @var int $total */
-/** @var int $page */
-/** @var int $totalPages */
-/** @var array<string, string> $filters */
-/** @var array<string, string> $errors */
-/** @var array<string, mixed> $oldMgr */
+
 $baseUrl = '/quan-tri/tai-khoan?' . http_build_query(array_filter($filters));
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
@@ -83,7 +77,7 @@ $baseUrl = '/quan-tri/tai-khoan?' . http_build_query(array_filter($filters));
                                         <form action="/quan-tri/tai-khoan/<?= (int) $row['id'] ?>/trang-thai" method="post" class="d-inline">
                                             <?= Csrf::field() ?>
                                             <?php if ($row['status'] === 'ACTIVE'): ?>
-                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                                <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3"
                                                         data-confirm="Khóa tài khoản <?= e($row['vku_email']) ?>? Tài khoản bị khóa sẽ không thể đăng nhập."
                                                         data-confirm-title="Xác nhận khóa tài khoản">
                                                     Khóa
@@ -115,26 +109,26 @@ $baseUrl = '/quan-tri/tai-khoan?' . http_build_query(array_filter($filters));
             <form action="/quan-tri/tai-khoan/tao-quan-ly" method="post" novalidate>
                 <?= Csrf::field() ?>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
-                    <input type="text" name="full_name" class="form-control rounded-3 <?= isset($errors['full_name']) ? 'is-invalid' : '' ?>"
+                    <label class="form-label fw-semibold">Họ và tên <span class="mingu-text-strong">*</span></label>
+                    <input type="text" name="full_name" class="form-control mingu-rounded <?= isset($errors['full_name']) ? 'is-invalid' : '' ?>"
                            value="<?= e($oldMgr['full_name'] ?? '') ?>" required>
                     <?php if (isset($errors['full_name'])): ?><div class="invalid-feedback"><?= e($errors['full_name']) ?></div><?php endif; ?>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Email VKU <span class="text-danger">*</span></label>
-                    <input type="email" name="vku_email" class="form-control rounded-3 <?= isset($errors['vku_email']) ? 'is-invalid' : '' ?>"
+                    <label class="form-label fw-semibold">Email VKU <span class="mingu-text-strong">*</span></label>
+                    <input type="email" name="vku_email" class="form-control mingu-rounded <?= isset($errors['vku_email']) ? 'is-invalid' : '' ?>"
                            value="<?= e($oldMgr['vku_email'] ?? '') ?>" placeholder="ql_xxx@vku.udn.vn" required>
                     <?php if (isset($errors['vku_email'])): ?><div class="invalid-feedback"><?= e($errors['vku_email']) ?></div><?php endif; ?>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
-                    <input type="password" name="password" class="form-control rounded-3 <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
+                    <label class="form-label fw-semibold">Mật khẩu <span class="mingu-text-strong">*</span></label>
+                    <input type="password" name="password" class="form-control mingu-rounded <?= isset($errors['password']) ? 'is-invalid' : '' ?>"
                            placeholder="Tối thiểu 8 ký tự" required>
                     <?php if (isset($errors['password'])): ?><div class="invalid-feedback"><?= e($errors['password']) ?></div><?php endif; ?>
                 </div>
                 <div class="mb-4">
-                    <label class="form-label fw-semibold">Lĩnh vực phụ trách <span class="text-danger">*</span></label>
-                    <select name="managed_field" class="form-select rounded-3 <?= isset($errors['managed_field']) ? 'is-invalid' : '' ?>" required>
+                    <label class="form-label fw-semibold">Lĩnh vực phụ trách <span class="mingu-text-strong">*</span></label>
+                    <select name="managed_field" class="form-select mingu-rounded <?= isset($errors['managed_field']) ? 'is-invalid' : '' ?>" required>
                         <option value="">-- Chọn lĩnh vực --</option>
                         <?php foreach (AccountService::MANAGED_FIELDS as $field): ?>
                             <option value="<?= e($field) ?>" <?= ($oldMgr['managed_field'] ?? '') === $field ? 'selected' : '' ?>>

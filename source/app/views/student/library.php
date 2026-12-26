@@ -3,13 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\LibraryService;
-/** @var array<int, array<string, mixed>> $materials */
-/** @var array<int, array<string, mixed>> $availableBooks */
-/** @var array<int, array<string, mixed>> $borrowSlips */
-/** @var array<int, array<string, mixed>> $ebookRequests */
-/** @var array<int, array<string, mixed>> $contributions */
-/** @var bool $hasFine */
-/** @var array<string, string> $filters */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Sinh viên / Thư viện</div>
@@ -18,9 +12,9 @@ use App\Services\LibraryService;
 </div>
 
 <?php if ($hasFine): ?>
-    <div class="alert alert-danger d-flex justify-content-between align-items-center flex-wrap gap-2 rounded-3 small mb-4">
+    <div class="alert mingu-alert-box d-flex justify-content-between align-items-center flex-wrap gap-2 mingu-rounded small mb-4">
         <span><i class="bi bi-exclamation-triangle-fill me-1"></i>Bạn đang có <strong>hóa đơn phạt thư viện chưa thanh toán</strong> nên tạm thời không thể mượn thêm sách in.</span>
-        <a href="/sinh-vien/hoa-don" class="btn btn-sm btn-danger rounded-pill px-3">Thanh toán ngay</a>
+        <a href="/sinh-vien/hoa-don" class="btn btn-sm mingu-btn-dark rounded-pill px-3">Thanh toán ngay</a>
     </div>
 <?php endif; ?>
 
@@ -95,12 +89,12 @@ use App\Services\LibraryService;
             <p class="small text-muted mb-3">Chọn nhiều cuốn sách và hạn trả. Số bản được trừ ngay khi tạo phiếu.</p>
             <form action="/sinh-vien/thu-vien/phieu-muon" method="post">
                 <?= Csrf::field() ?>
-                <div class="mb-2 d-flex flex-column gap-1" style="max-height:180px;overflow-y:auto;">
+                <div class="mb-2 d-flex flex-column gap-1 mingu-book-list">
                     <?php if (empty($availableBooks)): ?>
                         <div class="small text-muted">Hiện không có sách in còn bản.</div>
                     <?php else: ?>
                         <?php foreach ($availableBooks as $b): ?>
-                            <label class="form-check small border rounded-3 px-3 py-2 bg-light">
+                            <label class="form-check small mingu-rounded px-3 py-2 bg-light">
                                 <input class="form-check-input me-2" type="checkbox" name="material_ids[]" value="<?= (int) $b['id'] ?>" <?= $hasFine ? 'disabled' : '' ?>>
                                 <strong><?= e($b['title']) ?></strong> <span class="text-muted">(Còn <?= (int) $b['available_copies'] ?>)</span>
                             </label>
@@ -108,8 +102,8 @@ use App\Services\LibraryService;
                     <?php endif; ?>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Hạn trả <span class="text-danger">*</span></label>
-                    <input type="date" name="due_date" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d', strtotime('+14 days')) ?>" class="form-control form-control-sm rounded-3" <?= $hasFine ? 'disabled' : '' ?> required>
+                    <label class="form-label small fw-semibold">Hạn trả <span class="mingu-text-strong">*</span></label>
+                    <input type="date" name="due_date" min="<?= date('Y-m-d') ?>" value="<?= date('Y-m-d', strtotime('+14 days')) ?>" class="form-control form-control-sm mingu-rounded" <?= $hasFine ? 'disabled' : '' ?> required>
                 </div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100" <?= $hasFine || empty($availableBooks) ? 'disabled' : '' ?>>Tạo phiếu mượn</button>
             </form>
@@ -119,23 +113,23 @@ use App\Services\LibraryService;
             <h5 class="fw-bold mb-2">Đóng góp tài liệu</h5>
             <form action="/sinh-vien/thu-vien/dong-gop" method="post" enctype="multipart/form-data">
                 <?= Csrf::field() ?>
-                <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm rounded-3" placeholder="Tên tài liệu *" required></div>
+                <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm mingu-rounded" placeholder="Tên tài liệu *" required></div>
                 <div class="row g-2 mb-2">
                     <div class="col-6">
-                        <select name="category" class="form-select form-select-sm rounded-3">
+                        <select name="category" class="form-select form-select-sm mingu-rounded">
                             <?php foreach (LibraryService::CATEGORIES as $c): ?><option value="<?= e($c) ?>"><?= e(Labels::get('material_category', $c)) ?></option><?php endforeach; ?>
                         </select>
                     </div>
                     <div class="col-6">
-                        <select name="language" class="form-select form-select-sm rounded-3">
+                        <select name="language" class="form-select form-select-sm mingu-rounded">
                             <?php foreach (LibraryService::LANGUAGES as $l): ?><option value="<?= e($l) ?>"><?= e(Labels::get('material_language', $l)) ?></option><?php endforeach; ?>
                         </select>
                     </div>
                 </div>
-                <div class="mb-2"><textarea name="description" rows="2" class="form-control form-control-sm rounded-3" placeholder="Mô tả ngắn *" required></textarea></div>
-                <div class="mb-2"><label class="form-label small fw-semibold">Ảnh bìa (tùy chọn)</label><input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3"></div>
-                <div class="mb-2"><input type="url" name="cover_image_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh bìa"></div>
-                <div class="mb-3"><label class="form-label small fw-semibold">Tệp tài liệu (PDF/DOCX) *</label><input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control form-control-sm rounded-3" required></div>
+                <div class="mb-2"><textarea name="description" rows="2" class="form-control form-control-sm mingu-rounded" placeholder="Mô tả ngắn *" required></textarea></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Ảnh bìa (tùy chọn)</label><input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mingu-rounded"></div>
+                <div class="mb-2"><input type="url" name="cover_image_url" class="form-control form-control-sm mingu-rounded" placeholder="Hoặc dán URL ảnh bìa"></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Tệp tài liệu (PDF/DOCX) *</label><input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control form-control-sm mingu-rounded" required></div>
                 <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm w-100">Gửi đóng góp</button>
             </form>
         </div>

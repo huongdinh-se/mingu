@@ -3,8 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\ReportService;
-/** @var array<int, array<string, mixed>> $reports */
-/** @var array<string, array<int, array{id: int, label: string}>> $targetOptions */
+
 $targetOptions = $targetOptions ?? [];
 ?>
 <div class="mb-4">
@@ -19,30 +18,30 @@ $targetOptions = $targetOptions ?? [];
             <h5 class="fw-bold mb-3">Gửi báo cáo mới</h5>
             <form action="/sinh-vien/bao-cao" method="post" enctype="multipart/form-data">
                 <?= Csrf::field() ?>
-                <div class="mb-2"><label class="form-label small fw-semibold">Tiêu đề *</label><input type="text" name="title" class="form-control form-control-sm rounded-3" required></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Tiêu đề *</label><input type="text" name="title" class="form-control form-control-sm mingu-rounded" required></div>
                 <div class="row g-2 mb-2">
                     <div class="col-6">
                         <label class="form-label small fw-semibold">Lĩnh vực</label>
-                        <select name="field" class="form-select form-select-sm rounded-3">
+                        <select name="field" class="form-select form-select-sm mingu-rounded">
                             <?php foreach (ReportService::FIELDS as $f): ?><option value="<?= e($f) ?>"><?= e(Labels::get('report_field', $f)) ?></option><?php endforeach; ?>
                         </select>
                     </div>
                     <div class="col-6">
                         <label class="form-label small fw-semibold">Loại đối tượng</label>
-                        <select name="reported_type" id="reportedTypeSelect" class="form-select form-select-sm rounded-3">
+                        <select name="reported_type" id="reportedTypeSelect" class="form-select form-select-sm mingu-rounded">
                             <?php foreach (ReportService::TARGET_TYPES as $t): ?><option value="<?= e($t) ?>"><?= e(Labels::get('reported_type', $t)) ?></option><?php endforeach; ?>
                         </select>
                     </div>
                 </div>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold" for="reportedIdSelect">Đối tượng bị báo cáo *</label>
-                    <select name="reported_id" id="reportedIdSelect" class="form-select form-select-sm rounded-3" required>
+                    <select name="reported_id" id="reportedIdSelect" class="form-select form-select-sm mingu-rounded" required>
                         <option value="">Chọn đối tượng...</option>
                     </select>
                 </div>
-                <div class="mb-2"><label class="form-label small fw-semibold">Mô tả chi tiết *</label><textarea name="description" rows="3" class="form-control form-control-sm rounded-3" required></textarea></div>
-                <div class="mb-2"><label class="form-label small fw-semibold">Đường dẫn đính kèm</label><input type="url" name="attachment_link" class="form-control form-control-sm rounded-3" placeholder="https://..."></div>
-                <div class="mb-3"><label class="form-label small fw-semibold">Tệp minh chứng</label><input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm rounded-3"></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Mô tả chi tiết *</label><textarea name="description" rows="3" class="form-control form-control-sm mingu-rounded" required></textarea></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Đường dẫn đính kèm</label><input type="url" name="attachment_link" class="form-control form-control-sm mingu-rounded" placeholder="https://..."></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Tệp minh chứng</label><input type="file" name="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm mingu-rounded"></div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100">Gửi báo cáo</button>
             </form>
         </div>
@@ -66,7 +65,7 @@ $targetOptions = $targetOptions ?? [];
                                     <?php if ($r['status'] === 'PENDING'): ?>
                                         <form action="/sinh-vien/bao-cao/<?= (int) $r['id'] ?>/huy" method="post" class="d-inline">
                                             <?= Csrf::field() ?>
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3" data-confirm="Hủy báo cáo #<?= (int) $r['id'] ?>?">Hủy báo cáo</button>
+                                            <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3" data-confirm="Hủy báo cáo #<?= (int) $r['id'] ?>?">Hủy báo cáo</button>
                                         </form>
                                     <?php else: ?>
                                         <span class="small text-muted">Đã khóa</span>

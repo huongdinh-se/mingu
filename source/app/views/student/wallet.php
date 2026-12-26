@@ -2,23 +2,27 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<string, mixed> $wallet */
-/** @var array<int, array<string, mixed>> $transactions */
-/** @var array<int, array<string, mixed>> $topUps */
-/** @var array<int, array<string, mixed>> $withdrawals */
-/** @var array<int, array<string, mixed>> $transfers */
-/** @var array<int, array<string, mixed>> $invoices */
-/** @var array<string, string> $bankQr */
+
 $creditTypes = ['TOP_UP', 'WITHDRAW_REFUND', 'INVOICE_REFUND', 'ORDER_PAYOUT', 'ORDER_REFUND', 'FUND_TRANSFER', 'REVERSAL_CREDIT'];
-$pendingTransfers = array_filter($transfers ?? [], static fn(array $t): bool => $t['status'] !== 'CONFIRMED' && $t['escrow_status'] === 'HELD');
-$unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => $i['status'] === 'UNPAID'));
+$pendingTransfers = [];
+foreach ($transfers ?? [] as $transferItem) {
+    if ($transferItem['status'] !== 'CONFIRMED' && $transferItem['escrow_status'] === 'HELD') {
+        $pendingTransfers[] = $transferItem;
+    }
+}
+$unpaidCount = 0;
+foreach ($invoices ?? [] as $invoiceItem) {
+    if ($invoiceItem['status'] === 'UNPAID') {
+        $unpaidCount++;
+    }
+}
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
     <div>
         <div class="small text-muted mb-1">Tài chính / Ví và hóa đơn</div>
         <h1 class="h4 fw-bold mb-1">Ví và hóa đơn</h1>
         <div class="small text-muted">Số dư ví hiện tại</div>
-        <div class="h2 fw-bold mb-0" style="color:#1E3A5F;"><?= e(format_vnd($wallet['balance'] ?? 0)) ?></div>
+        <div class="h2 fw-bold mb-0 mingu-balance-text"><?= e(format_vnd($wallet['balance'] ?? 0)) ?></div>
     </div>
     <div class="mingu-tabs" role="tablist" id="financeTabs">
         <button type="button" class="mingu-tab active" data-tab-target="tab-nap-rut">Nạp &amp; Rút tiền</button>
@@ -28,8 +32,8 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
     </div>
 </div>
 
-<div class="mingu-bento-panel py-2 px-3 d-flex align-items-center gap-2 small mb-3" style="border-radius:14px;">
-    <i class="bi bi-info-circle-fill text-primary flex-shrink-0"></i>
+<div class="mingu-bento-panel mingu-soft-strip py-2 px-3 d-flex align-items-center gap-2 small mb-3">
+    <i class="bi bi-info-circle-fill mingu-text-strong flex-shrink-0"></i>
     <span><strong>Hướng dẫn:</strong> Nạp tiền cần ảnh chứng từ và mã giao dịch ngân hàng. Rút tiền tối đa 1 lần/ngày (số dư bị trừ ngay khi gửi yêu cầu).<?= $unpaidCount > 0 ? ' Bạn đang có <strong>' . $unpaidCount . ' hóa đơn chưa thanh toán</strong>.' : '' ?></span>
 </div>
 
@@ -38,7 +42,7 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
         <h6 class="fw-bold mb-2"><i class="bi bi-cash-stack me-2"></i>Khoản tiền chuyển từ quỹ chờ xác nhận</h6>
         <div class="d-flex flex-column gap-2">
             <?php foreach ($pendingTransfers as $tr): ?>
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-2 px-3 rounded-3" style="background:#F4F4F5;">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-2 px-3 mingu-soft-item">
                     <div>
                         <div class="fw-bold small"><?= e(format_vnd($tr['amount'])) ?> <span class="text-muted fw-normal">từ <?= e($tr['creator_name']) ?></span></div>
                         <div class="small text-muted">Chuyển lúc <?= e(format_datetime($tr['escrow_created_at'])) ?> • Tự động cộng ví sau 7 ngày</div>
@@ -55,14 +59,13 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
     </div>
 <?php endif; ?>
 
-<!-- Tab 1: Nạp & Rút tiền -->
 <div class="finance-tab-pane" id="tab-nap-rut">
     <div class="row g-3 align-items-stretch">
         <div class="col-lg-6">
             <div class="mingu-white-box h-100 d-flex flex-column">
                 <h6 class="fw-bold mb-3">Biểu mẫu nạp tiền</h6>
-                <div class="d-flex gap-3 align-items-center p-2 px-3 rounded-3 mb-3" style="background:#F4F4F5;">
-                    <img src="<?= e($bankQr['qr_image'] ?? '/assets/img/vku-demo-qr.svg') ?>" alt="QR Chuyển khoản" width="76" height="76" class="rounded-2 bg-white">
+                <div class="d-flex gap-3 align-items-center p-2 px-3 mb-3 mingu-soft-item">
+                    <img src="<?= e($bankQr['qr_image'] ?? '/assets/img/vku-demo-qr.svg') ?>" alt="QR Chuyển khoản" width="76" height="76" class="mingu-rounded bg-white">
                     <div class="small">
                         <div class="fw-bold"><?= e($bankQr['bank_name'] ?? 'VietinBank (Demo)') ?></div>
                         <div>STK: <strong><?= e($bankQr['account_number'] ?? '') ?></strong></div>
@@ -72,17 +75,17 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
                 <form action="/sinh-vien/vi/nap-tien" method="post" enctype="multipart/form-data" class="d-flex flex-column flex-grow-1">
                     <?= Csrf::field() ?>
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Ảnh chứng từ chuyển khoản <span class="text-danger">*</span></label>
-                        <input type="file" name="bill_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3" required>
+                        <label class="form-label small fw-semibold mb-1">Ảnh chứng từ chuyển khoản <span class="mingu-text-strong">*</span></label>
+                        <input type="file" name="bill_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mingu-rounded" required>
                     </div>
                     <div class="row g-2 mb-3">
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold mb-1">Số tiền nạp (đ) <span class="text-danger">*</span></label>
-                            <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm rounded-3" placeholder="100000" required>
+                            <label class="form-label small fw-semibold mb-1">Số tiền nạp (đ) <span class="mingu-text-strong">*</span></label>
+                            <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm mingu-rounded" placeholder="100000" required>
                         </div>
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold mb-1">Mã giao dịch NH <span class="text-danger">*</span></label>
-                            <input type="text" name="bank_transaction_code" maxlength="100" class="form-control form-control-sm rounded-3" placeholder="VD: MB2612..." required>
+                            <label class="form-label small fw-semibold mb-1">Mã giao dịch NH <span class="mingu-text-strong">*</span></label>
+                            <input type="text" name="bank_transaction_code" maxlength="100" class="form-control form-control-sm mingu-rounded" placeholder="VD: MB2612..." required>
                         </div>
                     </div>
                     <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm px-4 w-100 mt-auto">Gửi yêu cầu nạp tiền</button>
@@ -97,27 +100,27 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
                 <form action="/sinh-vien/vi/rut-tien" method="post" enctype="multipart/form-data" class="d-flex flex-column flex-grow-1">
                     <?= Csrf::field() ?>
                     <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Ngân hàng nhận <span class="text-danger">*</span></label>
-                        <input type="text" name="bank_name" class="form-control form-control-sm rounded-3" placeholder="VietinBank, MB,..." required>
+                        <label class="form-label small fw-semibold mb-1">Ngân hàng nhận <span class="mingu-text-strong">*</span></label>
+                        <input type="text" name="bank_name" class="form-control form-control-sm mingu-rounded" placeholder="VietinBank, MB,..." required>
                     </div>
                     <div class="row g-2 mb-2">
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold mb-1">Số tài khoản <span class="text-danger">*</span></label>
-                            <input type="text" name="account_number" class="form-control form-control-sm rounded-3" required>
+                            <label class="form-label small fw-semibold mb-1">Số tài khoản <span class="mingu-text-strong">*</span></label>
+                            <input type="text" name="account_number" class="form-control form-control-sm mingu-rounded" required>
                         </div>
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold mb-1">Chủ tài khoản <span class="text-danger">*</span></label>
-                            <input type="text" name="account_holder" class="form-control form-control-sm rounded-3" required>
+                            <label class="form-label small fw-semibold mb-1">Chủ tài khoản <span class="mingu-text-strong">*</span></label>
+                            <input type="text" name="account_holder" class="form-control form-control-sm mingu-rounded" required>
                         </div>
                     </div>
                     <div class="row g-2 mb-3">
                         <div class="col-sm-6">
                             <label class="form-label small fw-semibold mb-1">Ảnh QR nhận tiền</label>
-                            <input type="file" name="qr_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3">
+                            <input type="file" name="qr_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mingu-rounded">
                         </div>
                         <div class="col-sm-6">
-                            <label class="form-label small fw-semibold mb-1">Số tiền rút (đ) <span class="text-danger">*</span></label>
-                            <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm rounded-3" required>
+                            <label class="form-label small fw-semibold mb-1">Số tiền rút (đ) <span class="mingu-text-strong">*</span></label>
+                            <input type="number" name="amount" min="1000" step="1000" class="form-control form-control-sm mingu-rounded" required>
                         </div>
                     </div>
                     <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm px-4 w-100 mt-auto"
@@ -129,7 +132,6 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
     </div>
 </div>
 
-<!-- Tab 2: Hóa đơn -->
 <div class="finance-tab-pane d-none" id="tab-hoa-don">
     <div class="mingu-table-wrap">
         <table class="table mingu-table">
@@ -168,7 +170,6 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
     </div>
 </div>
 
-<!-- Tab 3: Lịch sử ví -->
 <div class="finance-tab-pane d-none" id="tab-lich-su-vi">
     <div class="mingu-table-wrap">
         <table class="table mingu-table">
@@ -182,7 +183,7 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
                         <tr>
                             <td class="text-muted"><?= e(format_datetime($tx['created_at'])) ?></td>
                             <td><?= e(Labels::get('wallet_tx_type', $tx['transaction_type'])) ?></td>
-                            <td class="text-end fw-semibold <?= $isCredit ? 'text-success' : 'text-danger' ?>">
+                            <td class="text-end fw-semibold <?= $isCredit ? 'mingu-text-strong' : 'mingu-text-strong' ?>">
                                 <?= $isCredit ? '+' : '-' ?><?= e(format_vnd($tx['amount'])) ?>
                             </td>
                         </tr>
@@ -193,7 +194,6 @@ $unpaidCount = count(array_filter($invoices ?? [], static fn(array $i): bool => 
     </div>
 </div>
 
-<!-- Tab 4: Lịch sử yêu cầu nạp & rút -->
 <div class="finance-tab-pane d-none" id="tab-lich-su-nr">
     <div class="row g-3">
         <div class="col-lg-6">

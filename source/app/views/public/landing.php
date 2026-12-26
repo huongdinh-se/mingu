@@ -1,3 +1,4 @@
+<?php declare(strict_types=1); ?>
 <section class="mingu-hero">
     <div class="mingu-hero-copy">
         <h1 class="mingu-hero-title">VKUers cần gì đó,<br>đã có Mingu lo!</h1>

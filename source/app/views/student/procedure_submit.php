@@ -1,8 +1,7 @@
 <?php
 declare(strict_types=1);
 use App\Core\Csrf;
-/** @var array<string, mixed> $procedure */
-/** @var array<string, mixed> $currentUser */
+
 $fee = (float) ($procedure['fee'] ?? 0);
 $deadlineDays = (int) ($procedure['fee_payment_deadline'] ?? 3);
 ?>
@@ -30,8 +29,8 @@ $deadlineDays = (int) ($procedure['fee_payment_deadline'] ?? 3);
 </div>
 
 <?php if ($fee > 0): ?>
-    <div class="mingu-bento-panel py-2 px-3 d-flex align-items-center gap-2 small mb-3" style="border-radius:14px;">
-        <i class="bi bi-info-circle-fill text-primary flex-shrink-0"></i>
+    <div class="mingu-bento-panel mingu-soft-strip py-2 px-3 d-flex align-items-center gap-2 small mb-3">
+        <i class="bi bi-info-circle-fill mingu-text-strong flex-shrink-0"></i>
         <span>Thủ tục này có lệ phí <strong><?= e(format_vnd($fee)) ?></strong>. Khi gửi yêu cầu, hệ thống sẽ tạo hóa đơn ngay. Yêu cầu chỉ xuất hiện trong danh sách việc của quản lý <strong>sau khi thanh toán xong</strong>.</span>
     </div>
 <?php endif; ?>
@@ -42,18 +41,18 @@ $deadlineDays = (int) ($procedure['fee_payment_deadline'] ?? 3);
         <h6 class="fw-bold mb-3">Thông tin yêu cầu</h6>
         <div class="row g-3 align-items-start">
             <div class="col-lg-7">
-                <label for="content" class="form-label small fw-semibold mb-1">Nội dung chi tiết yêu cầu <span class="text-danger">*</span></label>
-                <textarea name="content" id="content" rows="4" class="form-control form-control-sm rounded-3" placeholder="Trình bày rõ lý do và thông tin cần xử lý..." required></textarea>
+                <label for="content" class="form-label small fw-semibold mb-1">Nội dung chi tiết yêu cầu <span class="mingu-text-strong">*</span></label>
+                <textarea name="content" id="content" rows="4" class="form-control form-control-sm mingu-rounded" placeholder="Trình bày rõ lý do và thông tin cần xử lý..." required></textarea>
             </div>
             <div class="col-lg-5">
                 <label for="attachment" class="form-label small fw-semibold mb-1">Tệp đính kèm (PDF/DOC/DOCX/JPG/PNG)</label>
-                <input type="file" name="attachment" id="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm rounded-3 mb-2">
+                <input type="file" name="attachment" id="attachment" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm mingu-rounded mb-2">
                 <div class="small text-muted">Tải lên biểu mẫu đã điền thông tin và ký xác nhận (nếu có).</div>
             </div>
         </div>
     </div>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
         <div class="small text-muted">
             <?php if ($fee > 0): ?>
                 Lệ phí: <strong><?= e(format_vnd($fee)) ?></strong> • Hạn thanh toán: <?= $deadlineDays ?> ngày kể từ khi gửi • Thanh toán từ Ví sinh viên

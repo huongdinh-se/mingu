@@ -3,14 +3,11 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Clean HTTP Router supporting GET/POST, path params ({id}), and middleware arrays.
- */
 final class Router
 {
-    /** @var array<int, array{method: string, pattern: string, regex: string, params: string[], handler: callable|array, middleware: array}> */
+
     private array $routes = [];
-    /** @var callable|null */
+
     private $notFoundHandler = null;
 
     public function get(string $pattern, callable|array $handler, array $middleware = []): void
@@ -18,15 +15,21 @@ final class Router
         $this->add('GET', $pattern, $handler, $middleware);
     }
 
+
+
     public function post(string $pattern, callable|array $handler, array $middleware = []): void
     {
         $this->add('POST', $pattern, $handler, $middleware);
     }
 
+
+
     public function setNotFound(callable $handler): void
     {
         $this->notFoundHandler = $handler;
     }
+
+
 
     private function add(string $method, string $pattern, callable|array $handler, array $middleware): void
     {
@@ -46,6 +49,8 @@ final class Router
             'middleware' => $middleware,
         ];
     }
+
+
 
     public function dispatch(string $method, string $uri): void
     {
@@ -96,6 +101,8 @@ final class Router
         http_response_code(404);
         echo '404 Not Found';
     }
+
+
 
     private function normalizePath(string $path): string
     {

@@ -6,10 +6,6 @@ if (!defined('MINGU_APP')) {
     exit('Forbidden');
 }
 
-/**
- * Declarative Gemini function-calling schemas & role-scoped navigation route map.
- * Every tool is strictly READ-ONLY and traced to the 75 Use Cases & 61-table schema.
- */
 return [
     'routes' => [
         'STUDENT' => [

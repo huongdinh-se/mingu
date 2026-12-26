@@ -1,12 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * CLI-only seeder for Table 3.5 sample accounts & domain records.
- * Uses native password_hash() so hashes are always valid for PHP 8.3/8.4.
- * Usage: php database/seed_accounts.php
- */
-
 if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit('CLI only');
@@ -54,7 +48,6 @@ try {
         return (int) $pdo->lastInsertId();
     };
 
-    // 1. Students (Table 3.5)
     $students = [
         ['Trần Gia Bảo',   'sv001@vku.udn.vn', 'MALE',   'CNTT22A', 'STUDYING', 200000.00],
         ['Phạm Thu Hằng',  'sv002@vku.udn.vn', 'FEMALE', 'CNTT22A', 'STUDYING', 500000.00],
@@ -85,7 +78,6 @@ try {
         )->execute([$aid]);
     }
 
-    // 2. Managers (Table 3.5)
     $managers = [
         ['Lê Thu Hà',       'ql_tc01@vku.udn.vn', 'FEMALE', 'FINANCE'],
         ['Hoàng Minh Tuấn', 'ql_tc02@vku.udn.vn', 'MALE',   'FINANCE'],
@@ -105,11 +97,9 @@ try {
         )->execute([$aid, $field]);
     }
 
-    // 3. Administrator (Table 3.5)
     $adminId = $upsertAccount($pdo, 'Phạm Quốc Huy', 'admin01@vku.udn.vn', 'MALE', $hash, 'ACTIVE');
     $pdo->prepare('INSERT IGNORE INTO administrator (id) VALUES (?)')->execute([$adminId]);
 
-    // 4. Sample Procedures (Table 3.5)
     $procCount = (int) $pdo->query('SELECT COUNT(*) FROM `procedure`')->fetchColumn();
     if ($procCount === 0) {
         $insProc = $pdo->prepare(
@@ -138,7 +128,6 @@ try {
         ]);
     }
 
-    // 5. Sample Event (Table 3.5)
     $eventCount = (int) $pdo->query('SELECT COUNT(*) FROM `event`')->fetchColumn();
     if ($eventCount === 0) {
         $pdo->prepare(
@@ -159,14 +148,13 @@ try {
         ]);
     }
 
-    // 6. Sample Library Materials (Table 3.5)
     $matCount = (int) $pdo->query('SELECT COUNT(*) FROM library_material')->fetchColumn();
     if ($matCount === 0) {
         $insMat = $pdo->prepare(
             'INSERT INTO library_material (title, author, publisher, publication_year, category, language, description, status)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
         );
-        // Print 1
+
         $insMat->execute([
             'Nhập môn Cơ sở dữ liệu quan hệ', 'Nguyễn Văn A', 'NXB Giáo dục', 2024,
             'IT', 'VI', 'Giáo trình nền tảng về mô hình quan hệ, chuẩn hóa và SQL.', 'AVAILABLE',
@@ -175,7 +163,6 @@ try {
         $pdo->prepare('INSERT INTO print_material (id, shelf_location, available_copies, `condition`) VALUES (?, ?, ?, ?)')
             ->execute([$m1, 'A3-02', 3, 'GOOD']);
 
-        // Print 2
         $insMat->execute([
             'Phát triển ứng dụng PHP hướng đối tượng', 'Trần Minh B', 'NXB Khoa học và Kỹ thuật', 2025,
             'IT', 'VI', 'Hướng dẫn xây dựng ứng dụng web hiện đại với PHP 8.4 và PDO.', 'AVAILABLE',
@@ -184,7 +171,6 @@ try {
         $pdo->prepare('INSERT INTO print_material (id, shelf_location, available_copies, `condition`) VALUES (?, ?, ?, ?)')
             ->execute([$m2, 'B1-05', 1, 'GOOD']);
 
-        // Electronic
         $insMat->execute([
             'Kiến trúc phần mềm căn bản', 'Lê Hoàng C', 'VKU Press', 2025,
             'IT', 'VI', 'Tài liệu điện tử tổng quan về kiến trúc phần mềm nhiều lớp.', 'AVAILABLE',
@@ -194,7 +180,6 @@ try {
             ->execute([$m3, '/assets/img/sample-ebook-placeholder.pdf', 'RESTRICTED']);
     }
 
-    // 7. Sample Marketplace Product (Table 3.5)
     $prodCount = (int) $pdo->query('SELECT COUNT(*) FROM product')->fetchColumn();
     if ($prodCount === 0) {
         $pdo->prepare(
@@ -214,7 +199,6 @@ try {
         ]);
     }
 
-    // 8. Sample Community Post (Table 3.5)
     $postCount = (int) $pdo->query('SELECT COUNT(*) FROM post')->fetchColumn();
     if ($postCount === 0) {
         $pdo->prepare(

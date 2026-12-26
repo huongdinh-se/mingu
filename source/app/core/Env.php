@@ -3,14 +3,9 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Zero-dependency .env loader (PHP 8.3/8.4 & InfinityFree compatible).
- * Does not rely on putenv(), which may be disabled on shared hosts.
- * Supports optional PHP-guarded fallback file: app/config/env.local.php
- */
 final class Env
 {
-    /** @var array<string, string> */
+
     private static array $values = [];
     private static bool $loaded = false;
 
@@ -38,7 +33,6 @@ final class Env
                         continue;
                     }
 
-                    // Strip surrounding single or double quotes
                     $len = strlen($val);
                     if ($len >= 2) {
                         $first = $val[0];
@@ -53,7 +47,6 @@ final class Env
             }
         }
 
-        // Optional PHP-guarded override for shared hosting defense-in-depth
         if ($phpFallbackPath !== null && is_file($phpFallbackPath) && is_readable($phpFallbackPath)) {
             $override = require $phpFallbackPath;
             if (is_array($override)) {
@@ -67,6 +60,8 @@ final class Env
 
         self::$loaded = true;
     }
+
+
 
     public static function get(string $key, string $default = ''): string
     {
@@ -83,11 +78,15 @@ final class Env
         return $default;
     }
 
+
+
     public static function int(string $key, int $default = 0): int
     {
         $val = self::get($key, '');
         return is_numeric($val) ? (int) $val : $default;
     }
+
+
 
     public static function bool(string $key, bool $default = false): bool
     {
@@ -97,6 +96,8 @@ final class Env
         }
         return in_array($val, ['1', 'true', 'yes', 'on'], true);
     }
+
+
 
     public static function resetForTesting(): void
     {

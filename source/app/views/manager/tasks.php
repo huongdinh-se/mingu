@@ -3,15 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\TaskService;
-/** @var string $managedField */
-/** @var string $scope */
-/** @var array<int, array<string, mixed>> $rows */
-/** @var int $total */
-/** @var int $page */
-/** @var int $totalPages */
-/** @var int $openCount */
-/** @var int $mineCount */
-/** @var array<string, string> $filters */
+
 $baseUrl = '/quan-ly/viec-chung?' . http_build_query(array_filter($filters));
 ?>
 <div class="mb-4">
@@ -22,7 +14,7 @@ $baseUrl = '/quan-ly/viec-chung?' . http_build_query(array_filter($filters));
     </p>
 </div>
 
-<div class="alert alert-info d-flex align-items-center gap-2 rounded-3 py-2 small mb-3">
+<div class="alert mingu-alert-box d-flex align-items-center gap-2 mingu-rounded py-2 small mb-3">
     <i class="bi bi-info-circle-fill"></i>
     <span>Bạn chỉ thấy và xử lý được các công việc thuộc lĩnh vực <strong><?= e(Labels::get('managed_field', $managedField)) ?></strong>.</span>
 </div>

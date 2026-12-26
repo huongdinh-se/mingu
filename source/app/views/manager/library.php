@@ -3,10 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\LibraryService;
-/** @var array<int, array<string, mixed>> $materials */
-/** @var array<int, array<string, mixed>> $borrowSlips */
-/** @var array<int, array<string, mixed>> $ebookRequests */
-/** @var array<int, array<string, mixed>> $contributions */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Khu vực quản lý / Thư viện</div>
@@ -20,16 +17,16 @@ use App\Services\LibraryService;
             <h5 class="fw-bold mb-3">Thêm tài liệu mới</h5>
             <form action="/quan-ly/thu-vien/tai-lieu" method="post" enctype="multipart/form-data">
                 <?= Csrf::field() ?>
-                <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm rounded-3" placeholder="Tên tài liệu *" required></div>
+                <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm mingu-rounded" placeholder="Tên tài liệu *" required></div>
                 <div class="row g-2 mb-2">
                     <div class="col-6">
-                        <select name="material_type" class="form-select form-select-sm rounded-3">
+                        <select name="material_type" class="form-select form-select-sm mingu-rounded">
                             <option value="print">Bản in</option>
                             <option value="electronic">Bản điện tử</option>
                         </select>
                     </div>
                     <div class="col-6">
-                        <select name="access_type" class="form-select form-select-sm rounded-3">
+                        <select name="access_type" class="form-select form-select-sm mingu-rounded">
                             <option value="FREE">Đọc miễn phí</option>
                             <option value="RESTRICTED">Cần quyền truy cập</option>
                         </select>
@@ -37,28 +34,28 @@ use App\Services\LibraryService;
                 </div>
                 <div class="row g-2 mb-2">
                     <div class="col-6">
-                        <select name="category" class="form-select form-select-sm rounded-3">
+                        <select name="category" class="form-select form-select-sm mingu-rounded">
                             <?php foreach (LibraryService::CATEGORIES as $c): ?><option value="<?= e($c) ?>"><?= e(Labels::get('material_category', $c)) ?></option><?php endforeach; ?>
                         </select>
                     </div>
                     <div class="col-6">
-                        <select name="language" class="form-select form-select-sm rounded-3">
+                        <select name="language" class="form-select form-select-sm mingu-rounded">
                             <?php foreach (LibraryService::LANGUAGES as $l): ?><option value="<?= e($l) ?>"><?= e(Labels::get('material_language', $l)) ?></option><?php endforeach; ?>
                         </select>
                     </div>
                 </div>
                 <div class="row g-2 mb-2">
-                    <div class="col-6"><input type="text" name="author" class="form-control form-control-sm rounded-3" placeholder="Tác giả"></div>
-                    <div class="col-6"><input type="text" name="shelf_location" class="form-control form-control-sm rounded-3" placeholder="Vị trí kệ (bản in)"></div>
+                    <div class="col-6"><input type="text" name="author" class="form-control form-control-sm mingu-rounded" placeholder="Tác giả"></div>
+                    <div class="col-6"><input type="text" name="shelf_location" class="form-control form-control-sm mingu-rounded" placeholder="Vị trí kệ (bản in)"></div>
                 </div>
                 <div class="row g-2 mb-2">
-                    <div class="col-6"><input type="number" name="available_copies" min="0" value="3" class="form-control form-control-sm rounded-3" placeholder="Số bản"></div>
-                    <div class="col-6"><input type="number" name="publication_year" value="2026" class="form-control form-control-sm rounded-3" placeholder="Năm XB"></div>
+                    <div class="col-6"><input type="number" name="available_copies" min="0" value="3" class="form-control form-control-sm mingu-rounded" placeholder="Số bản"></div>
+                    <div class="col-6"><input type="number" name="publication_year" value="2026" class="form-control form-control-sm mingu-rounded" placeholder="Năm XB"></div>
                 </div>
-                <div class="mb-2"><textarea name="description" rows="2" class="form-control form-control-sm rounded-3" placeholder="Mô tả *" required></textarea></div>
-                <div class="mb-2"><label class="form-label small fw-semibold">Ảnh bìa (tùy chọn)</label><input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3"></div>
-                <div class="mb-2"><input type="url" name="cover_image_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh bìa"></div>
-                <div class="mb-3"><label class="form-label small fw-semibold">Tệp (bắt buộc với bản điện tử)</label><input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control form-control-sm rounded-3"></div>
+                <div class="mb-2"><textarea name="description" rows="2" class="form-control form-control-sm mingu-rounded" placeholder="Mô tả *" required></textarea></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Ảnh bìa (tùy chọn)</label><input type="file" name="cover_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mingu-rounded"></div>
+                <div class="mb-2"><input type="url" name="cover_image_url" class="form-control form-control-sm mingu-rounded" placeholder="Hoặc dán URL ảnh bìa"></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Tệp (bắt buộc với bản điện tử)</label><input type="file" name="file" accept=".pdf,.doc,.docx" class="form-control form-control-sm mingu-rounded"></div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100">Thêm tài liệu</button>
             </form>
         </div>
@@ -106,18 +103,18 @@ use App\Services\LibraryService;
                                 <div class="d-inline-flex gap-1">
                                     <form action="/quan-ly/thu-vien/phieu-muon/<?= (int) $bs['id'] ?>/duyet" method="post" class="d-inline">
                                         <?= Csrf::field() ?><input type="hidden" name="decision" value="approve">
-                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Duyệt</button>
+                                        <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-3">Duyệt</button>
                                     </form>
                                     <form action="/quan-ly/thu-vien/phieu-muon/<?= (int) $bs['id'] ?>/duyet" method="post" class="d-inline">
                                         <?= Csrf::field() ?><input type="hidden" name="decision" value="reject">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                     </form>
                                 </div>
                             <?php elseif (in_array($bs['status'], ['BORROWING', 'OVERDUE'], true)): ?>
-                                <form action="/quan-ly/thu-vien/phieu-muon/<?= (int) $bs['id'] ?>/tra" method="post" class="text-start d-inline-block" style="min-width:280px;">
+                                <form action="/quan-ly/thu-vien/phieu-muon/<?= (int) $bs['id'] ?>/tra" method="post" class="text-start d-inline-block mingu-minw-280">
                                     <?= Csrf::field() ?>
                                     <?php foreach ($bs['items'] as $it): ?>
-                                        <div class="border rounded-2 p-2 mb-1 bg-light small">
+                                        <div class="mingu-rounded p-2 mb-1 bg-light small">
                                             <div class="fw-semibold mb-1"><?= e($it['title']) ?></div>
                                             <div class="d-flex gap-1">
                                                 <select name="items[<?= (int) $it['id'] ?>][condition]" class="form-select form-select-sm">
@@ -161,11 +158,11 @@ use App\Services\LibraryService;
                                     <?php if ($er['status'] === 'PENDING'): ?>
                                         <form action="/quan-ly/thu-vien/dien-tu/<?= (int) $er['id'] ?>/duyet" method="post" class="d-inline">
                                             <?= Csrf::field() ?><input type="hidden" name="decision" value="approve">
-                                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-2">Duyệt</button>
+                                            <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-2">Duyệt</button>
                                         </form>
                                         <form action="/quan-ly/thu-vien/dien-tu/<?= (int) $er['id'] ?>/duyet" method="post" class="d-inline">
                                             <?= Csrf::field() ?><input type="hidden" name="decision" value="reject">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                            <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                         </form>
                                     <?php endif; ?>
                                 </td>
@@ -193,11 +190,11 @@ use App\Services\LibraryService;
                                     <?php if ($mc['status'] === 'PENDING'): ?>
                                         <form action="/quan-ly/thu-vien/dong-gop/<?= (int) $mc['id'] ?>/duyet" method="post" class="d-inline">
                                             <?= Csrf::field() ?><input type="hidden" name="decision" value="approve">
-                                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-2">Duyệt</button>
+                                            <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-2">Duyệt</button>
                                         </form>
                                         <form action="/quan-ly/thu-vien/dong-gop/<?= (int) $mc['id'] ?>/duyet" method="post" class="d-inline">
                                             <?= Csrf::field() ?><input type="hidden" name="decision" value="reject">
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                            <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                         </form>
                                     <?php endif; ?>
                                 </td>

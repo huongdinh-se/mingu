@@ -2,9 +2,7 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<string, mixed> $event */
-/** @var array<string, mixed>|null $registration */
-/** @var array<int, array<string, mixed>> $reviews */
+
 $isRegistered = $registration !== null && $registration['status'] === 'REGISTERED';
 ?>
 <div class="mb-3">
@@ -18,7 +16,7 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
             </div>
             <h1 class="h3 fw-bold mb-1"><?= e($event['name']) ?></h1>
         </div>
-        <div class="h5 fw-bold text-primary mb-0">+<?= (int) $event['training_points'] ?> điểm RL</div>
+        <div class="h5 fw-bold mingu-text-strong mb-0">+<?= (int) $event['training_points'] ?> điểm RL</div>
     </div>
 </div>
 
@@ -26,10 +24,10 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
     <div class="col-lg-7 d-flex flex-column gap-4">
         <div class="mingu-card">
             <?php if (!empty($event['image_url'])): ?>
-                <img src="<?= e($event['image_url']) ?>" alt="<?= e($event['name']) ?>" class="img-fluid rounded-3 mb-3 w-100" style="max-height:300px;object-fit:cover;">
+                <img src="<?= e($event['image_url']) ?>" alt="<?= e($event['name']) ?>" class="img-fluid mingu-rounded mb-3 w-100 mingu-event-cover">
             <?php endif; ?>
             <p class="mb-3"><?= nl2br(e($event['description'])) ?></p>
-            <div class="row g-2 small text-secondary bg-light p-3 rounded-3 border">
+            <div class="row g-2 small text-secondary bg-light p-3 mingu-rounded">
                 <div class="col-md-6"><strong>Thời gian:</strong> <?= e(format_datetime($event['event_time'])) ?></div>
                 <div class="col-md-6"><strong>Hạn đăng ký:</strong> <?= e(format_datetime($event['registration_deadline'])) ?></div>
                 <div class="col-md-6"><strong>Địa điểm:</strong> <?= e($event['location'] ?: 'Trực tuyến') ?></div>
@@ -43,11 +41,11 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
         <div class="mingu-card">
             <h5 class="fw-bold mb-3">Đánh giá sự kiện (<?= count($reviews) ?>)</h5>
             <?php if ($event['status'] === 'ENDED'): ?>
-                <form action="/sinh-vien/su-kien/<?= (int) $event['id'] ?>/danh-gia" method="post" class="mb-4 pb-3 border-bottom">
+                <form action="/sinh-vien/su-kien/<?= (int) $event['id'] ?>/danh-gia" method="post" class="mb-4 pb-3">
                     <?= Csrf::field() ?>
                     <div class="row g-2 mb-2">
                         <div class="col-sm-4">
-                            <select name="rating" class="form-select form-select-sm rounded-3" required>
+                            <select name="rating" class="form-select form-select-sm mingu-rounded" required>
                                 <option value="5">5 sao - Rất hay</option>
                                 <option value="4">4 sao - Tốt</option>
                                 <option value="3">3 sao - Bình thường</option>
@@ -56,7 +54,7 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
                             </select>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" name="content" class="form-control form-control-sm rounded-3" placeholder="Chia sẻ cảm nhận về sự kiện..." required>
+                            <input type="text" name="content" class="form-control form-control-sm mingu-rounded" placeholder="Chia sẻ cảm nhận về sự kiện..." required>
                         </div>
                     </div>
                     <button type="submit" class="btn mingu-btn-dark mingu-btn-pill btn-sm px-4">Gửi đánh giá</button>
@@ -70,10 +68,10 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
             <?php else: ?>
                 <div class="d-flex flex-column gap-3">
                     <?php foreach ($reviews as $rv): ?>
-                        <div class="border-bottom pb-2">
+                        <div class="pb-2">
                             <div class="d-flex justify-content-between">
                                 <strong class="small"><?= e($rv['student_name']) ?></strong>
-                                <span class="text-warning small"><?= str_repeat('★', (int) $rv['rating']) ?><?= str_repeat('☆', 5 - (int) $rv['rating']) ?></span>
+                                <span class="mingu-text-muted small"><?= str_repeat('★', (int) $rv['rating']) ?><?= str_repeat('☆', 5 - (int) $rv['rating']) ?></span>
                             </div>
                             <div class="small text-secondary"><?= e($rv['content']) ?></div>
                         </div>
@@ -87,13 +85,13 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
         <div class="mingu-card">
             <h5 class="fw-bold mb-3">Đăng ký tham gia</h5>
             <?php if ($isRegistered): ?>
-                <div class="alert alert-success rounded-3 py-2 small mb-3">
+                <div class="alert mingu-alert-box mingu-rounded py-2 small mb-3">
                     <i class="bi bi-check-circle-fill me-1"></i>Bạn đã đăng ký sự kiện này.
                 </div>
                 <?php if ($event['status'] === 'UPCOMING' && strtotime((string) $event['registration_deadline']) >= time()): ?>
                     <form action="/sinh-vien/su-kien/<?= (int) $event['id'] ?>/huy-dang-ky" method="post">
                         <?= Csrf::field() ?>
-                        <button type="submit" class="btn btn-outline-danger mingu-btn-pill btn-sm w-100"
+                        <button type="submit" class="btn mingu-btn-outline mingu-btn-pill btn-sm w-100"
                                 data-confirm="Bạn chắc chắn muốn hủy đăng ký sự kiện này?">Hủy đăng ký</button>
                     </form>
                 <?php endif; ?>
@@ -110,7 +108,7 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
         <div class="mingu-card">
             <h5 class="fw-bold mb-2">Điểm danh bằng ảnh chụp</h5>
             <?php if ($registration !== null && !empty($registration['checkin_image_url'])): ?>
-                <img src="<?= e($registration['checkin_image_url']) ?>" alt="Ảnh điểm danh" class="img-fluid rounded-3 border mb-2">
+                <img src="<?= e($registration['checkin_image_url']) ?>" alt="Ảnh điểm danh" class="img-fluid mingu-rounded mb-2">
                 <div class="d-flex gap-2 flex-wrap mb-2">
                     <span class="mingu-badge <?= e(Labels::badgeClass($registration['attendance_result'])) ?>">
                         Điểm danh: <?= e(Labels::get('attendance_result', $registration['attendance_result'])) ?>
@@ -125,17 +123,18 @@ $isRegistered = $registration !== null && $registration['status'] === 'REGISTERE
                 <form action="/sinh-vien/su-kien/<?= (int) $event['id'] ?>/diem-danh" method="post" enctype="multipart/form-data">
                     <?= Csrf::field() ?>
                     <input type="hidden" name="checkin_data_url" id="checkinDataUrl">
-                    <div class="d-flex gap-2 mb-2">
-                        <button type="button" id="startCameraBtn" class="btn btn-sm mingu-btn-outline rounded-pill"><i class="bi bi-camera me-1"></i>Mở camera</button>
-                        <button type="button" id="snapPhotoBtn" class="btn btn-sm mingu-btn-dark rounded-pill d-none"><i class="bi bi-circle-fill me-1"></i>Chụp ảnh</button>
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                        <button type="button" id="startCameraBtn" class="btn btn-sm mingu-btn-outline mingu-btn-pill"><i class="bi bi-camera me-1"></i>Mở camera</button>
+                        <button type="button" id="switchCameraBtn" class="btn btn-sm mingu-btn-outline mingu-btn-pill d-none"><i class="bi bi-arrow-repeat me-1"></i>Đổi cam</button>
+                        <button type="button" id="snapPhotoBtn" class="btn btn-sm mingu-btn-dark mingu-btn-pill d-none"><i class="bi bi-circle-fill me-1"></i>Chụp ảnh</button>
                     </div>
                     <div class="small text-muted mb-2" id="cameraStatus">Chụp ảnh trực tiếp hoặc chọn tệp ảnh từ thiết bị.</div>
-                    <video id="checkinVideo" autoplay playsinline class="w-100 rounded-3 border mb-2 d-none"></video>
+                    <video id="checkinVideo" autoplay playsinline class="w-100 mingu-rounded mb-2 d-none"></video>
                     <canvas id="checkinCanvas" class="d-none"></canvas>
-                    <img id="checkinPreview" alt="Xem trước ảnh điểm danh" class="img-fluid rounded-3 border mb-2 d-none">
+                    <img id="checkinPreview" alt="Xem trước ảnh điểm danh" class="img-fluid mingu-rounded mb-2 d-none">
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Hoặc tải ảnh chụp trực tiếp</label>
-                        <input type="file" name="checkin_image" accept="image/*" capture="environment" class="form-control form-control-sm rounded-3">
+                        <input type="file" name="checkin_image" accept="image/*" capture="environment" class="form-control form-control-sm mingu-rounded">
                     </div>
                     <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100">Gửi điểm danh</button>
                 </form>

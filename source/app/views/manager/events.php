@@ -3,8 +3,7 @@ declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
 use App\Services\EventService;
-/** @var array<int, array<string, mixed>> $events */
-/** @var array<int, array<string, mixed>> $attendances */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Khu vực quản lý / Sự kiện</div>
@@ -19,13 +18,13 @@ use App\Services\EventService;
             <form action="/quan-ly/su-kien/luu" method="post" enctype="multipart/form-data">
                 <?= Csrf::field() ?>
                 <div class="mb-2">
-                    <label class="form-label small fw-semibold">Tên sự kiện <span class="text-danger">*</span></label>
-                    <input type="text" name="name" class="form-control form-control-sm rounded-3" required>
+                    <label class="form-label small fw-semibold">Tên sự kiện <span class="mingu-text-strong">*</span></label>
+                    <input type="text" name="name" class="form-control form-control-sm mingu-rounded" required>
                 </div>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Loại sự kiện</label>
-                        <select name="event_type" class="form-select form-select-sm rounded-3" required>
+                        <select name="event_type" class="form-select form-select-sm mingu-rounded" required>
                             <?php foreach (EventService::EVENT_TYPES as $t): ?>
                                 <option value="<?= e($t) ?>"><?= e(Labels::get('event_type', $t)) ?></option>
                             <?php endforeach; ?>
@@ -33,7 +32,7 @@ use App\Services\EventService;
                     </div>
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Hình thức</label>
-                        <select name="format" class="form-select form-select-sm rounded-3" required>
+                        <select name="format" class="form-select form-select-sm mingu-rounded" required>
                             <?php foreach (EventService::FORMATS as $f): ?>
                                 <option value="<?= e($f) ?>"><?= e(Labels::get('event_format', $f)) ?></option>
                             <?php endforeach; ?>
@@ -43,41 +42,41 @@ use App\Services\EventService;
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Thời gian diễn ra</label>
-                        <input type="datetime-local" name="event_time" class="form-control form-control-sm rounded-3" required>
+                        <input type="datetime-local" name="event_time" class="form-control form-control-sm mingu-rounded" required>
                     </div>
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Hạn đăng ký</label>
-                        <input type="datetime-local" name="registration_deadline" class="form-control form-control-sm rounded-3" required>
+                        <input type="datetime-local" name="registration_deadline" class="form-control form-control-sm mingu-rounded" required>
                     </div>
                 </div>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Số lượng tối đa</label>
-                        <input type="number" name="max_participants" min="1" value="80" class="form-control form-control-sm rounded-3" required>
+                        <input type="number" name="max_participants" min="1" value="80" class="form-control form-control-sm mingu-rounded" required>
                     </div>
                     <div class="col-sm-6">
                         <label class="form-label small fw-semibold">Điểm rèn luyện</label>
-                        <input type="number" name="training_points" min="0" value="3" class="form-control form-control-sm rounded-3" required>
+                        <input type="number" name="training_points" min="0" value="3" class="form-control form-control-sm mingu-rounded" required>
                     </div>
                 </div>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Địa điểm (bắt buộc với Trực tiếp/Kết hợp)</label>
-                    <input type="text" name="location" class="form-control form-control-sm rounded-3" placeholder="Hội trường A2">
+                    <input type="text" name="location" class="form-control form-control-sm mingu-rounded" placeholder="Hội trường A2">
                 </div>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Liên kết trực tuyến</label>
-                    <input type="url" name="join_link" class="form-control form-control-sm rounded-3" placeholder="https://...">
+                    <input type="url" name="join_link" class="form-control form-control-sm mingu-rounded" placeholder="https://...">
                 </div>
                 <div class="mb-2">
-                    <label class="form-label small fw-semibold">Mô tả <span class="text-danger">*</span></label>
-                    <textarea name="description" rows="3" class="form-control form-control-sm rounded-3" required></textarea>
+                    <label class="form-label small fw-semibold">Mô tả <span class="mingu-text-strong">*</span></label>
+                    <textarea name="description" rows="3" class="form-control form-control-sm mingu-rounded" required></textarea>
                 </div>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Ảnh sự kiện</label>
-                    <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm rounded-3">
+                    <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm mingu-rounded">
                 </div>
                 <div class="mb-3">
-                    <input type="url" name="image_url" class="form-control form-control-sm rounded-3" placeholder="Hoặc dán URL ảnh sự kiện">
+                    <input type="url" name="image_url" class="form-control form-control-sm mingu-rounded" placeholder="Hoặc dán URL ảnh sự kiện">
                 </div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm w-100">Tạo sự kiện</button>
             </form>
@@ -114,7 +113,7 @@ use App\Services\EventService;
                                         <?php endif; ?>
                                         <form action="/quan-ly/su-kien/<?= (int) $ev['id'] ?>/huy" method="post" class="d-inline">
                                             <?= Csrf::field() ?>
-                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2"
+                                            <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2"
                                                     data-confirm="Hủy sự kiện này? Hệ thống sẽ gửi thông báo cho tất cả sinh viên đã đăng ký.">Hủy</button>
                                         </form>
                                     </div>
@@ -153,11 +152,11 @@ use App\Services\EventService;
                                 <div class="d-inline-flex gap-1">
                                     <form action="/quan-ly/su-kien/diem-danh/<?= (int) $att['id'] ?>/duyet" method="post" class="d-inline">
                                         <?= Csrf::field() ?><input type="hidden" name="result" value="PRESENT">
-                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Có mặt</button>
+                                        <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-3">Có mặt</button>
                                     </form>
                                     <form action="/quan-ly/su-kien/diem-danh/<?= (int) $att['id'] ?>/duyet" method="post" class="d-inline">
                                         <?= Csrf::field() ?><input type="hidden" name="result" value="ABSENT">
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Vắng</button>
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-3">Vắng</button>
                                     </form>
                                 </div>
                             <?php else: ?>

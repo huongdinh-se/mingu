@@ -3,11 +3,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Fail-closed file-based rate limiter with atomic flock(LOCK_EX).
- * Persisted per authenticated account_id (+ secondary IP bucket) so logging out,
- * resetting sessions, or opening new chat drawers cannot bypass limits.
- */
 final class RateLimiter
 {
     private string $storageDir;
@@ -17,11 +12,8 @@ final class RateLimiter
         $this->storageDir = rtrim($storageDir, '/\\');
     }
 
-    /**
-     * Check and atomically record one request hit.
-     *
-     * @return array{allowed: bool, status: int, retry_after: int, reason: string, remaining_hour: int, remaining_day: int}
-     */
+
+
     public function consume(
         string $bucketKey,
         int $cooldownSeconds,
@@ -59,7 +51,7 @@ final class RateLimiter
             if ($trimmed !== '') {
                 $decoded = json_decode($trimmed, true);
                 if (!is_array($decoded) || !isset($decoded['hits']) || !is_array($decoded['hits'])) {
-                    // Fail-closed on corrupted rate-limit state to prevent bypass
+
                     return $this->storageUnavailable('Dữ liệu giới hạn lượt dùng không hợp lệ.');
                 }
                 foreach ($decoded['hits'] as $h) {
@@ -70,7 +62,6 @@ final class RateLimiter
                 sort($timestamps);
             }
 
-            // Cooldown check
             if ($cooldownSeconds > 0 && !empty($timestamps)) {
                 $last = end($timestamps);
                 $elapsed = $ts - $last;
@@ -86,7 +77,6 @@ final class RateLimiter
                 }
             }
 
-            // Hourly cap
             $hourHits = $this->filterSince($timestamps, $ts - 3600);
             if (count($hourHits) >= $maxPerHour) {
                 $oldest = $hourHits[0];
@@ -101,7 +91,6 @@ final class RateLimiter
                 ];
             }
 
-            // Daily cap
             if (count($timestamps) >= $maxPerDay) {
                 $oldest = $timestamps[0];
                 $retryAfter = max(1, ($oldest + 86400) - $ts);
@@ -115,7 +104,6 @@ final class RateLimiter
                 ];
             }
 
-            // Record hit atomically
             $timestamps[] = $ts;
             $payload = json_encode(['hits' => array_values($timestamps)], JSON_THROW_ON_ERROR);
 
@@ -140,6 +128,8 @@ final class RateLimiter
         }
     }
 
+
+
     private function ensureDir(): bool
     {
         if (is_dir($this->storageDir)) {
@@ -151,9 +141,8 @@ final class RateLimiter
         return is_writable($this->storageDir);
     }
 
-    /**
-     * @param int[] $timestamps
-     */
+
+
     private function countSince(array $timestamps, int $minTs): int
     {
         $c = 0;
@@ -165,10 +154,8 @@ final class RateLimiter
         return $c;
     }
 
-    /**
-     * @param int[] $timestamps
-     * @return int[]
-     */
+
+
     private function filterSince(array $timestamps, int $minTs): array
     {
         $out = [];
@@ -180,9 +167,8 @@ final class RateLimiter
         return $out;
     }
 
-    /**
-     * @return array{allowed: bool, status: int, retry_after: int, reason: string, remaining_hour: int, remaining_day: int}
-     */
+
+
     private function storageUnavailable(string $reason = 'Trợ lý AI tạm thời không khả dụng (hệ thống giới hạn truy cập bận).'): array
     {
         return [

@@ -3,9 +3,6 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Route-level authorization & CSRF middleware factories.
- */
 final class Middleware
 {
     public static function guestOnly(): callable
@@ -18,6 +15,8 @@ final class Middleware
             return true;
         };
     }
+
+
 
     public static function requireAuth(bool $json = false): callable
     {
@@ -36,9 +35,8 @@ final class Middleware
         };
     }
 
-    /**
-     * @param string[] $allowedRoles
-     */
+
+
     public static function requireRole(array $allowedRoles, bool $json = false): callable
     {
         return static function () use ($allowedRoles, $json): bool {
@@ -60,6 +58,8 @@ final class Middleware
             return true;
         };
     }
+
+
 
     public static function requireManagerField(string $field, bool $json = false): callable
     {
@@ -83,6 +83,8 @@ final class Middleware
         };
     }
 
+
+
     public static function requireCsrf(bool $json = false): callable
     {
         return static function () use ($json): bool {
@@ -99,6 +101,8 @@ final class Middleware
             return true;
         };
     }
+
+
 
     private static function renderForbidden(bool $json): void
     {

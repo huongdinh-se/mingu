@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
-/** @var array<int, array<string, mixed>> $rows */
-/** @var int $total */
-/** @var int $page */
-/** @var int $totalPages */
-/** @var string $baseUrl */
+
 ?>
 <div class="mb-4">
     <h1 class="h3 fw-bold mb-1">Thông báo</h1>
@@ -22,8 +18,7 @@ declare(strict_types=1);
             <?php foreach ($rows as $n): ?>
                 <li class="list-group-item d-flex justify-content-between align-items-start gap-3 py-3 px-4">
                     <div class="d-flex align-items-start gap-3">
-                        <span class="rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
-                              style="width:36px;height:36px;background:#EEF2F7;color:#1E3A5F;">
+                        <span class="rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0 mingu-notif-icon">
                             <i class="bi bi-bell"></i>
                         </span>
                         <span><?= e($n['content']) ?></span>

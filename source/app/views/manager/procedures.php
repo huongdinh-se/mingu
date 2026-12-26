@@ -2,9 +2,7 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<int, array<string, mixed>> $procedures */
-/** @var array<int, array<string, mixed>> $requests */
-/** @var string $status */
+
 ?>
 <div class="mb-4">
     <div class="small text-muted mb-1">Khu vực quản lý / Hồ sơ thủ tục</div>
@@ -19,17 +17,17 @@ use App\Core\Labels;
             <form action="/quan-ly/thu-tuc/luu" method="post" enctype="multipart/form-data">
                 <?= Csrf::field() ?>
                 <div class="mb-2">
-                    <label class="form-label small fw-semibold">Tên thủ tục <span class="text-danger">*</span></label>
-                    <input type="text" name="name" class="form-control form-control-sm rounded-3" required>
+                    <label for="procName" class="form-label small fw-semibold">Tên thủ tục <span class="mingu-text-strong">*</span></label>
+                    <input type="text" id="procName" name="name" class="form-control form-control-sm mingu-rounded" required>
                 </div>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6">
-                        <label class="form-label small fw-semibold">Loại thủ tục <span class="text-danger">*</span></label>
-                        <input type="text" name="procedure_type" class="form-control form-control-sm rounded-3" placeholder="Xác nhận, Học vụ..." required>
+                        <label for="procType" class="form-label small fw-semibold">Loại thủ tục <span class="mingu-text-strong">*</span></label>
+                        <input type="text" id="procType" name="procedure_type" class="form-control form-control-sm mingu-rounded" placeholder="Xác nhận, Học vụ..." required>
                     </div>
                     <div class="col-sm-6">
-                        <label class="form-label small fw-semibold">Trạng thái</label>
-                        <select name="status" class="form-select form-select-sm rounded-3">
+                        <label for="procStatus" class="form-label small fw-semibold">Trạng thái</label>
+                        <select id="procStatus" name="status" class="form-select form-select-sm mingu-rounded">
                             <option value="ACTIVE">Đang áp dụng</option>
                             <option value="STOPPED">Đã dừng</option>
                         </select>
@@ -37,21 +35,21 @@ use App\Core\Labels;
                 </div>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6">
-                        <label class="form-label small fw-semibold">Lệ phí (đ, 0 = miễn phí)</label>
-                        <input type="number" name="fee" min="0" step="1000" value="0" class="form-control form-control-sm rounded-3">
+                        <label for="procFee" class="form-label small fw-semibold">Lệ phí (đ, 0 = miễn phí)</label>
+                        <input type="number" id="procFee" name="fee" min="0" step="1000" value="0" class="form-control form-control-sm mingu-rounded">
                     </div>
                     <div class="col-sm-6">
-                        <label class="form-label small fw-semibold">Hạn thanh toán (ngày)</label>
-                        <input type="number" name="fee_payment_deadline" min="1" value="3" class="form-control form-control-sm rounded-3">
+                        <label for="procFeeDeadline" class="form-label small fw-semibold">Hạn thanh toán (ngày)</label>
+                        <input type="number" id="procFeeDeadline" name="fee_payment_deadline" min="1" value="3" class="form-control form-control-sm mingu-rounded">
                     </div>
                 </div>
                 <div class="mb-2">
-                    <label class="form-label small fw-semibold">Mô tả <span class="text-danger">*</span></label>
-                    <textarea name="description" rows="3" class="form-control form-control-sm rounded-3" required></textarea>
+                    <label for="procDesc" class="form-label small fw-semibold">Mô tả <span class="mingu-text-strong">*</span></label>
+                    <textarea id="procDesc" name="description" rows="3" class="form-control form-control-sm mingu-rounded" required></textarea>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Biểu mẫu tải về (PDF/DOCX/ảnh)</label>
-                    <input type="file" name="form_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm rounded-3">
+                    <label for="procFormFile" class="form-label small fw-semibold">Biểu mẫu tải về (PDF/DOCX/ảnh)</label>
+                    <input type="file" id="procFormFile" name="form_file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" class="form-control form-control-sm mingu-rounded">
                 </div>
                 <button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm px-4 w-100">Đăng thủ tục</button>
             </form>
@@ -98,7 +96,8 @@ use App\Core\Labels;
 <div class="d-flex justify-content-between align-items-center mb-2">
     <h2 class="h5 fw-bold mb-0">Yêu cầu thủ tục cần xử lý</h2>
     <form method="get" action="/quan-ly/thu-tuc" class="d-flex gap-2">
-        <select name="status" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
+        <label for="managerProcStatusFilter" class="visually-hidden">Lọc theo trạng thái yêu cầu</label>
+        <select id="managerProcStatusFilter" name="status" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
             <option value="">Tất cả trạng thái</option>
             <option value="PENDING" <?= $status === 'PENDING' ? 'selected' : '' ?>>Chờ tiếp nhận</option>
             <option value="PROCESSING" <?= $status === 'PROCESSING' ? 'selected' : '' ?>>Đang xử lý</option>
@@ -138,13 +137,13 @@ use App\Core\Labels;
                                     <form action="/quan-ly/thu-tuc/yeu-cau/<?= (int) $r['id'] ?>/xu-ly" method="post" class="d-inline">
                                         <?= Csrf::field() ?>
                                         <input type="hidden" name="action" value="complete">
-                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3">Hoàn thành</button>
+                                        <button type="submit" class="btn btn-sm mingu-btn-dark rounded-pill px-3">Hoàn thành</button>
                                     </form>
                                     <form action="/quan-ly/thu-tuc/yeu-cau/<?= (int) $r['id'] ?>/xu-ly" method="post" class="d-inline-flex gap-1">
                                         <?= Csrf::field() ?>
                                         <input type="hidden" name="action" value="reject">
-                                        <input type="text" name="reject_reason" class="form-control form-control-sm rounded-pill" style="width:150px;" placeholder="Lý do từ chối" required>
-                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2">Từ chối</button>
+                                        <input type="text" name="reject_reason" aria-label="Lý do từ chối yêu cầu #<?= (int) $r['id'] ?>" class="form-control form-control-sm rounded-pill mingu-w-150" placeholder="Lý do từ chối" required>
+                                        <button type="submit" class="btn btn-sm mingu-btn-outline rounded-pill px-2">Từ chối</button>
                                     </form>
                                 </div>
                             <?php else: ?>

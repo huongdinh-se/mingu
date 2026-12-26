@@ -2,14 +2,13 @@
 declare(strict_types=1);
 use App\Core\Csrf;
 use App\Core\Labels;
-/** @var array<string, mixed> $wallet */
-/** @var array<int, array<string, mixed>> $invoices */
+
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
     <div>
         <div class="small text-muted mb-1">Tài chính / Hóa đơn</div>
         <h1 class="h3 fw-bold mb-1">Hóa đơn của tôi</h1>
-        <p class="text-secondary mb-0">Số dư ví hiện tại: <strong class="text-primary"><?= e(format_vnd($wallet['balance'] ?? 0)) ?></strong></p>
+        <p class="text-secondary mb-0">Số dư ví hiện tại: <strong class="mingu-text-strong"><?= e(format_vnd($wallet['balance'] ?? 0)) ?></strong></p>
     </div>
     <a href="/sinh-vien/vi" class="btn mingu-btn-outline mingu-btn-pill">
         <i class="bi bi-wallet2 me-1"></i> Về ví &amp; Nạp tiền

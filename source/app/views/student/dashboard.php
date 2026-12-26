@@ -1,8 +1,7 @@
 <?php
 declare(strict_types=1);
 use App\Core\Labels;
-/** @var array<string, mixed> $currentUser */
-/** @var array<string, mixed> $summary */
+
 $walletUpdatedAt = $summary['wallet_updated_at'] ?? null;
 ?>
 <div class="mb-4">
