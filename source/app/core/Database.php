@@ -37,7 +37,11 @@ final class Database
             throw new RuntimeException('Cấu hình cơ sở dữ liệu chưa đầy đủ (thiếu DB_NAME hoặc DB_USER trong .env).');
         }
 
-        $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=%s', $host, $port, $name, $charset);
+        if ($port > 0) {
+            $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=%s', $host, $port, $name, $charset);
+        } else {
+            $dsn = sprintf('mysql:host=%s;dbname=%s;charset=%s', $host, $name, $charset);
+        }
 
         self::$instance = new PDO($dsn, $user, $pass, [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,

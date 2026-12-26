@@ -400,6 +400,12 @@ try {
     $floorIds = array_map('intval', $pdo->query('SELECT id FROM dorm_floor ORDER BY id')->fetchAll(PDO::FETCH_COLUMN));
     foreach ($buildingIds as $bi => $bid) {
         for ($fl = 2; $fl <= 3; $fl++) {
+            $flCheck = $pdo->prepare('SELECT id FROM dorm_floor WHERE dorm_building_id = ? AND floor_number = ? LIMIT 1');
+            $flCheck->execute([$bid, $fl]);
+            $existingFloorId = $flCheck->fetchColumn();
+            if ($existingFloorId !== false) {
+                continue;
+            }
             $pdo->prepare("INSERT INTO dorm_floor (dorm_building_id, floor_number, status) VALUES (?, ?, 'ACTIVE')")
                 ->execute([$bid, $fl]);
             $floorIds[] = (int) $pdo->lastInsertId();

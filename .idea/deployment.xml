@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="PublishConfigData" serverName="mingu" remoteFilesAllowedToDisappearOnAutoupload="false">
+    <serverData>
+      <paths name="mingu">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/htdocs" local="$PROJECT_DIR$" web="/" />
+          </mappings>
+          <excludedPaths>
+            <excludedPath local="true" path="$PROJECT_DIR$/source/.env" />
+            <excludedPath local="true" path="$PROJECT_DIR$/source/storage/logs" />
+            <excludedPath local="true" path="$PROJECT_DIR$/source/public/uploads" />
+          </excludedPaths>
+        </serverdata>
+      </paths>
+    </serverData>
+  </component>
+</project>
