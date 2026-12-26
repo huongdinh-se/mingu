@@ -16,7 +16,6 @@ if ($role === 'STUDENT') {
 ?>
 <div class="mb-3">
     <h1 class="h4 fw-bold mb-1">Hồ sơ cá nhân</h1>
-    <p class="text-secondary small mb-0">Xem và cập nhật thông tin tài khoản của bạn.</p>
 </div>
 
 <div class="row g-3 align-items-stretch">
@@ -75,7 +74,7 @@ if ($role === 'STUDENT') {
                         <?php if (isset($errors['full_name'])): ?><div class="invalid-feedback"><?= e($errors['full_name']) ?></div><?php endif; ?>
                     </div>
                     <div class="col-sm-6">
-                        <label class="form-label small fw-semibold mb-1">Ảnh đại diện (JPG/PNG/WEBP)</label>
+                        <label class="form-label small fw-semibold mb-1">Ảnh đại diện</label>
                         <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm <?= isset($errors['avatar']) ? 'is-invalid' : '' ?>">
                         <input type="url" name="avatar_url" class="form-control form-control-sm mt-1 <?= isset($errors['avatar']) ? 'is-invalid' : '' ?>" placeholder="Hoặc dán URL ảnh đại diện">
                         <?php if (isset($errors['avatar'])): ?><div class="invalid-feedback d-block"><?= e($errors['avatar']) ?></div><?php endif; ?>

@@ -8,7 +8,6 @@ use App\Services\EventService;
     <div>
         <div class="small text-muted mb-1">Sinh viên / Sự kiện</div>
         <h1 class="h3 fw-bold mb-1">Sự kiện &amp; Điểm rèn luyện</h1>
-        <p class="text-secondary mb-0">Đăng ký tham gia, điểm danh bằng ảnh trực tiếp và theo dõi điểm rèn luyện.</p>
     </div>
     <div class="mingu-stat-card py-2 px-4 text-end">
         <div class="small text-muted fw-semibold">Điểm rèn luyện đã ghi nhận</div>

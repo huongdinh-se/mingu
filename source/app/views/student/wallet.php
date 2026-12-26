@@ -34,7 +34,7 @@ foreach ($invoices ?? [] as $invoiceItem) {
 
 <div class="mingu-bento-panel mingu-soft-strip py-2 px-3 d-flex align-items-center gap-2 small mb-3">
     <i class="bi bi-info-circle-fill mingu-text-strong flex-shrink-0"></i>
-    <span><strong>Hướng dẫn:</strong> Nạp tiền cần ảnh chứng từ và mã giao dịch ngân hàng. Rút tiền tối đa 1 lần/ngày (số dư bị trừ ngay khi gửi yêu cầu).<?= $unpaidCount > 0 ? ' Bạn đang có <strong>' . $unpaidCount . ' hóa đơn chưa thanh toán</strong>.' : '' ?></span>
+    <span><strong>Lưu ý:</strong> Nạp tiền cần ảnh chứng từ và mã giao dịch ngân hàng.<?= $unpaidCount > 0 ? ' Bạn đang có <strong>' . $unpaidCount . ' hóa đơn chưa thanh toán</strong>.' : '' ?></span>
 </div>
 
 <?php if (!empty($pendingTransfers)): ?>
@@ -96,7 +96,7 @@ foreach ($invoices ?? [] as $invoiceItem) {
         <div class="col-lg-6">
             <div class="mingu-white-box h-100 d-flex flex-column">
                 <h6 class="fw-bold mb-1">Biểu mẫu rút tiền</h6>
-                <p class="small text-muted mb-3">Tối đa 1 lần/ngày. Ví bị trừ ngay khi gửi yêu cầu.</p>
+                <p class="small text-muted mb-3">Tối đa 1 lần/ngày.</p>
                 <form action="/sinh-vien/vi/rut-tien" method="post" enctype="multipart/form-data" class="d-flex flex-column flex-grow-1">
                     <?= Csrf::field() ?>
                     <div class="mb-2">

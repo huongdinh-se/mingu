@@ -7,7 +7,6 @@ use App\Core\Labels;
 <div class="mb-4">
     <div class="small text-muted mb-1">Sinh viên / Hồ sơ thủ tục</div>
     <h1 class="h3 fw-bold mb-1">Hồ sơ thủ tục hành chính</h1>
-    <p class="text-secondary mb-0">Tra cứu thủ tục, tải biểu mẫu, gửi yêu cầu và theo dõi trạng thái xử lý.</p>
 </div>
 
 <form method="get" action="/sinh-vien/thu-tuc" class="row g-2 mb-3">

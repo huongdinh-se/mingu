@@ -8,7 +8,6 @@ use App\Services\LibraryService;
 <div class="mb-4">
     <div class="small text-muted mb-1">Sinh viên / Thư viện</div>
     <h1 class="h3 fw-bold mb-1">Danh mục thư viện</h1>
-    <p class="text-secondary mb-0">Tra cứu tài liệu bản in &amp; điện tử, lập phiếu mượn nhiều cuốn và đóng góp học liệu.</p>
 </div>
 
 <?php if ($hasFine): ?>

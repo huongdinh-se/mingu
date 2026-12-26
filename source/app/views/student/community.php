@@ -9,7 +9,6 @@ use App\Services\CommunityService;
     <div>
         <div class="small text-muted mb-1">Sinh viên / Cộng đồng</div>
         <h1 class="h4 fw-bold mb-1">Cộng đồng sinh viên VKU</h1>
-        <p class="text-secondary small mb-0">Đăng bài, tương tác, lưu bài và bình luận tối đa 2 cấp.</p>
     </div>
     <div class="mingu-tabs">
         <a href="/sinh-vien/cong-dong" class="mingu-tab <?= !$onlySaved ? 'active' : '' ?>">Bảng tin</a>
@@ -18,8 +17,6 @@ use App\Services\CommunityService;
     </div>
 </div>
 
-<div class="row g-4">
-    <div class="col-lg-8">
         <div class="mingu-card mb-4">
             <h5 class="fw-bold mb-3">Đăng bài viết mới</h5>
             <form action="/sinh-vien/cong-dong/bai-viet" method="post" enctype="multipart/form-data">
@@ -43,7 +40,7 @@ use App\Services\CommunityService;
                     </div>
                 </div>
                 <div class="mb-2"><input type="text" name="title" class="form-control form-control-sm mingu-rounded" placeholder="Tiêu đề bài viết (tùy chọn)"></div>
-                <div class="mb-2"><input type="url" name="attachment_url" class="form-control form-control-sm mingu-rounded" placeholder="Hoặc dán URL ảnh/video để tải về lưu trữ nội bộ (tùy chọn)"></div>
+                <div class="mb-2"><input type="url" name="attachment_url" class="form-control form-control-sm mingu-rounded" placeholder="Hoặc dán URL ảnh/video (tùy chọn)"></div>
                 <div class="mb-3"><textarea name="content" rows="3" class="form-control form-control-sm mingu-rounded" placeholder="Bạn muốn chia sẻ điều gì hôm nay?" required></textarea></div>
                 <div class="d-flex justify-content-end"><button type="submit" class="btn mingu-btn-navy mingu-btn-pill btn-sm px-4">Đăng bài</button></div>
             </form>
@@ -153,16 +150,3 @@ use App\Services\CommunityService;
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
-    </div>
-
-    <div class="col-lg-4">
-        <div class="mingu-card">
-            <h5 class="fw-bold mb-2">Mẹo tương tác</h5>
-            <ul class="small text-secondary ps-3 mb-0">
-                <li>Bài viết bị ẩn chỉ hiển thị với chính tác giả.</li>
-                <li>Bình luận hỗ trợ tối đa <strong>2 cấp</strong> (có gắn thẻ người được phản hồi).</li>
-                <li>Trò chuyện cá nhân và nhóm <strong>không yêu cầu</strong> phải là bạn bè.</li>
-            </ul>
-        </div>
-    </div>
-</div>

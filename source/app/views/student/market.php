@@ -9,7 +9,6 @@ use App\Services\MarketService;
     <div>
         <div class="small text-muted mb-1">Sinh viên / Mua bán</div>
         <h1 class="h4 fw-bold mb-1">Mua bán sinh viên VKU</h1>
-        <p class="text-secondary small mb-0">Thanh toán bằng ví sinh viên với cơ chế giữ tiền trung gian (Escrow).</p>
     </div>
     <div class="mingu-tabs">
         <a href="/sinh-vien/mua-ban" class="mingu-tab active">Tất cả mặt hàng</a>

@@ -9,7 +9,6 @@ $targetOptions = $targetOptions ?? [];
 <div class="mb-4">
     <div class="small text-muted mb-1">Sinh viên / Báo cáo vi phạm</div>
     <h1 class="h3 fw-bold mb-1">Gửi &amp; Theo dõi báo cáo vi phạm</h1>
-    <p class="text-secondary mb-0">Báo cáo bài viết, bình luận, đánh giá, sản phẩm, tài liệu, sự kiện, thủ tục hoặc tài khoản. <em>(Riêng chưa nhận được hàng mua bán là tranh chấp đơn hàng.)</em></p>
 </div>
 
 <div class="row g-4">
