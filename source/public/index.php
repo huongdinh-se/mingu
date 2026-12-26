@@ -92,7 +92,7 @@ Auth::startSession(
 $router = new Router();
 
 $router->get('/', [PublicController::class, 'landing']);
-$router->get('/gioi-thieu', [PublicController::class, 'landing']);
+$router->get('/gioi-thieu', [PublicController::class, 'about']);
 
 $router->get('/dang-nhap', [AuthController::class, 'showLogin'], [Middleware::guestOnly()]);
 $router->post('/dang-nhap', [AuthController::class, 'handleLogin'], [Middleware::guestOnly(), Middleware::requireCsrf()]);

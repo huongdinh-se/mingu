@@ -13,4 +13,13 @@ final class PublicController extends Controller
             'pageTitle' => 'Mingu – Hệ thống Quản lý Dịch vụ Sinh viên VKU',
         ], 'public');
     }
+
+
+
+    public function about(): void
+    {
+        $this->render('public/about', [
+            'pageTitle' => 'Giới thiệu – Mingu',
+        ], 'public');
+    }
 }

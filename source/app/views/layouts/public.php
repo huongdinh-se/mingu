@@ -27,8 +27,8 @@ $flash = $flash ?? [];
                     <span class="mingu-divider"></span>
                     <img src="/library/images/mingu_logo.png" alt="Mingu" class="mingu-logo">
                 </a>
-                <span class="mingu-divider d-none d-sm-inline-block"></span>
-                <a href="/gioi-thieu" class="mingu-header-link d-none d-sm-inline-block">Giới thiệu</a>
+                <span class="mingu-divider"></span>
+                <a href="/gioi-thieu" class="mingu-header-link">Giới thiệu</a>
             </div>
             <div class="mingu-header-right">
                 <a href="/dang-nhap" class="btn mingu-btn-dark mingu-btn-pill">
