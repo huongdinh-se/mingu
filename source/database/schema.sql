@@ -1,9 +1,3 @@
--- ==============================================================================
--- MINGU - HỆ THỐNG QUẢN LÝ DỊCH VỤ SINH VIÊN VKU
--- Database Schema for MariaDB 11.4 (InnoDB, utf8mb4_unicode_ci)
--- Exact 61 tables matching Section 2.6.2 & Tables 2.24 - 2.37 of the report.
--- ==============================================================================
-
 CREATE DATABASE IF NOT EXISTS `mingu_v4_db`
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
@@ -13,9 +7,8 @@ USE `mingu_v4_db`;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
--- ==============================================================================
--- GROUP 1: TÀI KHOẢN VÀ DANH MỤC HỌC VỤ (7 tables)
--- ==============================================================================
+
+
 
 CREATE TABLE IF NOT EXISTS `faculty` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -74,9 +67,8 @@ CREATE TABLE IF NOT EXISTS `administrator` (
     CONSTRAINT `fk_administrator_account` FOREIGN KEY (`id`) REFERENCES `account`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 2: VIỆC CHUNG, BÁO CÁO VÀ THÔNG BÁO (3 tables)
--- ==============================================================================
+
+
 
 CREATE TABLE IF NOT EXISTS `task` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -134,9 +126,9 @@ CREATE TABLE IF NOT EXISTS `notification` (
     CONSTRAINT `fk_notification_recipient` FOREIGN KEY (`recipient_id`) REFERENCES `account`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 3: TÀI CHÍNH (9 tables)
--- ==============================================================================
+
+
+
 
 CREATE TABLE IF NOT EXISTS `wallet` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -308,9 +300,9 @@ CREATE TABLE IF NOT EXISTS `wallet_transaction` (
     CONSTRAINT `fk_wallet_tx_escrow` FOREIGN KEY (`escrow_hold_id`) REFERENCES `escrow_hold`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 4: HỒ SƠ THỦ TỤC (2 tables)
--- ==============================================================================
+
+
+
 
 CREATE TABLE IF NOT EXISTS `procedure` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -345,9 +337,9 @@ CREATE TABLE IF NOT EXISTS `procedure_request` (
     CONSTRAINT `fk_proc_req_invoice` FOREIGN KEY (`invoice_id`) REFERENCES `invoice`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 5: SỰ KIỆN (4 tables)
--- ==============================================================================
+
+
+
 
 CREATE TABLE IF NOT EXISTS `event` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -414,9 +406,8 @@ CREATE TABLE IF NOT EXISTS `event_review` (
     CONSTRAINT `fk_event_review_student` FOREIGN KEY (`student_id`) REFERENCES `student`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 6: THƯ VIỆN (10 tables)
--- ==============================================================================
+
+
 
 CREATE TABLE IF NOT EXISTS `library_material` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -559,9 +550,8 @@ CREATE TABLE IF NOT EXISTS `electronic_borrow_request` (
     CONSTRAINT `fk_ebook_req_reviewer` FOREIGN KEY (`reviewer_id`) REFERENCES `manager`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 7: KÝ TÚC XÁ (9 tables)
--- ==============================================================================
+
+
 
 CREATE TABLE IF NOT EXISTS `dorm_area` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -686,9 +676,9 @@ CREATE TABLE IF NOT EXISTS `residence_change_request` (
     CONSTRAINT `fk_res_change_invoice` FOREIGN KEY (`invoice_id`) REFERENCES `invoice`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 8: CỘNG ĐỒNG VÀ TRÒ CHUYỆN (9 tables)
--- ==============================================================================
+
+
+
 
 CREATE TABLE IF NOT EXISTS `post` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -805,9 +795,9 @@ CREATE TABLE IF NOT EXISTS `message` (
         REFERENCES `message`(`id`, `conversation_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- GROUP 9: MUA BÁN (8 tables)
--- ==============================================================================
+
+
+
 
 CREATE TABLE IF NOT EXISTS `product` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -922,9 +912,8 @@ CREATE TABLE IF NOT EXISTS `product_review` (
     CONSTRAINT `fk_product_review_student` FOREIGN KEY (`student_id`) REFERENCES `student`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ==============================================================================
--- DEFERRED CROSS-GROUP FOREIGN KEYS
--- ==============================================================================
+
+
 
 ALTER TABLE `invoice`
     ADD CONSTRAINT `fk_invoice_dorm_room` FOREIGN KEY (`dorm_room_id`) REFERENCES `dorm_room`(`id`);
@@ -932,13 +921,12 @@ ALTER TABLE `invoice`
 ALTER TABLE `escrow_hold`
     ADD CONSTRAINT `fk_escrow_order_item` FOREIGN KEY (`order_item_id`) REFERENCES `order_item`(`id`);
 
--- ==============================================================================
--- INTEGRITY TRIGGERS (without altering table columns)
--- ==============================================================================
+
+
 
 DELIMITER $$
 
--- Enforce bidirectional uniqueness on friendship(requester_id, receiver_id) (Table 2.35)
+
 CREATE TRIGGER `trg_friendship_bi`
 BEFORE INSERT ON `friendship`
 FOR EACH ROW
@@ -965,7 +953,7 @@ BEGIN
     END IF;
 END$$
 
--- Enforce append-only wallet_transaction (Section 2.1.1.3 & 2.1.2)
+
 CREATE TRIGGER `trg_wallet_tx_bu`
 BEFORE UPDATE ON `wallet_transaction`
 FOR EACH ROW

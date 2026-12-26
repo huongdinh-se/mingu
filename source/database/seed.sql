@@ -1,17 +1,13 @@
--- ==============================================================================
--- MINGU - HỆ THỐNG QUẢN LÝ DỊCH VỤ SINH VIÊN VKU
--- Seed data matching Table 2.33 (18 room prices) & Table 3.5 (sample dataset)
--- Run AFTER schema.sql
--- ==============================================================================
-
 USE `mingu_v4_db`;
 SET NAMES utf8mb4;
 
--- 1. School Fund (single row)
+
+
 INSERT INTO `fund` (`id`, `balance`) VALUES (1, 10000000.00)
 ON DUPLICATE KEY UPDATE `id` = `id`;
 
--- 2. Dormitory Room Prices (18 rows - exact Table 2.33, VND/person/month)
+
+
 INSERT INTO `room_price` (`capacity`, `standard`, `has_air_conditioning`, `monthly_price`) VALUES
 (8, 'STANDARD',  0, 100000.00),
 (8, 'REPAINTED', 0, 125000.00),
@@ -33,7 +29,8 @@ INSERT INTO `room_price` (`capacity`, `standard`, `has_air_conditioning`, `month
 (4, 'NEW_AREA',  1, 500000.00)
 ON DUPLICATE KEY UPDATE `monthly_price` = VALUES(`monthly_price`);
 
--- 3. Academic Catalog (Faculties, Advisors, Classrooms - Table 3.5)
+
+
 INSERT INTO `faculty` (`id`, `name`) VALUES
 (1, 'Công nghệ thông tin'),
 (2, 'Khoa học máy tính'),
@@ -54,7 +51,8 @@ INSERT INTO `class_room` (`id`, `faculty_id`, `advisor_id`, `name`) VALUES
 (4, 4, 2, 'KTS23A')
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 
--- 4. Dormitory Structure (Table 3.5: Khu A -> Tòa A1 -> tầng 2 -> phòng A1-204, giường B1..B4)
+
+
 INSERT INTO `dorm_area` (`id`, `name`, `status`) VALUES
 (1, 'Khu A', 'ACTIVE')
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
@@ -78,10 +76,8 @@ INSERT INTO `bed` (`id`, `dorm_room_id`, `bed_type`, `status`) VALUES
 (4, 1, 'UPPER', 'VACANT')
 ON DUPLICATE KEY UPDATE `bed_type` = VALUES(`bed_type`);
 
--- 5. Sample Accounts (Table 3.5)
--- Default demo password for ALL seeded test accounts: Mingu@2026
--- (Replace/rotate immediately in production)
--- Hash generated with PHP password_hash('Mingu@2026', PASSWORD_DEFAULT)
-SET @DEMO_HASH = '$2y$10$REPLACE_BY_INSTALLER';
 
--- Run database/seed_accounts.php to create sample accounts using PHP password_hash().
+
+
+
+SET @DEMO_HASH = '$2y$10$REPLACE_BY_INSTALLER';
