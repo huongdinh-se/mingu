@@ -2,7 +2,7 @@
 <project version="4">
   <component name="WebServers">
     <option name="servers">
-      <webServer id="4f78fad7-1960-4e5a-9284-fb59a2b0e336" name="mingu" url="http://ftpupload.net">
+      <webServer id="82a005e3-4507-46c6-ba26-7db2d9ea0da7" name="mingu" url="http://ftpupload.net">
         <fileTransfer host="ftpupload.net" port="21">
           <advancedOptions>
             <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
